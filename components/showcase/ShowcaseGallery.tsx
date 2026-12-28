@@ -8,9 +8,15 @@ import {
   Check,
   Code2,
   Copy,
+  AtSign,
+  ExternalLink,
   FileCode2,
   Layers,
+  Mail,
+  Monitor,
+  Moon,
   Sparkles,
+  Sun,
   X,
 } from "lucide-react";
 import AirplaneMode from "@/components/toggles/AirplaneMode";
@@ -22,6 +28,8 @@ import HideOnScroll from "@/components/tabbars/HideOnScroll";
 import LongPressSwitch from "@/components/tabbars/LongPressSwitch";
 import BadgeCatch from "@/components/tabbars/BadgeCatch";
 import CodeBlock from "@/components/showcase/CodeBlock";
+import GradientBackdrop from "@/components/showcase/GradientBackdrop";
+import { useTheme, type Theme } from "@/components/showcase/ThemeProvider";
 
 type StatusHandler = { onStatusChange?: (status: string) => void };
 
@@ -47,6 +55,10 @@ const CATEGORY_META: Record<string, { title: string; description: string }> = {
   },
 };
 
+const AUTHOR_URL = "https://github.com/AungPyaeSoneUCS";
+const REPO_URL = "https://github.com/AungPyaeSoneUCS/Demo_TypeScript";
+const AUTHOR_EMAIL = "aungpyaesone@ucsy.edu.mm";
+
 export type ShowcaseItem = {
   id: string;
   badge?: string;
@@ -62,16 +74,25 @@ export type ShowcaseItem = {
 
 function statusClasses(status: string) {
   if (status === "IN FLIGHT") {
-    return { pill: "border-amber-400/25 bg-amber-400/10 text-amber-300", dot: "bg-[#F59E0B]" };
+    return {
+      pill: "border-amber-400/25 bg-amber-400/10 text-amber-500 dark:text-amber-300",
+      dot: "bg-[#F59E0B]",
+    };
   }
   if (status === "CONNECTED") {
-    return { pill: "border-sky-400/25 bg-sky-400/10 text-[#38BDF8]", dot: "bg-[#38BDF8]" };
+    return {
+      pill: "border-sky-400/25 bg-sky-400/10 text-sky-600 dark:text-[#38BDF8]",
+      dot: "bg-[#38BDF8]",
+    };
   }
   if (status === "ONLINE" || status === "SEARCHING") {
-    return { pill: "border-white/10 bg-white/5 text-slate-400", dot: "bg-slate-500" };
+    return {
+      pill: "border-hairline bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400",
+      dot: "bg-slate-400 dark:bg-slate-500",
+    };
   }
   return {
-    pill: "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
+    pill: "border-emerald-400/25 bg-emerald-400/10 text-emerald-600 dark:text-emerald-300",
     dot: "bg-emerald-400",
   };
 }
@@ -89,6 +110,51 @@ async function copyText(text: string) {
     document.execCommand("copy");
     document.body.removeChild(textarea);
   }
+}
+
+const THEME_OPTIONS: { key: Theme; label: string; Icon: typeof Sun }[] = [
+  { key: "light", label: "Day theme", Icon: Sun },
+  { key: "dark", label: "Night theme", Icon: Moon },
+  { key: "system", label: "System theme", Icon: Monitor },
+];
+
+function ThemeSwitcher() {
+  const { theme, setTheme } = useTheme();
+  return (
+    <div
+      role="group"
+      aria-label="Color theme"
+      className="flex items-center gap-0.5 rounded-xl border border-hairline bg-black/[0.03] p-1 dark:bg-white/[0.04]"
+    >
+      {THEME_OPTIONS.map(({ key, label, Icon }) => {
+        const selected = theme === key;
+        return (
+          <button
+            key={key}
+            type="button"
+            aria-label={label}
+            aria-pressed={selected}
+            title={label}
+            onClick={() => setTheme(key)}
+            className={`relative flex h-7 w-7 items-center justify-center rounded-lg transition-colors sm:h-8 sm:w-8 ${
+              selected
+                ? "text-ink"
+                : "text-subtle hover:text-muted"
+            }`}
+          >
+            {selected && (
+              <motion.span
+                layoutId="themePill"
+                transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                className="absolute inset-0 rounded-lg border border-hairline bg-surface-raised shadow-sm"
+              />
+            )}
+            <Icon size={14} className="relative" />
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
@@ -142,8 +208,13 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setCodeSpaceIndex(null);
     };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [codeSpaceIndex]);
 
   const categories = useMemo(() => {
@@ -172,44 +243,48 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
 
   return (
     <MotionConfig reducedMotion="user">
+      <GradientBackdrop />
+
       <div className="relative z-10">
         {/* Top bar */}
-        <nav className="glass-bar sticky top-0 z-40 border-b border-white/[0.07]">
-          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-rose-500 text-white shadow-lg shadow-orange-500/25">
-                <Layers size={17} strokeWidth={2.2} />
+        <nav className="glass-bar sticky top-0 z-40 border-b border-hairline">
+          <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:px-5 lg:px-8">
+            <a href="#top" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-rose-500 text-white shadow-lg shadow-orange-500/25 sm:h-9 sm:w-9">
+                <Layers size={16} strokeWidth={2.2} />
               </span>
-              <div className="leading-tight">
-                <p className="text-sm font-semibold tracking-tight text-white">
+              <div className="min-w-0 leading-tight">
+                <p className="truncate text-sm font-semibold tracking-tight text-ink">
                   Motion Lab
                 </p>
-                <p className="text-[10px] font-medium tracking-[0.16em] text-slate-500">
+                <p className="hidden text-[10px] font-medium tracking-[0.16em] text-subtle sm:block">
                   SPEC SHOWCASE
                 </p>
               </div>
-            </div>
+            </a>
 
-            <div className="flex items-center gap-2.5">
-              <span className="hidden rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] text-slate-400 sm:inline-flex">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+              <span className="hidden rounded-full border border-hairline bg-black/[0.03] px-3 py-1 font-mono text-[10px] text-muted dark:bg-white/[0.04] xl:inline-flex">
                 {items.length} COMPONENTS
               </span>
+              <ThemeSwitcher />
               <button
                 type="button"
                 onClick={() => setCodeSpaceIndex(0)}
-                className="inline-flex items-center gap-2 rounded-xl border border-orange-400/30 bg-orange-500/12 px-3.5 py-2 text-xs font-semibold text-orange-200 transition-colors hover:bg-orange-500/20"
+                aria-label="Open code space"
+                className="inline-flex items-center gap-2 rounded-xl border border-orange-400/30 bg-orange-500/12 px-2.5 py-2 text-xs font-semibold text-orange-600 transition-colors hover:bg-orange-500/20 dark:text-orange-200 sm:px-3.5"
               >
                 <Code2 size={15} />
-                Code Space
+                <span className="hidden sm:inline">Code Space</span>
               </button>
             </div>
           </div>
         </nav>
 
-        <main className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+        <main id="top" className="mx-auto max-w-7xl px-4 pb-12 sm:px-5 sm:pb-16 lg:px-8">
           {/* Hero */}
-          <header className="relative pt-12 pb-10 sm:pt-16 sm:pb-12">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-slate-300">
+          <header className="relative pt-9 pb-8 sm:pt-16 sm:pb-12">
+            <div className="inline-flex items-center gap-2 rounded-full border border-hairline bg-black/[0.03] px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] text-muted dark:bg-white/[0.04] dark:text-slate-300">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -217,22 +292,22 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
               LIVE INTERACTIVE SPECS
             </div>
 
-            <h1 className="mt-6 max-w-3xl text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.035em] text-ink sm:mt-6 sm:text-5xl lg:text-6xl">
               Interfaces you can{" "}
-              <span className="bg-gradient-to-r from-orange-400 via-amber-300 to-sky-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-orange-500 via-amber-500 to-sky-500 bg-clip-text text-transparent dark:from-orange-400 dark:via-amber-300 dark:to-sky-400">
                 feel.
               </span>
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
               A curated playground of system toggles and tab bar interactions.
               Try every motion, inspect the exact component source in the code
               space, and copy it in one click.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href="#gallery"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-slate-200"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--cta-bg)] px-4 py-2.5 text-xs font-semibold text-[var(--cta-ink)] transition-opacity hover:opacity-85 sm:w-auto"
               >
                 Explore designs
                 <ArrowDownRight size={15} />
@@ -240,79 +315,81 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
               <button
                 type="button"
                 onClick={handleCopyAll}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/[0.09]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-hairline-strong bg-black/[0.03] px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-[var(--hover)] dark:bg-white/[0.04] sm:w-auto"
               >
                 <Copy size={14} />
                 Copy all sources
               </button>
-              <span className="ml-1 font-mono text-[11px] text-slate-500">
+              <span className="text-center font-mono text-[11px] text-subtle sm:ml-1 sm:text-left">
                 Next.js 16 · Framer Motion · lucide-react
               </span>
             </div>
           </header>
 
           {/* Filter bar */}
-          <div className="mb-10 flex flex-col gap-3 border-t border-white/[0.07] pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="thin-scroll flex items-center gap-1 overflow-x-auto rounded-xl border border-white/[0.07] bg-white/[0.03] p-1">
-              {filters.map((option) => {
-                const selected = filter === option.key;
-                return (
-                  <button
-                    key={option.key}
-                    type="button"
-                    onClick={() => setFilter(option.key)}
-                    className={`relative shrink-0 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
-                      selected ? "text-white" : "text-slate-400 hover:text-slate-200"
-                    }`}
-                  >
-                    {selected && (
-                      <motion.span
-                        layoutId="activeFilter"
-                        transition={{ type: "spring", stiffness: 450, damping: 34 }}
-                        className="absolute inset-0 rounded-lg border border-white/12 bg-white/10"
-                      />
-                    )}
-                    <span className="relative flex items-center gap-2">
-                      {option.label}
-                      <span className="font-mono text-[10px] text-slate-500">
-                        {option.count}
+          <div className="mb-8 flex flex-col gap-3 border-t border-hairline pt-5 sm:mb-10 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
+            <div className="thin-scroll -mx-4 flex items-center gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0">
+              <div className="inline-flex items-center gap-1 rounded-xl border border-hairline bg-black/[0.03] p-1 dark:bg-white/[0.03]">
+                {filters.map((option) => {
+                  const selected = filter === option.key;
+                  return (
+                    <button
+                      key={option.key}
+                      type="button"
+                      onClick={() => setFilter(option.key)}
+                      className={`relative shrink-0 rounded-lg px-3 py-2 text-xs font-medium transition-colors sm:px-3.5 ${
+                        selected ? "text-ink" : "text-muted hover:text-ink"
+                      }`}
+                    >
+                      {selected && (
+                        <motion.span
+                          layoutId="activeFilter"
+                          transition={{ type: "spring", stiffness: 450, damping: 34 }}
+                          className="absolute inset-0 rounded-lg border border-hairline-strong bg-[var(--active-pill)]"
+                        />
+                      )}
+                      <span className="relative flex items-center gap-2 whitespace-nowrap">
+                        {option.label}
+                        <span className="font-mono text-[10px] text-subtle">
+                          {option.count}
+                        </span>
                       </span>
-                    </span>
-                  </button>
-                );
-              })}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <p className="text-[11px] text-slate-500">
+            <p className="hidden text-[11px] text-subtle lg:block">
               Tap, hold, and scroll inside each preview
             </p>
           </div>
 
           {/* Grouped sections */}
-          <div id="gallery" className="space-y-14 scroll-mt-24">
+          <div id="gallery" className="space-y-12 scroll-mt-20 sm:space-y-14 sm:scroll-mt-24">
             {categories.map((group) => {
               const meta = CATEGORY_META[group.category];
               return (
                 <section key={group.category}>
                   <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-                    <div>
-                      <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] text-orange-300/90">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] text-orange-600 dark:text-orange-300/90">
                         <Sparkles size={12} />
                         {group.category}
                       </div>
-                      <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                      <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
                         {meta?.title ?? group.category}
                       </h2>
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 text-xs leading-relaxed text-muted">
                         {meta?.description}
                       </p>
                     </div>
-                    <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-slate-500">
+                    <span className="rounded-full border border-hairline bg-black/[0.03] px-2.5 py-1 font-mono text-[10px] text-subtle dark:bg-white/[0.03]">
                       {group.entries.length} SPEC
                       {group.entries.length > 1 ? "S" : ""}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
                     {group.entries.map(({ item, index }) => {
                       const Preview = COMPONENTS[item.slug];
                       const status = statuses[item.id] ?? item.initialStatus;
@@ -327,27 +404,27 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.24) }}
                           whileHover={{ y: -3 }}
-                          className="showcase-card group relative flex flex-col rounded-[22px] border border-white/[0.08] transition-colors hover:border-white/[0.18]"
+                          className="showcase-card group relative flex min-w-0 flex-col rounded-[20px] border border-hairline transition-colors hover:border-hairline-strong sm:rounded-[22px]"
                         >
-                          <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+                          <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-opacity group-hover:opacity-100 dark:via-white/25" />
 
-                          <header className="flex items-start justify-between gap-3 px-5 pt-5 pb-4">
-                            <div className="min-w-0">
-                              <div className="flex items-center gap-2">
-                                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] font-mono text-[11px] font-semibold text-slate-300">
+                          <header className="flex flex-wrap items-start justify-between gap-3 px-4 pt-4 pb-3.5 sm:px-5 sm:pt-5 sm:pb-4">
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-hairline bg-black/[0.03] font-mono text-[11px] font-semibold text-muted dark:bg-white/[0.04] dark:text-slate-300">
                                   {item.badge ?? item.id}
                                 </span>
-                                <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-500">
+                                <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-subtle">
                                   {item.category}
                                 </span>
                               </div>
-                              <h3 className="mt-3 text-lg font-semibold tracking-tight text-white">
+                              <h3 className="mt-3 text-base font-semibold tracking-tight text-ink sm:text-lg">
                                 {item.title}
                               </h3>
-                              <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                              <p className="mt-1 text-xs leading-relaxed text-muted">
                                 {item.summary}
                               </p>
-                              <p className="mt-2 font-mono text-[10px] tracking-wide text-slate-600">
+                              <p className="mt-2 font-mono text-[10px] tracking-wide text-subtle">
                                 {item.statusFlow}
                               </p>
                             </div>
@@ -360,22 +437,22 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                             </div>
                           </header>
 
-                          <div className="px-4 pb-4">
-                            <div className="preview-frame relative h-[380px] overflow-hidden rounded-[16px]">
+                          <div className="px-3 pb-3.5 sm:px-4 sm:pb-4">
+                            <div className="preview-frame relative h-[320px] overflow-hidden rounded-[14px] sm:h-[360px] sm:rounded-[16px] lg:h-[380px]">
                               {Preview ? (
                                 <Preview
                                   onStatusChange={(next) => handleStatus(item.id, next)}
                                 />
                               ) : (
-                                <div className="flex h-full items-center justify-center text-sm text-slate-500">
+                                <div className="flex h-full items-center justify-center text-sm text-muted">
                                   Preview unavailable
                                 </div>
                               )}
                             </div>
                           </div>
 
-                          <footer className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] px-5 py-3.5">
-                            <span className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-slate-500">
+                          <footer className="mt-auto flex flex-col gap-3 border-t border-hairline px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-5">
+                            <span className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-subtle">
                               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400/70" />
                               <span className="truncate">{item.filePath}</span>
                             </span>
@@ -389,7 +466,7 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                                     `${item.slug}.tsx`,
                                   )
                                 }
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:bg-white/10"
+                                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-hairline-strong bg-black/[0.03] px-3 py-2 text-xs font-medium text-ink transition-colors hover:bg-[var(--hover)] dark:bg-white/[0.04] sm:flex-none sm:py-1.5"
                               >
                                 {cardCopied ? (
                                   <Check size={13} className="text-emerald-400" />
@@ -401,7 +478,7 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                               <button
                                 type="button"
                                 onClick={() => setCodeSpaceIndex(index)}
-                                className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-1.5 text-xs font-semibold text-white shadow-md shadow-orange-500/20 transition-opacity hover:opacity-90"
+                                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-2 text-xs font-semibold text-white shadow-md shadow-orange-500/20 transition-opacity hover:opacity-90 sm:flex-none sm:py-1.5"
                               >
                                 <Code2 size={13} />
                                 Code Space
@@ -417,9 +494,43 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
             })}
           </div>
 
-          <footer className="mt-16 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-6 text-[11px] text-slate-500">
-            <span>Motion Lab — built from the local design spec files.</span>
-            <span className="font-mono">Next.js 16 · Tailwind 4 · Framer Motion</span>
+          {/* Author & repository credit */}
+          <footer className="mt-14 flex flex-col gap-4 border-t border-hairline pt-6 text-xs text-muted sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span>
+                Made by{" "}
+                <a
+                  href={AUTHOR_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-ink underline decoration-orange-400/50 underline-offset-4 hover:decoration-orange-400"
+                >
+                  <AtSign size={13} />
+                  @AungPyaeSoneUCS
+                </a>
+              </span>
+              <a
+                href={`mailto:${AUTHOR_EMAIL}`}
+                className="inline-flex items-center gap-1 text-subtle transition-colors hover:text-ink"
+              >
+                <Mail size={12} />
+                {AUTHOR_EMAIL}
+              </a>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a
+                href={REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-mono text-[11px] text-subtle transition-colors hover:text-ink"
+              >
+                Demo_TypeScript
+                <ExternalLink size={11} />
+              </a>
+              <span className="font-mono text-[11px] text-subtle">
+                Next.js 16 · Tailwind 4 · Framer Motion
+              </span>
+            </div>
           </footer>
         </main>
 
@@ -431,36 +542,36 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setCodeSpaceIndex(null)}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-md sm:p-6"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-0 backdrop-blur-md sm:p-6"
             >
               <motion.div
-                initial={{ opacity: 0, scale: 0.97, y: 14 }}
+                initial={{ opacity: 0, scale: 0.98, y: 12 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97, y: 14 }}
+                exit={{ opacity: 0, scale: 0.98, y: 12 }}
                 transition={{ type: "spring", stiffness: 420, damping: 32 }}
                 onClick={(event) => event.stopPropagation()}
-                className="flex h-[min(90vh,900px)] w-full max-w-6xl flex-col overflow-hidden rounded-[24px] border border-white/12 bg-[#101218] shadow-2xl shadow-black/70"
+                className="code-surface flex h-[100dvh] w-full max-w-6xl flex-col overflow-hidden border-hairline shadow-2xl shadow-black/70 sm:h-[min(90vh,900px)] sm:rounded-[24px] sm:border"
               >
                 {/* IDE-style title bar */}
-                <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] bg-[#141720] px-4 py-3 sm:px-5">
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1.5">
+                <div className="code-chrome flex items-center justify-between gap-2 border-b border-hairline px-3 py-2.5 sm:px-5 sm:py-3">
+                  <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                    <div className="hidden items-center gap-1.5 sm:flex">
                       <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
                       <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
                       <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
                     </div>
-                    <div className="hidden h-4 w-px bg-white/10 sm:block" />
-                    <div className="flex items-center gap-2">
-                      <Code2 size={15} className="text-orange-400" />
-                      <span className="text-xs font-semibold text-white">
+                    <div className="hidden h-4 w-px bg-hairline sm:block" />
+                    <div className="flex min-w-0 items-center gap-2">
+                      <Code2 size={15} className="shrink-0 text-orange-400" />
+                      <span className="shrink-0 text-xs font-semibold text-ink">
                         Code Space
                       </span>
-                      <span className="hidden font-mono text-[11px] text-slate-500 sm:inline">
+                      <span className="hidden truncate font-mono text-[11px] text-subtle md:inline">
                         / {activeItem.filePath}
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                     <button
                       type="button"
                       onClick={() =>
@@ -470,22 +581,24 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                           `${activeItem.slug}.tsx`,
                         )
                       }
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-2.5 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:px-3"
                     >
                       {copiedKey === `modal-${activeItem.id}` ? (
                         <Check size={13} />
                       ) : (
                         <Copy size={13} />
                       )}
-                      {copiedKey === `modal-${activeItem.id}`
-                        ? "Copied"
-                        : "Copy Source Code"}
+                      <span className="hidden sm:inline">
+                        {copiedKey === `modal-${activeItem.id}`
+                          ? "Copied"
+                          : "Copy Source Code"}
+                      </span>
                     </button>
                     <button
                       type="button"
                       aria-label="Close code space"
                       onClick={() => setCodeSpaceIndex(null)}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-hairline text-muted transition-colors hover:bg-[var(--hover)] hover:text-ink"
                     >
                       <X size={16} />
                     </button>
@@ -494,14 +607,14 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
 
                 <div className="flex min-h-0 flex-1">
                   {/* File explorer */}
-                  <aside className="thin-scroll hidden w-60 shrink-0 overflow-y-auto border-r border-white/[0.07] bg-[#0D0F14] p-3 md:block">
-                    <p className="px-2 pb-2 text-[10px] font-semibold tracking-[0.18em] text-slate-600">
+                  <aside className="thin-scroll hidden w-60 shrink-0 overflow-y-auto border-r border-hairline bg-black/[0.02] p-3 dark:bg-[#0D0F14] md:block">
+                    <p className="px-2 pb-2 text-[10px] font-semibold tracking-[0.18em] text-subtle">
                       EXPLORER
                     </p>
                     {Array.from(new Set(items.map((item) => item.category))).map(
                       (category) => (
                         <div key={category} className="mb-3">
-                          <p className="px-2 py-1 text-[10px] font-medium text-slate-500">
+                          <p className="px-2 py-1 text-[10px] font-medium text-subtle">
                             {category}
                           </p>
                           {items.map((item, index) =>
@@ -512,8 +625,8 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                                 onClick={() => setCodeSpaceIndex(index)}
                                 className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[11px] transition-colors ${
                                   index === codeSpaceIndex
-                                    ? "bg-white/10 text-white"
-                                    : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
+                                    ? "bg-[var(--active-pill)] font-medium text-ink"
+                                    : "text-muted hover:bg-[var(--hover)] hover:text-ink"
                                 }`}
                               >
                                 <FileCode2 size={13} className="shrink-0 text-sky-400/80" />
@@ -530,19 +643,19 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
 
                   {/* Editor column */}
                   <div className="flex min-w-0 flex-1 flex-col">
-                    <div className="thin-scroll flex items-center gap-1 overflow-x-auto border-b border-white/[0.07] bg-[#0F1117] px-3 py-2">
+                    <div className="code-tabs thin-scroll flex items-center gap-1 overflow-x-auto border-b border-hairline px-2 py-2 sm:px-3">
                       {items.map((item, index) => (
                         <button
                           key={item.id}
                           type="button"
                           onClick={() => setCodeSpaceIndex(index)}
-                          className={`shrink-0 rounded-lg px-3 py-1.5 font-mono text-[11px] transition-colors ${
+                          className={`shrink-0 rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition-colors sm:px-3 ${
                             index === codeSpaceIndex
-                              ? "bg-white/10 text-white"
-                              : "text-slate-500 hover:bg-white/5 hover:text-slate-300"
+                              ? "bg-[var(--active-pill)] font-medium text-ink"
+                              : "text-subtle hover:bg-[var(--hover)] hover:text-ink"
                           }`}
                         >
-                          <span className="mr-1.5 text-slate-600">
+                          <span className="mr-1.5 text-subtle">
                             {item.badge ?? item.id}
                           </span>
                           {item.slug}.tsx
@@ -550,16 +663,16 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                       ))}
                     </div>
 
-                    <div className="thin-scroll flex-1 overflow-auto bg-[#0B0D12] p-4 sm:p-5">
+                    <div className="thin-scroll code-surface flex-1 overflow-auto p-3 sm:p-5">
                       <CodeBlock code={activeItem.source} />
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-white/[0.07] bg-[#101218] px-4 py-2 font-mono text-[11px] text-slate-500 sm:px-5">
-                      <span>
+                    <div className="code-chrome flex items-center justify-between gap-3 border-t border-hairline px-3 py-2 font-mono text-[10px] text-subtle sm:px-5 sm:text-[11px]">
+                      <span className="truncate">
                         {activeItem.source.replace(/\r\n/g, "\n").split("\n").length} lines
-                        · Framer Motion + lucide-react
+                        <span className="hidden sm:inline"> · Framer Motion + lucide-react</span>
                       </span>
-                      <span>ESC to close</span>
+                      <span className="shrink-0">ESC to close</span>
                     </div>
                   </div>
                 </div>
@@ -576,9 +689,9 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 450, damping: 30 }}
-              className="fixed right-5 bottom-5 z-[60] flex items-center gap-2.5 rounded-xl border border-emerald-400/25 bg-[#141820]/95 px-4 py-2.5 text-xs font-medium text-white shadow-2xl shadow-black/50 backdrop-blur-md"
+              className="fixed right-4 bottom-4 z-[60] flex items-center gap-2.5 rounded-xl border border-emerald-400/25 bg-[var(--surface-raised)] px-4 py-2.5 text-xs font-medium text-ink shadow-2xl shadow-black/50 sm:right-5 sm:bottom-5"
             >
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-500 dark:text-emerald-300">
                 <Check size={12} />
               </span>
               {toast}

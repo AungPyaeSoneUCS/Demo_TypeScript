@@ -5,6 +5,19 @@ import type { ReactNode } from "react";
 const TOKEN =
   /(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|(<\/?[A-Za-z][\w.-]*)|\b(import|export|from|default|function|const|let|return|if|else|type|interface|as|new|await|async|true|false|null|undefined|typeof|void)\b|(\b\d+(?:\.\d+)?\b)|(\b[a-zA-Z][\w-]*(?==))/g;
 
+const CLASSES = {
+  comment: "italic",
+  string: "",
+  tag: "",
+  keyword: "",
+  number: "",
+  attribute: "",
+} as const;
+
+function tokenStyle(kind: keyof typeof CLASSES): ReactNode[] {
+  return [CLASSES[kind], `tok-${kind}`];
+}
+
 function highlight(line: string): ReactNode[] {
   const parts: ReactNode[] = [];
   let last = 0;
@@ -16,23 +29,27 @@ function highlight(line: string): ReactNode[] {
       parts.push(line.slice(last, match.index));
     }
     const [text, comment, string, tag, keyword, number, attribute] = match;
-    const className = comment
-      ? "text-slate-500 italic"
+    const kind: (keyof typeof CLASSES) | null = comment
+      ? "comment"
       : string
-        ? "text-emerald-300/90"
+        ? "string"
         : tag
-          ? "text-sky-300"
+          ? "tag"
           : keyword
-            ? "text-violet-300"
+            ? "keyword"
             : number
-              ? "text-amber-300"
+              ? "number"
               : attribute
-                ? "text-orange-300/85"
-                : "";
+                ? "attribute"
+                : null;
     parts.push(
-      <span key={match.index} className={className}>
-        {text}
-      </span>,
+      kind ? (
+        <span key={match.index} className={tokenStyle(kind).join(" ")}>
+          {text}
+        </span>
+      ) : (
+        text
+      ),
     );
     last = match.index + text.length;
   }
@@ -47,11 +64,11 @@ export default function CodeBlock({ code }: { code: string }) {
   const lines = code.replace(/\r\n/g, "\n").split("\n");
 
   return (
-    <pre className="min-w-max font-mono text-[12.5px] leading-[1.7] text-slate-200">
+    <pre className="min-w-max font-mono text-[12px] leading-[1.7] sm:text-[12.5px]">
       <code>
         {lines.map((line, index) => (
-          <div key={index} className="flex hover:bg-white/[0.035]">
-            <span className="w-12 shrink-0 select-none pr-4 text-right text-slate-600">
+          <div key={index} className="code-line flex hover:brightness-95">
+            <span className="tok-line-no w-10 shrink-0 select-none pr-3 text-right sm:w-12 sm:pr-4">
               {index + 1}
             </span>
             <span className="whitespace-pre">{highlight(line)}</span>
