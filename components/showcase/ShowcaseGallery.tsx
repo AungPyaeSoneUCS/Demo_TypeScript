@@ -29,6 +29,7 @@ import LongPressSwitch from "@/components/tabbars/LongPressSwitch";
 import BadgeCatch from "@/components/tabbars/BadgeCatch";
 import CodeBlock from "@/components/showcase/CodeBlock";
 import GradientBackdrop from "@/components/showcase/GradientBackdrop";
+import TypingEffect from "@/components/showcase/TypingEffect";
 import { useTheme, type Theme } from "@/components/showcase/ThemeProvider";
 
 type StatusHandler = { onStatusChange?: (status: string) => void };
@@ -298,7 +299,18 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                 feel.
               </span>
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+            <div className="mt-4 flex min-h-6 items-center gap-2 sm:min-h-7">
+              <span className="font-mono text-sm text-subtle sm:text-base">&gt;</span>
+              <TypingEffect
+                words={[
+                  "feel the motion.",
+                  "inspect the source.",
+                  "copy in one click.",
+                  "ship with confidence.",
+                ]}
+              />
+            </div>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
               A curated playground of system toggles and tab bar interactions.
               Try every motion, inspect the exact component source in the code
               space, and copy it in one click.

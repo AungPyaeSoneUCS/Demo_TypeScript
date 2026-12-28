@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Motion Lab — Interactive Design Showcase by AungPyaeSoneUCS">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090b10">
+        <animate attributeName="stop-color" values="#090b10;#160e26;#081924;#090b10" dur="16s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="55%" stop-color="#111420">
+        <animate attributeName="stop-color" values="#111420;#0d2230;#22142b;#111420" dur="16s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#0a0c12">
+        <animate attributeName="stop-color" values="#0a0c12;#1d1220;#0a1e26;#0a0c12" dur="16s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+
+    <radialGradient id="orbA">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orbB">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orbC">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#fde68a" />
+      <stop offset="100%" stop-color="#7dd3fc" />
+    </linearGradient>
+
+    <linearGradient id="typeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fb923c" />
+      <stop offset="50%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#ffffff" fill-opacity="0.10" />
+    </pattern>
+
+    <!-- Typing clips: 3 phrases x 4s each inside a 12s loop -->
+    <clipPath id="type1">
+      <rect x="422" y="176" width="0" height="56">
+        <animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="discrete"
+          keyTimes="0;0.02;0.04;0.06;0.08;0.10;0.30;0.32;1"
+          values="0;18;36;54;72;90;90;0;0" />
+      </rect>
+    </clipPath>
+    <clipPath id="type2">
+      <rect x="422" y="176" width="0" height="56">
+        <animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="discrete"
+          keyTimes="0;0.35;0.37;0.39;0.41;0.43;0.45;0.47;0.63;0.65;1"
+          values="0;0;18;36;54;72;108;144;144;0;0" />
+      </rect>
+    </clipPath>
+    <clipPath id="type3">
+      <rect x="422" y="176" width="0" height="56">
+        <animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="discrete"
+          keyTimes="0;0.68;0.70;0.72;0.74;0.76;0.96;0.98;1"
+          values="0;0;20;40;60;90;90;0;0" />
+      </rect>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#bg)" />
+  <rect width="1200" height="320" fill="url(#dots)" />
+
+  <circle cx="180" cy="70" r="260" fill="url(#orbA)">
+    <animate attributeName="cx" values="180;300;140;180" dur="18s" repeatCount="indefinite" />
+    <animate attributeName="cy" values="70;130;40;70" dur="18s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="1010" cy="80" r="250" fill="url(#orbB)">
+    <animate attributeName="cx" values="1010;880;1080;1010" dur="22s" repeatCount="indefinite" />
+    <animate attributeName="cy" values="80;160;50;80" dur="22s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="660" cy="310" r="220" fill="url(#orbC)">
+    <animate attributeName="cx" values="660;520;780;660" dur="26s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Top border highlight -->
+  <rect x="0" y="0" width="1200" height="2" fill="url(#titleGrad)" fill-opacity="0.55" />
+
+  <!-- Live pill -->
+  <g transform="translate(64, 46)">
+    <rect x="0" y="0" width="196" height="28" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14" />
+    <circle cx="18" cy="14" r="4" fill="#34d399">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+    <text x="32" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.8" fill="#cbd5e1">LIVE INTERACTIVE SPECS</text>
+  </g>
+
+  <!-- Title -->
+  <text x="64" y="142" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="64" font-weight="700" letter-spacing="-2" fill="url(#titleGrad)">Motion Lab</text>
+  <text x="64" y="170" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="500" fill="#94a3b8">Interactive Design Showcase · Next.js 16 + Framer Motion</text>
+
+  <!-- Typing effect line -->
+  <text x="64" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" font-weight="600" fill="#f8fafc">Interfaces you can<tspan dx="14" fill="url(#typeGrad)"></tspan></text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" font-weight="700" fill="url(#typeGrad)">
+    <text x="422" y="222" clip-path="url(#type1)">feel.</text>
+    <text x="422" y="222" clip-path="url(#type2)">inspect.</text>
+    <text x="422" y="222" clip-path="url(#type3)">copy.</text>
+  </g>
+  <rect x="422" y="196" width="3" height="32" rx="1.5" fill="#fbbf24">
+    <animate attributeName="x" dur="12s" repeatCount="indefinite" calcMode="discrete"
+      keyTimes="0;0.02;0.04;0.06;0.08;0.10;0.30;0.32;0.37;0.39;0.41;0.43;0.45;0.47;0.63;0.65;0.70;0.72;0.74;0.76;0.96;0.98;1"
+      values="422;440;458;476;494;512;512;422;440;458;476;494;530;566;566;422;442;462;482;512;512;422;422" />
+    <animate attributeName="opacity" values="1;1;0;0;1" dur="1s" repeatCount="indefinite" />
+  </rect>
+
+  <!-- Footer credits -->
+  <line x1="64" y1="266" x2="1136" y2="266" stroke="#ffffff" stroke-opacity="0.10" />
+  <text x="64" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#94a3b8">OWNED BY @AungPyaeSoneUCS  ·  github.com/AungPyaeSoneUCS/Demo_TypeScript</text>
+  <text x="1136" y="292" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#64748b">8 SOURCES · COPY · CODE SPACE · DAY / NIGHT</text>
+</svg>
