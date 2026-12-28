@@ -121,9 +121,9 @@ export default function BadgeCatch({
               D
             </span>
             <div className="min-w-0 leading-tight">
-              <p className="text-[11px] font-semibold">Dimas</p>
+              <p className="text-[11px] font-semibold">AungPyaeSoneUCS</p>
               <p className="truncate text-[10px] text-slate-600">
-                &ldquo;PR merged. Ship it!&rdquo;
+                &ldquo;OTP verified. Ship it!&rdquo;
               </p>
             </div>
           </motion.div>

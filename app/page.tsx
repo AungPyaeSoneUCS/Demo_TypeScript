@@ -6,6 +6,18 @@ import ShowcaseGallery, {
 
 const SPECS = [
   {
+    id: "AUTH-01",
+    badge: "15",
+    slug: "GlassyOtpV15",
+    title: "Glassy OTP V15",
+    category: "AUTH / VERIFICATION",
+    statusFlow: "ENTER CODE → VERIFYING → VERIFIED → YOU'RE VERIFIED",
+    initialStatus: "ENTER CODE",
+    filePath: "components/GlassyOtpV15.tsx",
+    summary:
+      "Glassmorphic 4-digit OTP that morphs into a 2×2 grid, draws a glowing cross-link, merges to a check, and reveals a success screen.",
+  },
+  {
     id: "SYS-01",
     badge: "01",
     slug: "AirplaneMode",
@@ -93,7 +105,7 @@ const SPECS = [
     initialStatus: "WAITING...",
     filePath: "components/tabbars/BadgeCatch.tsx",
     summary:
-      "Frosted dock where a red orb arcs from Dimas's message into the Chat badge with a squash-and-stretch catch.",
+      "Frosted dock where a red orb arcs from AungPyaeSoneUCS's message into the Chat badge with a squash-and-stretch catch.",
   },
 ] as const;
 

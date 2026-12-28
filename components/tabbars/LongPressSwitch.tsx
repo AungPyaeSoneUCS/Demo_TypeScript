@@ -1,14 +1,14 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Heart, Home, Plus, Search } from "lucide-react";
 
-type Account = "rani" | "chadha studio";
+type Account = "AungPyaeSoneUCS" | "Demo Workspace";
 
 const ACCOUNTS: { id: Account; initial: string; color: string }[] = [
-  { id: "rani", initial: "r", color: "#8B5CF6" },
-  { id: "chadha studio", initial: "C", color: "#3B82F6" },
+  { id: "AungPyaeSoneUCS", initial: "A", color: "#8B5CF6" },
+  { id: "Demo Workspace", initial: "D", color: "#3B82F6" },
 ];
 
 export default function LongPressSwitch({
@@ -16,7 +16,7 @@ export default function LongPressSwitch({
 }: {
   onStatusChange?: (status: string) => void;
 }) {
-  const [account, setAccount] = useState<Account>("rani");
+  const [account, setAccount] = useState<Account>("AungPyaeSoneUCS");
   const [holding, setHolding] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -37,7 +37,7 @@ export default function LongPressSwitch({
   };
 
   const startHold = () => {
-    cancelHold();
+    if (menuOpen) return;
     setHolding(true);
     holdTimer.current = setTimeout(() => {
       setHolding(false);
@@ -46,59 +46,55 @@ export default function LongPressSwitch({
     }, 350);
   };
 
-  const selectAccount = (next: Account) => {
+  const handleAccount = (next: Account) => {
     setAccount(next);
     setMenuOpen(false);
-    onStatusChange?.("SWITCHED");
     setToast(`Switched to ${next}`);
+    onStatusChange?.("SWITCHED");
     if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 3200);
+    toastTimer.current = setTimeout(() => setToast(null), 1800);
   };
 
-  const current = ACCOUNTS.find((item) => item.id === account) ?? ACCOUNTS[0];
+  const active = ACCOUNTS.find((entry) => entry.id === account) ?? ACCOUNTS[0];
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#14161B] text-slate-200">
-      {/* Dark-mode skeleton canvas */}
-      <div className="space-y-4 px-6 pt-7 pb-28">
-        <div className="h-3 w-24 rounded-full bg-white/10" />
-        <div className="h-28 rounded-2xl bg-[#1E2128] p-4">
-          <div className="h-3 w-20 rounded-full bg-white/10" />
-          <div className="mt-3 h-2.5 w-36 rounded-full bg-white/6" />
-          <div className="mt-2 h-2.5 w-24 rounded-full bg-white/5" />
+    <div
+      className="relative h-full w-full overflow-hidden bg-[#14161B] text-white"
+      onClick={() => {
+        if (menuOpen) {
+          setMenuOpen(false);
+          onStatusChange?.("LONG PRESS");
+        }
+      }}
+    >
+      {/* Skeleton content */}
+      <div className="space-y-4 px-6 pt-7">
+        <div className="flex items-center justify-between">
+          <div className="h-2.5 w-24 rounded-full bg-white/10" />
+          <div className="h-8 w-8 rounded-full bg-white/10" />
         </div>
-        <div className="space-y-3 rounded-2xl bg-[#1E2128] p-4">
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-xl bg-white/8" />
-            <div className="flex-1 space-y-2">
-              <div className="h-2.5 w-3/4 rounded-full bg-white/10" />
-              <div className="h-2 w-1/2 rounded-full bg-white/5" />
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-xl bg-white/8" />
-            <div className="flex-1 space-y-2">
-              <div className="h-2.5 w-2/3 rounded-full bg-white/10" />
-              <div className="h-2 w-1/3 rounded-full bg-white/5" />
-            </div>
-          </div>
+        <div className="grid grid-cols-3 gap-3 pt-2">
+          {[0, 1, 2, 3, 4, 5].map((index) => (
+            <div
+              key={index}
+              className={`h-20 rounded-xl ${
+                index % 2 === 0 ? "bg-white/[0.06]" : "bg-white/[0.035]"
+              }`}
+            />
+          ))}
         </div>
       </div>
 
-      {/* Hint */}
-      <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-[10px] font-medium tracking-wide text-white/70 backdrop-blur-sm">
-        HOLD AVATAR 350ms
-      </div>
-
-      {/* Confirmation toast dropping from the top */}
+      {/* Confirmation toast */}
       <AnimatePresence>
         {toast && (
           <motion.div
+            key={toast}
             initial={{ y: -30, opacity: 0 }}
             animate={{ y: 8, opacity: 1 }}
-            exit={{ y: -24, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 420, damping: 30 }}
-            className="absolute top-0 left-1/2 z-30 -translate-x-1/2 rounded-full border border-white/10 bg-[#222630] px-4 py-2 text-xs font-medium whitespace-nowrap text-white shadow-xl"
+            exit={{ y: -30, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 420, damping: 28 }}
+            className="absolute top-2 left-1/2 z-30 -translate-x-1/2 rounded-full bg-[#2A2E38] px-4 py-2 text-[11px] font-medium text-white/90 shadow-lg"
           >
             {toast}
           </motion.div>
@@ -111,25 +107,34 @@ export default function LongPressSwitch({
           <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 8 }}
-            transition={{ type: "spring", stiffness: 420, damping: 30 }}
-            style={{ transformOrigin: "bottom right" }}
-            className="absolute right-3 bottom-[80px] z-20 w-48 rounded-xl border border-white/10 bg-[#222630] p-1.5 shadow-2xl shadow-black/60"
+            exit={{ opacity: 0, scale: 0.92, y: 8 }}
+            transition={{ type: "spring", stiffness: 420, damping: 28 }}
+            style={{ originX: 1, originY: 1 }}
+            onClick={(event) => event.stopPropagation()}
+            className="absolute right-6 bottom-[84px] z-20 w-52 overflow-hidden rounded-xl border border-white/10 bg-[#222630] p-1.5 shadow-2xl"
           >
-            {ACCOUNTS.map((item) => (
+            <p className="px-3 pt-2 pb-1.5 text-[10px] font-semibold tracking-wider text-white/40">
+              SWITCH ACCOUNT
+            </p>
+            {ACCOUNTS.map((entry) => (
               <button
-                key={item.id}
+                key={entry.id}
                 type="button"
-                onClick={() => selectAccount(item.id)}
-                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs text-slate-200 transition-colors hover:bg-white/8"
+                onClick={() => handleAccount(entry.id)}
+                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors hover:bg-white/5 ${
+                  account === entry.id ? "bg-white/[0.04]" : ""
+                }`}
               >
                 <span
-                  className="flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold text-white"
-                  style={{ backgroundColor: item.color }}
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold uppercase text-white"
+                  style={{ backgroundColor: entry.color }}
                 >
-                  {item.initial}
+                  {entry.initial}
                 </span>
-                <span>{item.id}</span>
+                <span className="flex-1 capitalize">{entry.id}</span>
+                {account === entry.id && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                )}
               </button>
             ))}
             <div className="my-1 h-px bg-white/10" />
@@ -139,66 +144,56 @@ export default function LongPressSwitch({
                 setMenuOpen(false);
                 onStatusChange?.("LONG PRESS");
               }}
-              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs text-slate-400 transition-colors hover:bg-white/8 hover:text-white"
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-white/60 hover:bg-white/5"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-dashed border-white/20">
-                <Plus size={13} />
+              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-white/60">
+                <Plus size={14} />
               </span>
-              <span>Add account</span>
+              Add account
             </button>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Dark bottom tab bar */}
-      <div className="absolute inset-x-0 bottom-0 flex h-[68px] items-center justify-around border-t border-white/8 bg-[#1E2128] px-3">
-        <button
-          type="button"
-          aria-label="Home"
-          className="text-slate-400"
-        >
-          <Home size={21} strokeWidth={1.75} />
-        </button>
-        <button
-          type="button"
-          aria-label="Search"
-          className="text-slate-400"
-        >
-          <Search size={21} strokeWidth={1.75} />
-        </button>
-        <button
-          type="button"
-          aria-label="Heart"
-          className="text-slate-400"
-        >
-          <Heart size={21} strokeWidth={1.75} />
-        </button>
-
-        {/* Long-press profile avatar */}
-        <button
-          type="button"
-          aria-label="Hold to switch account"
-          onPointerDown={startHold}
-          onPointerUp={cancelHold}
-          onPointerLeave={cancelHold}
-          onPointerCancel={cancelHold}
-          onContextMenu={(event) => event.preventDefault()}
-          className="relative flex h-10 w-10 select-none items-center justify-center rounded-full outline-none"
-        >
-          <motion.span
-            animate={{ scale: holding ? [1, 1.28] : 1, opacity: holding ? [0.8, 0] : 0 }}
-            transition={{ duration: 0.35, repeat: holding ? Infinity : 0 }}
-            className="absolute inset-0 rounded-full ring-2 ring-[#8B5CF6]"
-          />
-          <motion.span
-            animate={{ scale: holding ? 0.88 : 1 }}
-            transition={{ type: "spring", stiffness: 500, damping: 30 }}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold text-white ring-2 ring-[#8B5CF6] ring-offset-2 ring-offset-[#1E2128]"
-            style={{ backgroundColor: current.color }}
+      {/* Bottom tab bar */}
+      <div className="absolute inset-x-0 bottom-0 flex h-[68px] items-center justify-around border-t border-white/5 bg-[#1E2128] px-4">
+        {[Home, Search, Heart].map((Icon, index) => (
+          <button
+            key={index}
+            type="button"
+            aria-label={["Home", "Search", "Likes"][index]}
+            className="text-white/40 transition-colors hover:text-white/70"
           >
-            {current.initial}
-          </motion.span>
-        </button>
+            <Icon size={20} strokeWidth={1.75} />
+          </button>
+        ))}
+
+        {/* Profile avatar — long press to switch */}
+        <div className="relative">
+          <motion.button
+            type="button"
+            aria-label="Hold to switch account"
+            onPointerDown={startHold}
+            onPointerUp={cancelHold}
+            onPointerLeave={cancelHold}
+            onPointerCancel={cancelHold}
+            animate={{ scale: holding ? 0.92 : 1 }}
+            transition={{ type: "spring", stiffness: 500, damping: 30 }}
+            className="relative flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold uppercase text-white outline-none ring-2 ring-[#8B5CF6] ring-offset-2 ring-offset-[#1E2128]"
+            style={{ backgroundColor: active.color }}
+          >
+            {active.initial}
+          </motion.button>
+          {holding && (
+            <motion.span
+              aria-hidden="true"
+              initial={{ scale: 1, opacity: 0.6 }}
+              animate={{ scale: 1.9, opacity: 0 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="pointer-events-none absolute inset-0 rounded-full bg-[#8B5CF6]"
+            />
+          )}
+        </div>
       </div>
     </div>
   );

@@ -27,6 +27,7 @@ import CentreButtonMenu from "@/components/tabbars/CentreButtonMenu";
 import HideOnScroll from "@/components/tabbars/HideOnScroll";
 import LongPressSwitch from "@/components/tabbars/LongPressSwitch";
 import BadgeCatch from "@/components/tabbars/BadgeCatch";
+import GlassyOtpV15 from "@/components/GlassyOtpV15";
 import CodeBlock from "@/components/showcase/CodeBlock";
 import GradientBackdrop from "@/components/showcase/GradientBackdrop";
 import TypingEffect from "@/components/showcase/TypingEffect";
@@ -35,6 +36,7 @@ import { useTheme, type Theme } from "@/components/showcase/ThemeProvider";
 type StatusHandler = { onStatusChange?: (status: string) => void };
 
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
+  GlassyOtpV15,
   AirplaneMode,
   WifiFill,
   FloatingPill,
@@ -46,6 +48,10 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
 };
 
 const CATEGORY_META: Record<string, { title: string; description: string }> = {
+  "AUTH / VERIFICATION": {
+    title: "Auth & Verification",
+    description: "Glassmorphic sign-in flows with expressive state transitions.",
+  },
   "01 / SYSTEM": {
     title: "System Toggles",
     description: "Tactile controls with sequential illumination and spring feedback.",
@@ -59,6 +65,8 @@ const CATEGORY_META: Record<string, { title: string; description: string }> = {
 const AUTHOR_URL = "https://github.com/AungPyaeSoneUCS";
 const REPO_URL = "https://github.com/AungPyaeSoneUCS/Demo_TypeScript";
 const AUTHOR_EMAIL = "aungpyaesone@ucsy.edu.mm";
+const AUTHOR_PHONE = "09674000113";
+const AUTHOR_REGION = "Myanmar Region";
 
 export type ShowcaseItem = {
   id: string;
@@ -74,7 +82,7 @@ export type ShowcaseItem = {
 };
 
 function statusClasses(status: string) {
-  if (status === "IN FLIGHT") {
+  if (status === "IN FLIGHT" || status === "VERIFYING..." || status === "MERGING...") {
     return {
       pill: "border-amber-400/25 bg-amber-400/10 text-amber-500 dark:text-amber-300",
       dot: "bg-[#F59E0B]",
@@ -86,7 +94,13 @@ function statusClasses(status: string) {
       dot: "bg-[#38BDF8]",
     };
   }
-  if (status === "ONLINE" || status === "SEARCHING") {
+  if (status === "WRONG CODE") {
+    return {
+      pill: "border-rose-400/25 bg-rose-400/10 text-rose-500 dark:text-rose-300",
+      dot: "bg-rose-400",
+    };
+  }
+  if (status === "ONLINE" || status === "SEARCHING" || status === "ENTER CODE") {
     return {
       pill: "border-hairline bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400",
       dot: "bg-slate-400 dark:bg-slate-500",
@@ -528,6 +542,11 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                 <Mail size={12} />
                 {AUTHOR_EMAIL}
               </a>
+              <span className="inline-flex items-center gap-1 text-subtle">
+                <span className="font-mono text-[11px]">{AUTHOR_PHONE}</span>
+                <span className="text-muted">·</span>
+                <span>{AUTHOR_REGION}</span>
+              </span>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <a

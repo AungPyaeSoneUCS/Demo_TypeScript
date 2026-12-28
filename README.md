@@ -44,6 +44,7 @@ Implementation: `components/showcase/TypingEffect.tsx` (client component, type/d
 
 | ID | Design | Component | Live status flow |
 |---:|---|---|---|
+| 15 | **Glassy OTP V15** | `components/GlassyOtpV15.tsx` | `ENTER CODE` → `VERIFYING` → `VERIFIED` → `YOU'RE VERIFIED` |
 | 01 | **Airplane Mode** | `components/toggles/AirplaneMode.tsx` | `ONLINE` → `IN FLIGHT` |
 | 02 | **Wi-Fi Fill** | `components/toggles/WifiFill.tsx` | `SEARCHING` → `CONNECTED` |
 | 01 | **Floating Pill** | `components/tabbars/FloatingPill.tsx` | `TAP SAVED` → `OUTLINE → FILLED` |
@@ -165,11 +166,14 @@ DemoDesign/
 <div align="center">
 
 **AungPyaeSoneUCS**  
-[@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS) · [aungpyaesone@ucsy.edu.mm](mailto:aungpyaesone@ucsy.edu.mm)
+[@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS) · [aungpyaesone@ucsy.edu.mm](mailto:aungpyaesone@ucsy.edu.mm)  
+`09674000113` · Myanmar Region
 
 Repository: [AungPyaeSoneUCS/Demo_TypeScript](https://github.com/AungPyaeSoneUCS/Demo_TypeScript)
 
 </div>
+
+> Demo identity used across the showcase (messages / OTP / login flows): **AungPyaeSoneUCS** · **aungpyaesone@ucsy.edu.mm** · **09674000113** (Myanmar Region)
 
 ## 📄 License
 
