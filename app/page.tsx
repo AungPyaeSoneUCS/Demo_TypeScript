@@ -1,0 +1,110 @@
+import fs from "node:fs";
+import path from "node:path";
+import ShowcaseGallery, {
+  type ShowcaseItem,
+} from "@/components/showcase/ShowcaseGallery";
+
+const SPECS = [
+  {
+    id: "SYS-01",
+    badge: "01",
+    slug: "AirplaneMode",
+    title: "Airplane Mode",
+    category: "01 / SYSTEM",
+    statusFlow: "ONLINE → IN FLIGHT",
+    initialStatus: "ONLINE",
+    filePath: "components/toggles/AirplaneMode.tsx",
+    summary:
+      "Dark matte track with a spring-sliding amber thumb and a plane that rotates into level flight.",
+  },
+  {
+    id: "SYS-02",
+    badge: "02",
+    slug: "WifiFill",
+    title: "Wi-Fi Fill",
+    category: "01 / SYSTEM",
+    statusFlow: "SEARCHING → CONNECTED",
+    initialStatus: "SEARCHING",
+    filePath: "components/toggles/WifiFill.tsx",
+    summary:
+      "Dark circular button with custom Wi-Fi SVG that lights up dot-to-arc in staggered blue-to-white steps.",
+  },
+  {
+    id: "01",
+    slug: "FloatingPill",
+    title: "Floating Pill",
+    category: "TAB BAR • PART 2",
+    statusFlow: "TAP SAVED → OUTLINE → FILLED",
+    initialStatus: "TAP SAVED",
+    filePath: "components/tabbars/FloatingPill.tsx",
+    summary:
+      "Detached dark capsule with outline-to-filled icon spring pops and a gliding orange indicator dot.",
+  },
+  {
+    id: "02",
+    slug: "LiquidNotch",
+    title: "Liquid Notch",
+    category: "TAB BAR • PART 2",
+    statusFlow: "TAP LIKES → NOTCH ON LIKES",
+    initialStatus: "TAP LIKES",
+    filePath: "components/tabbars/LiquidNotch.tsx",
+    summary:
+      "Spring-driven SVG concave cutout carrying an emerald active bubble across the bottom bar.",
+  },
+  {
+    id: "03",
+    slug: "CentreButtonMenu",
+    title: "Centre Button Menu",
+    category: "TAB BAR • PART 2",
+    statusFlow: "TAP + → MENU OPEN",
+    initialStatus: "TAP +",
+    filePath: "components/tabbars/CentreButtonMenu.tsx",
+    summary:
+      "Raised purple FAB morphs into a dark × and fans out three colorful radial actions.",
+  },
+  {
+    id: "04",
+    slug: "HideOnScroll",
+    title: "Hide on Scroll",
+    category: "TAB BAR • PART 2",
+    statusFlow: "SCROLL DOWN → BAR HIDDEN → SCROLL UP · BACK",
+    initialStatus: "SCROLL DOWN",
+    filePath: "components/tabbars/HideOnScroll.tsx",
+    summary:
+      "Direction-aware labeled tab bar that slides away on scroll down and springs back on scroll up.",
+  },
+  {
+    id: "05",
+    slug: "LongPressSwitch",
+    title: "Long-Press Switch",
+    category: "TAB BAR • PART 2",
+    statusFlow: "LONG PRESS → PICK ACCOUNT → SWITCHED",
+    initialStatus: "LONG PRESS",
+    filePath: "components/tabbars/LongPressSwitch.tsx",
+    summary:
+      "Hold the ringed avatar for 350ms to open an account popover with a confirmation toast.",
+  },
+  {
+    id: "06",
+    slug: "BadgeCatch",
+    title: "Badge Catch",
+    category: "TAB BAR • PART 2",
+    statusFlow: "WAITING... → NEW MESSAGE → BADGE: 4",
+    initialStatus: "WAITING...",
+    filePath: "components/tabbars/BadgeCatch.tsx",
+    summary:
+      "Frosted dock where a red orb arcs from Dimas's message into the Chat badge with a squash-and-stretch catch.",
+  },
+] as const;
+
+export default function Home() {
+  const items: ShowcaseItem[] = SPECS.map((spec) => ({
+    ...spec,
+    source: fs.readFileSync(
+      path.join(/* turbopackIgnore: true */ process.cwd(), spec.filePath),
+      "utf8",
+    ),
+  }));
+
+  return <ShowcaseGallery items={items} />;
+}
