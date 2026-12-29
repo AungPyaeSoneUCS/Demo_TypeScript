@@ -45,6 +45,7 @@ Implementation: `components/showcase/TypingEffect.tsx` (client component, type/d
 | ID | Design | Component | Live status flow |
 |---:|---|---|---|
 | 06 | **Morph** | `components/buttons/MorphButton.tsx` | `ADD ITEM` → `MORPHED` |
+| 05 | **Glow** | `components/buttons/GlowButton.tsx` | `GLOWING` → `DIMMED` |
 | 15 | **Glassy OTP V15** | `components/GlassyOtpV15.tsx` | `ENTER CODE` → `VERIFYING` → `VERIFIED` → `YOU'RE VERIFIED` |
 | 01 | **Airplane Mode** | `components/toggles/AirplaneMode.tsx` | `ONLINE` → `IN FLIGHT` |
 | 02 | **Wi-Fi Fill** | `components/toggles/WifiFill.tsx` | `SEARCHING` → `CONNECTED` |
@@ -115,6 +116,7 @@ DemoDesign/
 │   │   └── TypingEffect.tsx      # Hero typing / deleting animation
 │   │
 │   ├── buttons/                  # Interactive button spec components
+│   │   ├── GlowButton.tsx        # 05 — rotating conic-gradient light runs around the edge
 │   │   └── MorphButton.tsx       # 06 — pill label folds into a circular + icon
 │   │
 │   ├── tabbars/                  # Interactive tab bar spec components

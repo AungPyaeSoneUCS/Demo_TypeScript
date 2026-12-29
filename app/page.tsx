@@ -6,6 +6,18 @@ import ShowcaseGallery, {
 
 const SPECS = [
   {
+    id: "BTN-05",
+    badge: "05",
+    slug: "GlowButton",
+    title: "Glow",
+    category: "BUTTONS / INTERACTION",
+    statusFlow: "GLOWING → DIMMED",
+    initialStatus: "GLOWING",
+    filePath: "components/buttons/GlowButton.tsx",
+    summary:
+      "Dark matte pill with a rotating cyan-indigo conic beam and soft ambient halo running around the edge.",
+  },
+  {
     id: "BTN-06",
     badge: "06",
     slug: "MorphButton",

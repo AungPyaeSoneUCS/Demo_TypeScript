@@ -28,6 +28,7 @@ import HideOnScroll from "@/components/tabbars/HideOnScroll";
 import LongPressSwitch from "@/components/tabbars/LongPressSwitch";
 import BadgeCatch from "@/components/tabbars/BadgeCatch";
 import GlassyOtpV15 from "@/components/GlassyOtpV15";
+import GlowButton from "@/components/buttons/GlowButton";
 import MorphButton from "@/components/buttons/MorphButton";
 import CodeBlock from "@/components/showcase/CodeBlock";
 import GradientBackdrop from "@/components/showcase/GradientBackdrop";
@@ -37,6 +38,7 @@ import { useTheme, type Theme } from "@/components/showcase/ThemeProvider";
 type StatusHandler = { onStatusChange?: (status: string) => void };
 
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
+  GlowButton,
   MorphButton,
   GlassyOtpV15,
   AirplaneMode,
@@ -50,9 +52,9 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
 };
 
 const CATEGORY_META: Record<string, { title: string; description: string }> = {
-  "BUTTONS / MORPH": {
-    title: "Morphing Buttons",
-    description: "Shape-shifting actions that fold labels into icons with spring motion.",
+  "BUTTONS / INTERACTION": {
+    title: "Interactive Buttons",
+    description: "Motion-rich button states with glow, morph, and tactile feedback.",
   },
   "AUTH / VERIFICATION": {
     title: "Auth & Verification",
@@ -94,10 +96,16 @@ function statusClasses(status: string) {
       dot: "bg-[#F59E0B]",
     };
   }
-  if (status === "CONNECTED") {
+  if (status === "CONNECTED" || status === "GLOWING") {
     return {
       pill: "border-sky-400/25 bg-sky-400/10 text-sky-600 dark:text-[#38BDF8]",
       dot: "bg-[#38BDF8]",
+    };
+  }
+  if (status === "DIMMED") {
+    return {
+      pill: "border-hairline bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400",
+      dot: "bg-slate-400 dark:bg-slate-500",
     };
   }
   if (status === "WRONG CODE") {
