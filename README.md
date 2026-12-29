@@ -134,7 +134,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 
 | ID | Design | Component | Live status flow | Try it |
 |---:|---|---|---|---|
-| 19 | **JavaScript Date Showcase** — *9 JavaScript Date methods with live timestamp part highlighting and return-value pills* | `components/js-date/JsDateDemo.tsx` | `AUTO TOUR` → `MANUAL` (plus `PAUSED` on toggle) | Click any method row to run it manually, toggle sound pops/chime (muted by default), `Auto-play`, or `Replay`; timezone-deterministic for `Europe/Prague`; Segment 19 route `/demos/js-date` |
+| 19 | **JavaScript Date Showcase** — *9 JavaScript Date methods with live Myanmar Time (UTC+06:30) highlighting and return-value pills* | `components/js-date/JsDateDemo.tsx` | `AUTO TOUR` → `MANUAL` (plus `PAUSED` on toggle) | Live ticking current time in Myanmar Time (`Asia/Yangon`, MMT `UTC+06:30`) on any visitor OS timezone; click any method row to run it manually, toggle sound pops/chime (muted by default), `Auto-play`, or `Replay`; Segment 19 route `/demos/js-date` |
 
 ## 🌟 Features
 

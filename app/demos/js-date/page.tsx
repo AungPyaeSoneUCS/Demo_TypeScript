@@ -6,7 +6,7 @@ import JsDateDemo from "@/components/js-date/JsDateDemo";
 export const metadata: Metadata = {
   title: "19 — JavaScript Date Showcase | Motion Lab",
   description:
-    "9 JavaScript Date methods with live timestamp part highlighting and return-value pills",
+    "9 JavaScript Date methods on live current Myanmar Time (MMT, UTC+06:30) with timestamp part highlighting and return-value pills",
 };
 
 export default function JsDatePage() {

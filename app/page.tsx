@@ -303,7 +303,7 @@ const SPECS: readonly SpecDefinition[] = [
     relatedFiles: ["app/demos/js-date/page.tsx"],
     standaloneHref: "/demos/js-date",
     summary:
-      "9 JavaScript Date methods with live timestamp part highlighting and return-value pills — getFullYear, getMonth, getDate, getDay, getHours, getMinutes, toISOString, and locale dates.",
+      "9 JavaScript Date methods on live current Myanmar Time (UTC+06:30) — getFullYear, getMonth, getDate, getDay, getHours, getMinutes, toISOString, and locale dates.",
   },
   {
     id: "SYS-01",

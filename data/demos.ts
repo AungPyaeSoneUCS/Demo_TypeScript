@@ -101,7 +101,7 @@ export const demos: DemoDefinition[] = [
     index: 19,
     title: "JavaScript Date Showcase",
     subtitle:
-      "9 JavaScript Date methods with live timestamp part highlighting and return-value pills",
+      "9 JavaScript Date methods with live Myanmar Time (UTC+06:30) highlighting and return-value pills",
     component: "components/js-date/JsDateDemo.tsx",
     route: "/demos/js-date",
     page: "app/demos/js-date/page.tsx",

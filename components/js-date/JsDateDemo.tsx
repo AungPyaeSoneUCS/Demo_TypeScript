@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -25,11 +26,15 @@ export type JsDateDemoProps = {
 };
 
 /* -------------------------------------------------------------------------- */
-/* Timezone-deterministic date anchoring (Prague CET = UTC+1 on 2026-10-29)     */
+/* Live Myanmar Time clock (Asia/Yangon = MMT = UTC+06:30, no DST)              */
 /* -------------------------------------------------------------------------- */
 
-const TIME_ZONE = "Europe/Prague";
-const PRAGUE_DATE = new Date("2026-10-29T14:30:00+01:00");
+const TIME_ZONE = "Asia/Yangon";
+const ROW_COUNT = 9;
+
+/* Deterministic seed used for SSR & first client render only (no hydration mismatch),
+   replaced immediately on mount by the live current time in Myanmar. */
+const SSR_SEED_DATE = new Date("2026-01-01T00:00:00+06:30");
 
 const WEEKDAY_INDEX: Record<string, number> = {
   Sun: 0,
@@ -41,12 +46,27 @@ const WEEKDAY_INDEX: Record<string, number> = {
   Sat: 6,
 };
 
-/**
- * Reads local calendar fields in Europe/Prague via Intl.DateTimeFormat so the
- * JavaScript Date getters' showcase values are identical on every visitor's OS
- * timezone, while keeping a real `new Date(...)` instance underneath.
- */
-function getPragueLocalFields(d: Date) {
+type MmtSnapshot = {
+  yearStr: string;
+  monthStr: string;
+  dayStr: string;
+  hourStr: string;
+  minuteStr: string;
+  secondStr: string;
+  year: number;
+  monthIndex: number; // 0-based JS month
+  day: number;
+  weekdayIndex: number; // 0 = Sunday ... 6 = Saturday
+  hours: number;
+  minutes: number;
+  monthName: string;
+  weekdayName: string;
+  localIsoWithOffset: string; // e.g. "2026-12-29T15:04:09+06:30"
+  utcBehindLabel: string; // e.g. "6.5 hours"
+  date: Date; // new Date(localIsoWithOffset) — exact real instant in MMT
+};
+
+function getMmtSnapshot(instant: Date): MmtSnapshot {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: TIME_ZONE,
     year: "numeric",
@@ -54,8 +74,9 @@ function getPragueLocalFields(d: Date) {
     day: "2-digit",
     hour: "2-digit",
     minute: "2-digit",
+    second: "2-digit",
     hourCycle: "h23",
-  }).formatToParts(d);
+  }).formatToParts(instant);
 
   const lookup: Record<string, string> = {};
   for (const part of parts) {
@@ -65,19 +86,66 @@ function getPragueLocalFields(d: Date) {
   const weekdayShort = new Intl.DateTimeFormat("en-US", {
     timeZone: TIME_ZONE,
     weekday: "short",
-  }).format(d);
+  }).format(instant);
+
+  const monthName = new Intl.DateTimeFormat("en-US", {
+    timeZone: TIME_ZONE,
+    month: "long",
+  }).format(instant);
+
+  const weekdayName = new Intl.DateTimeFormat("en-US", {
+    timeZone: TIME_ZONE,
+    weekday: "long",
+  }).format(instant);
+
+  // Extract real GMT offset (e.g. "+06:30") for Asia/Yangon
+  const offsetParts = new Intl.DateTimeFormat("en-US", {
+    timeZone: TIME_ZONE,
+    timeZoneName: "longOffset",
+  }).formatToParts(instant);
+  const rawOffset =
+    offsetParts.find((p) => p.type === "timeZoneName")?.value ?? "GMT+06:30";
+  const offsetLabel = rawOffset.replace(/^GMT/, "") || "+06:30";
+
+  const yearStr = lookup.year;
+  const monthStr = lookup.month;
+  const dayStr = lookup.day;
+  const hourStr = String(Number(lookup.hour) % 24).padStart(2, "0");
+  const minuteStr = lookup.minute;
+  const secondStr = lookup.second;
+
+  const localIsoWithOffset = `${yearStr}-${monthStr}-${dayStr}T${hourStr}:${minuteStr}:${secondStr}${offsetLabel}`;
+  const date = new Date(localIsoWithOffset);
+
+  // Offset magnitude behind UTC in hours (MMT is UTC+6:30 -> "6.5 hours")
+  const match = /([+-])(\d{2}):(\d{2})/.exec(offsetLabel);
+  const sign = match?.[1] === "-" ? -1 : 1;
+  const totalMinutes = match
+    ? sign * (Number(match[2]) * 60 + Number(match[3]))
+    : 390;
+  const hoursBehind = Number(Math.abs(totalMinutes / 60).toFixed(2));
 
   return {
-    getFullYear: Number(lookup.year),
-    getMonth: Number(lookup.month) - 1, // 0-based JS month
-    getDate: Number(lookup.day),
-    getDay: WEEKDAY_INDEX[weekdayShort] ?? 0,
-    getHours: Number(lookup.hour),
-    getMinutes: Number(lookup.minute),
+    yearStr,
+    monthStr,
+    dayStr,
+    hourStr,
+    minuteStr,
+    secondStr,
+    year: Number(yearStr),
+    monthIndex: Number(monthStr) - 1,
+    day: Number(dayStr),
+    weekdayIndex: WEEKDAY_INDEX[weekdayShort] ?? 0,
+    hours: Number(hourStr),
+    minutes: Number(minuteStr),
+    monthName,
+    weekdayName,
+    localIsoWithOffset,
+    utcBehindLabel: `${hoursBehind} ${hoursBehind === 1 ? "hour" : "hours"}`,
+    date,
   };
 }
 
-const PRAGUE = getPragueLocalFields(PRAGUE_DATE);
 const quoted = (s: string) => `"${s}"`;
 
 /* -------------------------------------------------------------------------- */
@@ -98,98 +166,100 @@ type MethodSpec = {
   band: BandScope; // active highlight wash scope
 };
 
-const METHODS: MethodSpec[] = [
-  {
-    call: "date.getFullYear()",
-    value: String(PRAGUE.getFullYear),
-    accent: "#DB2777",
-    pillBg: "#FDF2F8",
-    heroBg: "#FCE7F3",
-    note: null,
-    segment: "year",
-    band: "part",
-  },
-  {
-    call: "date.getMonth()",
-    value: String(PRAGUE.getMonth),
-    accent: "#EA580C",
-    pillBg: "#FFF7ED",
-    heroBg: "#FFEDD5",
-    note: "months start at 0 · October is 9",
-    segment: "month",
-    band: "part",
-  },
-  {
-    call: "date.getDate()",
-    value: String(PRAGUE.getDate),
-    accent: "#2563EB",
-    pillBg: "#EFF6FF",
-    heroBg: "#DBEAFE",
-    note: null,
-    segment: "day",
-    band: "part",
-  },
-  {
-    call: "date.getDay()",
-    value: String(PRAGUE.getDay),
-    accent: "#0D9488",
-    pillBg: "#F0FDFA",
-    heroBg: "#CCFBF1",
-    note: "day of the week · 0 is Sunday, 4 is Thursday",
-    band: "date",
-  },
-  {
-    call: "date.getHours()",
-    value: String(PRAGUE.getHours),
-    accent: "#16A34A",
-    pillBg: "#F0FDF4",
-    heroBg: "#DCFCE7",
-    note: null,
-    segment: "hours",
-    band: "part",
-  },
-  {
-    call: "date.getMinutes()",
-    value: String(PRAGUE.getMinutes),
-    accent: "#7C3AED",
-    pillBg: "#F5F3FF",
-    heroBg: "#EDE9FE",
-    note: null,
-    segment: "minutes",
-    band: "part",
-  },
-  {
-    call: "date.toISOString()",
-    value: quoted(PRAGUE_DATE.toISOString()),
-    accent: "#B45309",
-    pillBg: "#FFFBEB",
-    heroBg: "#FEF3C7",
-    note: "UTC · an hour behind Prague",
-    band: "full",
-  },
-  {
-    call: 'date.toLocaleDateString("en-GB")',
-    value: quoted(
-      PRAGUE_DATE.toLocaleDateString("en-GB", { timeZone: TIME_ZONE }),
-    ),
-    accent: "#0E7490",
-    pillBg: "#F0F9FF",
-    heroBg: "#E0F2FE",
-    note: null,
-    band: "date",
-  },
-  {
-    call: 'date.toLocaleDateString("en-US")',
-    value: quoted(
-      PRAGUE_DATE.toLocaleDateString("en-US", { timeZone: TIME_ZONE }),
-    ),
-    accent: "#4F46E5",
-    pillBg: "#EEF2FF",
-    heroBg: "#E0E7FF",
-    note: null,
-    band: "date",
-  },
-];
+function buildMethods(snap: MmtSnapshot): MethodSpec[] {
+  return [
+    {
+      call: "date.getFullYear()",
+      value: String(snap.year),
+      accent: "#DB2777",
+      pillBg: "#FDF2F8",
+      heroBg: "#FCE7F3",
+      note: null,
+      segment: "year",
+      band: "part",
+    },
+    {
+      call: "date.getMonth()",
+      value: String(snap.monthIndex),
+      accent: "#EA580C",
+      pillBg: "#FFF7ED",
+      heroBg: "#FFEDD5",
+      note: `months start at 0 · ${snap.monthName} is ${snap.monthIndex}`,
+      segment: "month",
+      band: "part",
+    },
+    {
+      call: "date.getDate()",
+      value: String(snap.day),
+      accent: "#2563EB",
+      pillBg: "#EFF6FF",
+      heroBg: "#DBEAFE",
+      note: null,
+      segment: "day",
+      band: "part",
+    },
+    {
+      call: "date.getDay()",
+      value: String(snap.weekdayIndex),
+      accent: "#0D9488",
+      pillBg: "#F0FDFA",
+      heroBg: "#CCFBF1",
+      note: `day of the week · 0 is Sunday, ${snap.weekdayIndex} is ${snap.weekdayName}`,
+      band: "date",
+    },
+    {
+      call: "date.getHours()",
+      value: String(snap.hours),
+      accent: "#16A34A",
+      pillBg: "#F0FDF4",
+      heroBg: "#DCFCE7",
+      note: null,
+      segment: "hours",
+      band: "part",
+    },
+    {
+      call: "date.getMinutes()",
+      value: String(snap.minutes),
+      accent: "#7C3AED",
+      pillBg: "#F5F3FF",
+      heroBg: "#EDE9FE",
+      note: null,
+      segment: "minutes",
+      band: "part",
+    },
+    {
+      call: "date.toISOString()",
+      value: quoted(snap.date.toISOString()),
+      accent: "#B45309",
+      pillBg: "#FFFBEB",
+      heroBg: "#FEF3C7",
+      note: `UTC · ${snap.utcBehindLabel} behind MMT`,
+      band: "full",
+    },
+    {
+      call: 'date.toLocaleDateString("en-GB")',
+      value: quoted(
+        snap.date.toLocaleDateString("en-GB", { timeZone: TIME_ZONE }),
+      ),
+      accent: "#0E7490",
+      pillBg: "#F0F9FF",
+      heroBg: "#E0F2FE",
+      note: null,
+      band: "date",
+    },
+    {
+      call: 'date.toLocaleDateString("en-US")',
+      value: quoted(
+        snap.date.toLocaleDateString("en-US", { timeZone: TIME_ZONE }),
+      ),
+      accent: "#4F46E5",
+      pillBg: "#EEF2FF",
+      heroBg: "#E0E7FF",
+      note: null,
+      band: "date",
+    },
+  ];
+}
 
 /* Persistent segment text colors (rose-pink, orange, blue, green, purple) */
 const PART_COLORS: Record<HeroPart, string> = {
@@ -209,24 +279,28 @@ const PART_OWNER_INDEX: Record<HeroPart, number> = {
   minutes: 5,
 };
 
-type HeroToken = {
-  text: string;
+type HeroTokenLayout = {
   kind: "part" | "sep" | "t" | "sec";
   part?: HeroPart;
+  fixedText?: string;
+  fieldKey?: keyof Pick<
+    MmtSnapshot,
+    "yearStr" | "monthStr" | "dayStr" | "hourStr" | "minuteStr" | "secondStr"
+  >;
 };
 
-const HERO_TOKENS: HeroToken[] = [
-  { text: "2026", kind: "part", part: "year" },
-  { text: "-", kind: "sep" },
-  { text: "10", kind: "part", part: "month" },
-  { text: "-", kind: "sep" },
-  { text: "29", kind: "part", part: "day" },
-  { text: "T", kind: "t" },
-  { text: "14", kind: "part", part: "hours" },
-  { text: ":", kind: "sep" },
-  { text: "30", kind: "part", part: "minutes" },
-  { text: ":", kind: "sep" },
-  { text: "00", kind: "sec" },
+const HERO_TOKEN_LAYOUT: HeroTokenLayout[] = [
+  { kind: "part", part: "year", fieldKey: "yearStr" },
+  { kind: "sep", fixedText: "-" },
+  { kind: "part", part: "month", fieldKey: "monthStr" },
+  { kind: "sep", fixedText: "-" },
+  { kind: "part", part: "day", fieldKey: "dayStr" },
+  { kind: "t", fixedText: "T" },
+  { kind: "part", part: "hours", fieldKey: "hourStr" },
+  { kind: "sep", fixedText: ":" },
+  { kind: "part", part: "minutes", fieldKey: "minuteStr" },
+  { kind: "sep", fixedText: ":" },
+  { kind: "sec", fieldKey: "secondStr" },
 ];
 
 /* ~18.7s loop: 1.7s per row (rows reveal at +0.5s), last row done at 14.1s ->
@@ -290,8 +364,32 @@ export default function JsDateDemo({
   compact = false,
   autoPlay = true,
 }: JsDateDemoProps) {
+  /* Live current time in Myanmar (whole-second precision, aligned to wall clock) */
+  const [now, setNow] = useState<Date | null>(null);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const d = new Date();
+      d.setMilliseconds(0);
+      setNow(d);
+      timer = setTimeout(tick, 1000 - (Date.now() % 1000) + 15);
+    };
+    tick();
+    return () => clearTimeout(timer);
+  }, []);
+
+  const snapshot = useMemo(
+    () => getMmtSnapshot(now ?? SSR_SEED_DATE),
+    [now],
+  );
+
+  const methods = useMemo(() => buildMethods(snapshot), [snapshot]);
+
   const [rowStates, setRowStates] = useState<RowVisualState[]>(() =>
-    METHODS.map((_, i) => (autoPlay && i === 0 ? "running" : "idle")),
+    Array.from({ length: ROW_COUNT }, (_, i) =>
+      autoPlay && i === 0 ? "running" : "idle",
+    ),
   );
   const [activeRowIndex, setActiveRowIndex] = useState<number | null>(
     autoPlay ? 0 : null,
@@ -407,7 +505,11 @@ export default function JsDateDemo({
     };
 
     // t = 0: row 1 running, counter 0 / 9 violet
-    commitStates(METHODS.map((_, i) => (i === 0 ? "running" : "idle")));
+    commitStates(
+      Array.from({ length: ROW_COUNT }, (_, i) =>
+        i === 0 ? "running" : "idle",
+      ),
+    );
     setActiveRowIndex(0);
 
     const completeRow = (i: number) => {
@@ -416,11 +518,11 @@ export default function JsDateDemo({
       );
       commitStates(next);
       const revealed = next.filter((s) => s === "done").length;
-      if (revealed === METHODS.length) playChime();
+      if (revealed === ROW_COUNT) playChime();
       else playPop();
     };
 
-    for (let i = 0; i < METHODS.length; i++) {
+    for (let i = 0; i < ROW_COUNT; i++) {
       if (i > 0) {
         scheduleTour(() => {
           commitStates(
@@ -437,7 +539,7 @@ export default function JsDateDemo({
 
     // Clean reset: all rows back to `..` idle, counter 0/9 violet, neutral timestamp
     scheduleTour(() => {
-      commitStates(METHODS.map(() => "idle"));
+      commitStates(Array.from({ length: ROW_COUNT }, () => "idle"));
       setActiveRowIndex(null);
     }, RESET_AT_MS);
 
@@ -524,8 +626,8 @@ export default function JsDateDemo({
   /* --------------------------------- Derived -------------------------------- */
 
   const revealedCount = rowStates.filter((s) => s === "done").length;
-  const isComplete = revealedCount === METHODS.length;
-  const activeMethod = activeRowIndex !== null ? METHODS[activeRowIndex] : null;
+  const isComplete = revealedCount === ROW_COUNT;
+  const activeMethod = activeRowIndex !== null ? methods[activeRowIndex] : null;
 
   const isSegmentColorized = (part: HeroPart) => {
     const ownerState = rowStates[PART_OWNER_INDEX[part]];
@@ -539,11 +641,14 @@ export default function JsDateDemo({
     // band === "part"
     return (
       activeMethod.segment !== undefined &&
-      HERO_TOKENS[tokenIdx].part === activeMethod.segment
+      HERO_TOKEN_LAYOUT[tokenIdx].part === activeMethod.segment
     );
   };
 
-  const heroTokens = HERO_TOKENS.map((tok, tokenIdx) => {
+  const heroTokens = HERO_TOKEN_LAYOUT.map((tok, tokenIdx) => {
+    const text =
+      tok.fixedText ??
+      (tok.fieldKey ? snapshot[tok.fieldKey] : "");
     const inBand = isTokenInActiveBand(tokenIdx);
     const bandBg =
       activeMethod && inBand ? activeMethod.heroBg : "rgba(255, 255, 255, 0)";
@@ -609,7 +714,7 @@ export default function JsDateDemo({
               : "font-bold"
         }`}
       >
-        {tok.text}
+        {text}
         <motion.span
           aria-hidden="true"
           data-underline={tokenIdx}
@@ -643,10 +748,10 @@ export default function JsDateDemo({
       >
         <div
           data-testid="js-date-code-pill"
-          className={`min-w-0 rounded-xl border border-purple-100 bg-[#F3F1FE] font-mono whitespace-nowrap ${
+          className={`min-w-0 overflow-hidden rounded-xl border border-purple-100 bg-[#F3F1FE] font-mono whitespace-nowrap ${
             compact
-              ? "px-3.5 py-1.5 text-[13px]"
-              : "px-2 py-1.5 text-[9px] tracking-[-0.03em] min-[400px]:text-[10.5px] sm:px-3.5 sm:text-[13px] sm:tracking-[-0.01em]"
+              ? "px-3.5 py-1.5 text-[12.5px]"
+              : "px-1.5 py-1.5 text-[7.5px] tracking-[-0.03em] min-[400px]:px-2 min-[400px]:text-[9px] min-[520px]:px-2.5 min-[520px]:text-[11px] sm:px-3.5 sm:text-[12.5px] sm:tracking-[-0.01em]"
           }`}
         >
           <span className="font-semibold text-[#C026D3]">const</span>{" "}
@@ -656,7 +761,7 @@ export default function JsDateDemo({
           <span className="font-semibold text-[#4F46E5]">Date</span>
           <span className="text-slate-400">(</span>
           <span className="font-medium text-[#0D9488]">
-            &quot;2026-10-29T14:30:00&quot;
+            &quot;{snapshot.localIsoWithOffset}&quot;
           </span>
           <span className="text-slate-400">)</span>
         </div>
@@ -732,10 +837,10 @@ export default function JsDateDemo({
               className={`font-medium text-slate-400 ${
                 compact
                   ? "mt-1.5 text-xs"
-                  : "mt-2 text-[10px] sm:mt-2.5 sm:text-xs"
+                  : "mt-2 text-[9.5px] sm:mt-2.5 sm:text-xs"
               }`}
             >
-              local time · Prague (UTC+1)
+              local time · Myanmar (MMT · UTC+06:30)
             </p>
           </div>
         </div>
@@ -749,7 +854,7 @@ export default function JsDateDemo({
             : "space-y-1.5 px-2 py-3 sm:space-y-2 sm:px-5 sm:py-4"
         }
       >
-        {METHODS.map((row, i) => {
+        {methods.map((row, i) => {
           const state = rowStates[i];
           const isRunning = state === "running";
           const isDone = state === "done";
