@@ -278,6 +278,20 @@ const SPECS: readonly SpecDefinition[] = [
       "8 JavaScript string methods with live hero substring highlighting and return-value pills — trim, toUpperCase, slice, at, indexOf, includes, replaceAll, and split.",
   },
   {
+    id: "CSS-18",
+    badge: "18",
+    slug: "CssAnimationsDemo",
+    title: "CSS Animations",
+    category: "CSS / ANIMATIONS",
+    statusFlow: "AUTO TOUR → MANUAL",
+    initialStatus: "AUTO TOUR",
+    filePath: "components/css-animations/CssAnimationsDemo.tsx",
+    relatedFiles: ["app/demos/css-animations/page.tsx"],
+    standaloneHref: "/demos/css-animations",
+    summary:
+      "6 CSS @keyframes animations inside a live browser stage with synced code preview — pulse, bounce, shake, flip, spin, and fade.",
+  },
+  {
     id: "SYS-01",
     badge: "01",
     slug: "AirplaneMode",

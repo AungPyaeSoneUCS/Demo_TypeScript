@@ -85,6 +85,17 @@ export const demos: DemoDefinition[] = [
     page: "app/demos/string-methods/page.tsx",
     status: "ready",
   },
+  {
+    slug: "css-animations",
+    index: 18,
+    title: "CSS Animations Showcase",
+    subtitle:
+      "6 CSS @keyframes animations inside a live browser stage with synced code preview",
+    component: "components/css-animations/CssAnimationsDemo.tsx",
+    route: "/demos/css-animations",
+    page: "app/demos/css-animations/page.tsx",
+    status: "ready",
+  },
 ];
 
 export const demoStatusBySlug: Record<string, DemoStatus> = Object.fromEntries(

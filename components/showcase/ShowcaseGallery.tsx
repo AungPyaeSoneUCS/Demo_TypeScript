@@ -37,6 +37,7 @@ import HtmlInputmodeDemo from "@/components/inputmode/HtmlInputmodeDemo";
 import StorageUsageBar from "@/components/storage-bar/StorageUsageBar";
 import CssCursorsDemo from "@/components/cursors/CssCursorsDemo";
 import StringMethodsDemo from "@/components/string-methods/StringMethodsDemo";
+import CssAnimationsDemo from "@/components/css-animations/CssAnimationsDemo";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
@@ -89,6 +90,10 @@ function StringMethodsPreview({ onStatusChange }: StatusHandler) {
   return <StringMethodsDemo compact onStatusChange={onStatusChange} />;
 }
 
+function CssAnimationsPreview({ onStatusChange }: StatusHandler) {
+  return <CssAnimationsDemo compact onStatusChange={onStatusChange} />;
+}
+
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PressButton,
   RippleButton,
@@ -104,6 +109,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   StorageUsageBar: StorageUsageBarPreview,
   CssCursorsDemo: CssCursorsPreview,
   StringMethodsDemo: StringMethodsPreview,
+  CssAnimationsDemo: CssAnimationsPreview,
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
@@ -160,6 +166,10 @@ const CATEGORY_META: Record<string, { title: string; description: string }> = {
   "JS / STRINGS": {
     title: "JavaScript Strings",
     description: "String methods, index slicing, and character-level highlighting.",
+  },
+  "CSS / ANIMATIONS": {
+    title: "CSS Animations",
+    description: "Pure CSS @keyframes motion inside a live browser stage with synced code.",
   },
 };
 
