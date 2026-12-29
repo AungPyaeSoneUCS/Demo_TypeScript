@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**28 interactive components · 10 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**28 interactive components · 10 curated collections · Day / Night / System themes · Installable PWA · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -130,6 +130,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 - **Code Space** — IDE-style modal with file explorer, tabs, line numbers, syntax highlighting, and `ESC` to close.
 - **One-click copy** — per-card copy, modal copy, and **Copy all sources** bundle with toast feedback.
 - **Day / Night / System theme** — CSS-variable tokens persisted in `localStorage` (`motion-lab-theme`) with a pre-hydration boot script to prevent theme flash.
+- **Installable PWA with offline shell** — web app manifest (`app/manifest.ts`) with `any` + `maskable` PNG icons, Apple touch icon and standalone meta tags, and a service worker (`public/sw.js`, production-only) with network-first pages and cache-first immutable assets. The top-nav **Install** button triggers the native install prompt (`beforeinstallprompt`), shows a custom **Installed** badge once installed (`appinstalled` / standalone display mode), and opens step-by-step instructions for iOS Safari (**Share → Add to Home Screen**) or desktop browsers when a native prompt isn't pending. Includes an `/offline` fallback screen and home-screen shortcuts.
 - **Animated gradient backdrop** — drifting aurora blobs (Framer Motion + CSS keyframes) with `prefers-reduced-motion` support.
 - **Responsive by default** — mobile-first layout for phones, tablets, laptops, and ultra-wide displays.
 - **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, HTML / Forms, UI / Progress, CSS / Cursor, or JS / Strings.
@@ -183,9 +184,13 @@ DemoDesign/
 │   │       └── page.tsx
 │   ├── neumorphic-otp/
 │   │   └── page.tsx              # Redirects to /demos/neumorphic-otp
+│   ├── offline/                    # Offline fallback page served by the service worker
+│   │   └── page.tsx
 │   ├── globals.css               # Theme tokens (day/night), aurora animation, utilities
 │   ├── icon.svg                  # App icon
-│   ├── layout.tsx                # Root layout, metadata, theme boot script, ThemeProvider
+│   ├── apple-icon.png            # Apple touch icon (180x180)
+│   ├── manifest.ts               # Web App Manifest (/manifest.webmanifest, icons, shortcuts)
+│   ├── layout.tsx                # Root layout, metadata, theme boot script, ThemeProvider + PwaProvider
 │   └── page.tsx                  # Loads real component source from disk, defines SPECS
 │
 ├── components/
@@ -242,8 +247,11 @@ DemoDesign/
 │   │   └── StorageUsageBar.tsx   # Tri-zone hard-stop gradient track with right-anchored #EEEEEE mask reveal
 │   ├── cursors/                  # 16 — CSS Cursors Showcase
 │   │   └── CssCursorsDemo.tsx    # 12 real CSS cursor rows, custom SVG badges, and spring pointer auto-tour
-│   └── string-methods/           # 17 — String Methods Showcase
-│       └── StringMethodsDemo.tsx # 8 real string methods, hero index highlights, and connector pulse tour
+│   ├── string-methods/           # 17 — String Methods Showcase
+│   │   └── StringMethodsDemo.tsx # 8 real string methods, hero index highlights, and connector pulse tour
+│   └── pwa/                      # Progressive Web App install UX
+│       ├── PwaProvider.tsx       # SW registration, beforeinstallprompt/appinstalled state, instructions sheet
+│       └── PwaInstallButton.tsx  # Nav Install button, native prompt trigger, and Installed badge
 │
 ├── data/
 │   └── demos.ts                  # Segment demo registry (slug, index, subtitle, status)
@@ -255,11 +263,13 @@ DemoDesign/
 │   └── demoIdentity.ts           # Reusable demo identity constants
 │
 ├── public/
-│   └── favicon.ico               # Favicon
+│   ├── favicon.ico               # Favicon
+│   ├── sw.js                     # Service worker (app shell precache + offline runtime caching)
+│   └── icons/                    # PWA icons (192/512 any, 192/512 maskable)
 │
 ├── *_spec.md                     # Design specs / prompts (source of truth)
 ├── LICENSE                       # MIT license (owned by AungPyaeSoneUCS)
-├── next.config.ts                # Next.js config (Tailwind Turbopack)
+├── next.config.ts                # Next.js config (Tailwind Turbopack, /sw.js scope & cache headers)
 ├── package.json
 └── tsconfig.json
 ```

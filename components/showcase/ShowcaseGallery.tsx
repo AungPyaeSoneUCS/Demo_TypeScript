@@ -52,6 +52,7 @@ import MorphButton from "@/components/buttons/MorphButton";
 import CodeBlock from "@/components/showcase/CodeBlock";
 import GradientBackdrop from "@/components/showcase/GradientBackdrop";
 import TypingEffect from "@/components/showcase/TypingEffect";
+import PwaInstallButton from "@/components/pwa/PwaInstallButton";
 import { useTheme, type Theme } from "@/components/showcase/ThemeProvider";
 
 type StatusHandler = { onStatusChange?: (status: string) => void };
@@ -415,6 +416,7 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                 {items.length} COMPONENTS
               </span>
               <ThemeSwitcher />
+              <PwaInstallButton />
               <button
                 type="button"
                 onClick={() => setCodeSpaceIndex(0)}

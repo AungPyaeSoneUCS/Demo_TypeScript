@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/showcase/ThemeProvider";
+import { PwaProvider } from "@/components/pwa/PwaProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,6 +15,15 @@ export const metadata: Metadata = {
     },
   ],
   creator: "AungPyaeSoneUCS",
+  applicationName: "Motion Lab",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Motion Lab",
+  },
+  formatDetection: {
+    telephone: false,
+  },
   metadataBase: new URL("https://github.com/AungPyaeSoneUCS/Demo_TypeScript"),
   openGraph: {
     title: "Motion Lab — Interactive Design Showcase",
@@ -39,11 +49,16 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+      </head>
       <body className="min-h-dvh font-sans antialiased">
         <Script id="theme-boot" strategy="beforeInteractive">
           {themeBootScript}
         </Script>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <PwaProvider>{children}</PwaProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
