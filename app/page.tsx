@@ -78,6 +78,18 @@ const SPECS = [
       "Royal-blue pill labeled Add item that springs into a 44px + icon circle and back.",
   },
   {
+    id: "AUTH-02",
+    badge: "02",
+    slug: "GlassAuroraLogin",
+    title: "Glass + Aurora",
+    category: "AUTH / VERIFICATION",
+    statusFlow: "SIGN IN → SIGNING IN... → SIGNED IN",
+    initialStatus: "SIGN IN",
+    filePath: "components/logins/GlassAuroraLogin.tsx",
+    summary:
+      "Frosted glass sign-in over drifting teal and indigo aurora blobs, collapsing into a glowing circular spinner.",
+  },
+  {
     id: "AUTH-03",
     badge: "03",
     slug: "MagicLinkLogin",

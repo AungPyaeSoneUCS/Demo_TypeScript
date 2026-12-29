@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**19 interactive components · 4 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**20 interactive components · 4 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -61,6 +61,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 
 | ID | Design | Component | Live status flow | Try it |
 |---:|---|---|---|---|
+| 02 | **Glass + Aurora** | `components/logins/GlassAuroraLogin.tsx` | `SIGN IN` → `SIGNING IN...` → `SIGNED IN` | Focus a field, then click `Sign In` |
 | 03 | **Magic Link** | `components/logins/MagicLinkLogin.tsx` | `ENTER EMAIL` → `LINK SENT` | Click `Send magic link`; `Back to sign in` resets |
 | 04 | **OTP Code** | `components/logins/OtpCodeLogin.tsx` | `ENTER CODE` → `READY TO VERIFY` → `VERIFIED` | Type any 6 digits, then click `Verify` |
 | 05 | **Social-First** | `components/logins/SocialFirstLogin.tsx` | `SOCIAL LOGIN` → `CHOOSE ACCOUNT` → `SIGNED IN` | Tap `Continue with Google`, then pick the account |
@@ -160,7 +161,8 @@ DemoDesign/
 │   │   ├── AirplaneMode.tsx      # 01 — spring thumb + plane rotation
 │   │   └── WifiFill.tsx          # 02 — staged Wi-Fi arc illumination
 │   │
-│   ├── logins/                   # Passwordless login spec components
+│   ├── logins/                   # Login & passwordless spec components
+│   │   ├── GlassAuroraLogin.tsx  # 02 — frosted inputs over drifting aurora blobs
 │   │   ├── MagicLinkLogin.tsx    # 03 — floating-label email → self-drawing envelope
 │   │   ├── OtpCodeLogin.tsx      # 04 — 6 auto-advancing SMS boxes + countdown
 │   │   ├── SocialFirstLogin.tsx  # 05 — social buttons + spring-up account sheet
