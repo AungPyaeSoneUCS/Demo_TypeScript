@@ -96,6 +96,17 @@ export const demos: DemoDefinition[] = [
     page: "app/demos/css-animations/page.tsx",
     status: "ready",
   },
+  {
+    slug: "js-date",
+    index: 19,
+    title: "JavaScript Date Showcase",
+    subtitle:
+      "9 JavaScript Date methods with live timestamp part highlighting and return-value pills",
+    component: "components/js-date/JsDateDemo.tsx",
+    route: "/demos/js-date",
+    page: "app/demos/js-date/page.tsx",
+    status: "ready",
+  },
 ];
 
 export const demoStatusBySlug: Record<string, DemoStatus> = Object.fromEntries(

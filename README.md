@@ -130,6 +130,12 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 |---:|---|---|---|---|
 | 18 | **CSS Animations Showcase** — *6 CSS @keyframes animations inside a live browser stage with synced code preview* | `components/css-animations/CssAnimationsDemo.tsx` | `AUTO TOUR` → `MANUAL` (plus `PAUSED` on toggle) | Click `pulse`, `bounce`, `shake`, `flip`, `spin`, or `fade` to play one live animation with its exact `@keyframes` block, or use `Replay` / `Auto-play`; Segment 18 route `/demos/css-animations` |
 
+### JS / Dates
+
+| ID | Design | Component | Live status flow | Try it |
+|---:|---|---|---|---|
+| 19 | **JavaScript Date Showcase** — *9 JavaScript Date methods with live timestamp part highlighting and return-value pills* | `components/js-date/JsDateDemo.tsx` | `AUTO TOUR` → `MANUAL` (plus `PAUSED` on toggle) | Click any method row to run it manually, toggle sound pops/chime (muted by default), `Auto-play`, or `Replay`; timezone-deterministic for `Europe/Prague`; Segment 19 route `/demos/js-date` |
+
 ## 🌟 Features
 
 - **Live previews** — tap, long-press, scroll, hover, and type directly inside each card.
@@ -139,7 +145,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 - **Installable PWA with offline shell** — web app manifest (`app/manifest.ts`) with `any` + `maskable` PNG icons, Apple touch icon and standalone meta tags, and a service worker (`public/sw.js`, production-only) with network-first pages and cache-first immutable assets. The top-nav **Install** button triggers the native install prompt (`beforeinstallprompt`), shows a custom **Installed** badge once installed (`appinstalled` / standalone display mode), and opens step-by-step instructions for iOS Safari (**Share → Add to Home Screen**) or desktop browsers when a native prompt isn't pending. Includes an `/offline` fallback screen and home-screen shortcuts.
 - **Animated gradient backdrop** — drifting aurora blobs (Framer Motion + CSS keyframes) with `prefers-reduced-motion` support.
 - **Responsive by default** — mobile-first layout for phones, tablets, laptops, and ultra-wide displays.
-- **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, HTML / Forms, UI / Progress, CSS / Cursor, JS / Strings, or CSS / Animations.
+- **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, HTML / Forms, UI / Progress, CSS / Cursor, JS / Strings, CSS / Animations, or JS / Dates.
 - **Static-first performance** — prerendered with Next.js App Router (Turbopack); zero client-side source fetching.
 
 ## 🚀 Getting started
@@ -188,7 +194,9 @@ DemoDesign/
 │   │   │   └── page.tsx
 │   │   ├── string-methods/           # Segment 17 route (String Methods Showcase)
 │   │   │   └── page.tsx
-│   │   └── css-animations/           # Segment 18 route (CSS Animations Showcase)
+│   │   ├── css-animations/           # Segment 18 route (CSS Animations Showcase)
+│   │   │   └── page.tsx
+│   │   └── js-date/                  # Segment 19 route (JavaScript Date Showcase)
 │   │       └── page.tsx
 │   ├── neumorphic-otp/
 │   │   └── page.tsx              # Redirects to /demos/neumorphic-otp
@@ -259,6 +267,8 @@ DemoDesign/
 │   │   └── StringMethodsDemo.tsx # 8 real string methods, hero index highlights, and connector pulse tour
 │   ├── css-animations/           # 18 — CSS Animations Showcase
 │   │   └── CssAnimationsDemo.tsx # 6 real CSS @keyframes presets, browser stage, and synced code panel
+│   ├── js-date/                  # 19 — JavaScript Date Showcase
+│   │   └── JsDateDemo.tsx        # 9 Date getters/ISO/locale rows, Prague-deterministic hero colorize tour
 │   └── pwa/                      # Progressive Web App install UX
 │       ├── PwaProvider.tsx       # SW registration, beforeinstallprompt/appinstalled state, instructions sheet
 │       └── PwaInstallButton.tsx  # Nav Install button, native prompt trigger, and Installed badge

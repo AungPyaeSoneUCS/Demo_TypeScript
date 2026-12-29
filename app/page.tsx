@@ -292,6 +292,20 @@ const SPECS: readonly SpecDefinition[] = [
       "6 CSS @keyframes animations inside a live browser stage with synced code preview — pulse, bounce, shake, flip, spin, and fade.",
   },
   {
+    id: "JS-19",
+    badge: "19",
+    slug: "JsDateDemo",
+    title: "JavaScript Date",
+    category: "JS / DATES",
+    statusFlow: "AUTO TOUR → MANUAL",
+    initialStatus: "AUTO TOUR",
+    filePath: "components/js-date/JsDateDemo.tsx",
+    relatedFiles: ["app/demos/js-date/page.tsx"],
+    standaloneHref: "/demos/js-date",
+    summary:
+      "9 JavaScript Date methods with live timestamp part highlighting and return-value pills — getFullYear, getMonth, getDate, getDay, getHours, getMinutes, toISOString, and locale dates.",
+  },
+  {
     id: "SYS-01",
     badge: "01",
     slug: "AirplaneMode",

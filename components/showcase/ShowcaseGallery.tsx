@@ -38,6 +38,7 @@ import StorageUsageBar from "@/components/storage-bar/StorageUsageBar";
 import CssCursorsDemo from "@/components/cursors/CssCursorsDemo";
 import StringMethodsDemo from "@/components/string-methods/StringMethodsDemo";
 import CssAnimationsDemo from "@/components/css-animations/CssAnimationsDemo";
+import JsDateDemo from "@/components/js-date/JsDateDemo";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
@@ -94,6 +95,10 @@ function CssAnimationsPreview({ onStatusChange }: StatusHandler) {
   return <CssAnimationsDemo compact onStatusChange={onStatusChange} />;
 }
 
+function JsDatePreview({ onStatusChange }: StatusHandler) {
+  return <JsDateDemo compact onStatusChange={onStatusChange} />;
+}
+
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PressButton,
   RippleButton,
@@ -110,6 +115,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   CssCursorsDemo: CssCursorsPreview,
   StringMethodsDemo: StringMethodsPreview,
   CssAnimationsDemo: CssAnimationsPreview,
+  JsDateDemo: JsDatePreview,
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
@@ -170,6 +176,10 @@ const CATEGORY_META: Record<string, { title: string; description: string }> = {
   "CSS / ANIMATIONS": {
     title: "CSS Animations",
     description: "Pure CSS @keyframes motion inside a live browser stage with synced code.",
+  },
+  "JS / DATES": {
+    title: "JavaScript Dates",
+    description: "Date getters, UTC conversion, and locale formats with live timestamp highlighting.",
   },
 };
 
