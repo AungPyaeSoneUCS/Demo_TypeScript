@@ -78,6 +78,18 @@ const SPECS = [
       "Royal-blue pill labeled Add item that springs into a 44px + icon circle and back.",
   },
   {
+    id: "AUTH-04",
+    badge: "04",
+    slug: "OtpCodeLogin",
+    title: "OTP Code",
+    category: "AUTH / VERIFICATION",
+    statusFlow: "ENTER CODE → READY TO VERIFY → VERIFIED",
+    initialStatus: "ENTER CODE",
+    filePath: "components/logins/OtpCodeLogin.tsx",
+    summary:
+      "Six rounded-square SMS boxes with auto-advancing focus, spring digit pops, live resend countdown, and an activating Verify button.",
+  },
+  {
     id: "AUTH-05",
     badge: "05",
     slug: "SocialFirstLogin",

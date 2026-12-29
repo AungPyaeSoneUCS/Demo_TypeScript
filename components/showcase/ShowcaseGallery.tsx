@@ -30,6 +30,7 @@ import BadgeCatch from "@/components/tabbars/BadgeCatch";
 import GlassyOtpV15 from "@/components/GlassyOtpV15";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
+import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
 import GlowButton from "@/components/buttons/GlowButton";
 import LoadDoneButton from "@/components/buttons/LoadDoneButton";
 import MagneticButton from "@/components/buttons/MagneticButton";
@@ -53,6 +54,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   GlassyOtpV15,
   PasskeyLogin,
   SocialFirstLogin,
+  OtpCodeLogin,
   AirplaneMode,
   WifiFill,
   FloatingPill,
@@ -108,7 +110,7 @@ function statusClasses(status: string) {
       dot: "bg-[#F59E0B]",
     };
   }
-  if (status === "CONNECTED" || status === "GLOWING" || status === "TRACKING CURSOR" || status === "RIPPLING" || status === "CHOOSE ACCOUNT") {
+  if (status === "CONNECTED" || status === "GLOWING" || status === "TRACKING CURSOR" || status === "RIPPLING" || status === "CHOOSE ACCOUNT" || status === "READY TO VERIFY") {
     return {
       pill: "border-sky-400/25 bg-sky-400/10 text-sky-600 dark:text-[#38BDF8]",
       dot: "bg-[#38BDF8]",
