@@ -264,6 +264,20 @@ const SPECS: readonly SpecDefinition[] = [
       "12 CSS cursor keywords with live target boxes and animated cursor previews — pointer, text, help, wait, not-allowed, grab, grabbing, move, zoom-in, col-resize, crosshair, and custom SVG sword.",
   },
   {
+    id: "STR-17",
+    badge: "17",
+    slug: "StringMethodsDemo",
+    title: "String Methods",
+    category: "JS / STRINGS",
+    statusFlow: "AUTO TOUR → MANUAL",
+    initialStatus: "AUTO TOUR",
+    filePath: "components/string-methods/StringMethodsDemo.tsx",
+    relatedFiles: ["app/demos/string-methods/page.tsx"],
+    standaloneHref: "/demos/string-methods",
+    summary:
+      "8 JavaScript string methods with live hero substring highlighting and return-value pills — trim, toUpperCase, slice, at, indexOf, includes, replaceAll, and split.",
+  },
+  {
     id: "SYS-01",
     badge: "01",
     slug: "AirplaneMode",

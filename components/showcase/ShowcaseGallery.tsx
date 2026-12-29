@@ -36,6 +36,7 @@ import TextHeartCanvas from "@/components/text-heart/TextHeartCanvas";
 import HtmlInputmodeDemo from "@/components/inputmode/HtmlInputmodeDemo";
 import StorageUsageBar from "@/components/storage-bar/StorageUsageBar";
 import CssCursorsDemo from "@/components/cursors/CssCursorsDemo";
+import StringMethodsDemo from "@/components/string-methods/StringMethodsDemo";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
@@ -83,6 +84,10 @@ function CssCursorsPreview({ onStatusChange }: StatusHandler) {
   return <CssCursorsDemo compact onStatusChange={onStatusChange} />;
 }
 
+function StringMethodsPreview({ onStatusChange }: StatusHandler) {
+  return <StringMethodsDemo compact onStatusChange={onStatusChange} />;
+}
+
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PressButton,
   RippleButton,
@@ -97,6 +102,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   HtmlInputmodeDemo: HtmlInputmodePreview,
   StorageUsageBar: StorageUsageBarPreview,
   CssCursorsDemo: CssCursorsPreview,
+  StringMethodsDemo: StringMethodsPreview,
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
@@ -149,6 +155,10 @@ const CATEGORY_META: Record<string, { title: string; description: string }> = {
   "CSS / CURSOR": {
     title: "CSS & Cursors",
     description: "Native CSS cursor keywords, custom SVG cursors, and pointer interactions.",
+  },
+  "JS / STRINGS": {
+    title: "JavaScript Strings",
+    description: "String methods, index slicing, and character-level highlighting.",
   },
 };
 

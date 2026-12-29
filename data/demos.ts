@@ -74,6 +74,17 @@ export const demos: DemoDefinition[] = [
     page: "app/demos/css-cursors/page.tsx",
     status: "ready",
   },
+  {
+    slug: "string-methods",
+    index: 17,
+    title: "String Methods Showcase",
+    subtitle:
+      "8 JavaScript string methods with live hero substring highlighting and return-value pills",
+    component: "components/string-methods/StringMethodsDemo.tsx",
+    route: "/demos/string-methods",
+    page: "app/demos/string-methods/page.tsx",
+    status: "ready",
+  },
 ];
 
 export const demoStatusBySlug: Record<string, DemoStatus> = Object.fromEntries(

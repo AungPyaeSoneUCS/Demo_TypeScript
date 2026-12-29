@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**27 interactive components · 9 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**28 interactive components · 10 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -118,6 +118,12 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 |---:|---|---|---|---|
 | 16 | **CSS Cursors Showcase** — *12 CSS cursor keywords with live target boxes and animated cursor previews* | `components/cursors/CssCursorsDemo.tsx` | `AUTO TOUR` → `MANUAL` (plus `PAUSED` on toggle) | Hover or click any target box to test real OS cursors and pause the tour, toggle `Auto-play`, or click `Replay`; Segment 16 route `/demos/css-cursors` |
 
+### JS / Strings
+
+| ID | Design | Component | Live status flow | Try it |
+|---:|---|---|---|---|
+| 17 | **String Methods Showcase** — *8 JavaScript string methods with live hero substring highlighting and return-value pills* | `components/string-methods/StringMethodsDemo.tsx` | `AUTO TOUR` → `MANUAL` (plus `PAUSED` on toggle) | Click any method row to run it manually, toggle sound pops/chime (muted by default), `Auto-play`, or `Replay`; Segment 17 route `/demos/string-methods` |
+
 ## 🌟 Features
 
 - **Live previews** — tap, long-press, scroll, hover, and type directly inside each card.
@@ -126,7 +132,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 - **Day / Night / System theme** — CSS-variable tokens persisted in `localStorage` (`motion-lab-theme`) with a pre-hydration boot script to prevent theme flash.
 - **Animated gradient backdrop** — drifting aurora blobs (Framer Motion + CSS keyframes) with `prefers-reduced-motion` support.
 - **Responsive by default** — mobile-first layout for phones, tablets, laptops, and ultra-wide displays.
-- **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, HTML / Forms, UI / Progress, or CSS / Cursor.
+- **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, HTML / Forms, UI / Progress, CSS / Cursor, or JS / Strings.
 - **Static-first performance** — prerendered with Next.js App Router (Turbopack); zero client-side source fetching.
 
 ## 🚀 Getting started
@@ -171,7 +177,9 @@ DemoDesign/
 │   │   │   └── page.tsx
 │   │   ├── storage-bar/              # Segment 15 route (Storage Usage Bar)
 │   │   │   └── page.tsx
-│   │   └── css-cursors/              # Segment 16 route (CSS Cursors Showcase)
+│   │   ├── css-cursors/              # Segment 16 route (CSS Cursors Showcase)
+│   │   │   └── page.tsx
+│   │   └── string-methods/           # Segment 17 route (String Methods Showcase)
 │   │       └── page.tsx
 │   ├── neumorphic-otp/
 │   │   └── page.tsx              # Redirects to /demos/neumorphic-otp
@@ -232,8 +240,10 @@ DemoDesign/
 │   │   └── HtmlInputmodeDemo.tsx # 8 real inputMode fields, auto-tour typing, and simulated virtual keyboards
 │   ├── storage-bar/              # 15 — Storage Usage Bar
 │   │   └── StorageUsageBar.tsx   # Tri-zone hard-stop gradient track with right-anchored #EEEEEE mask reveal
-│   └── cursors/                  # 16 — CSS Cursors Showcase
-│       └── CssCursorsDemo.tsx    # 12 real CSS cursor rows, custom SVG badges, and spring pointer auto-tour
+│   ├── cursors/                  # 16 — CSS Cursors Showcase
+│   │   └── CssCursorsDemo.tsx    # 12 real CSS cursor rows, custom SVG badges, and spring pointer auto-tour
+│   └── string-methods/           # 17 — String Methods Showcase
+│       └── StringMethodsDemo.tsx # 8 real string methods, hero index highlights, and connector pulse tour
 │
 ├── data/
 │   └── demos.ts                  # Segment demo registry (slug, index, subtitle, status)
