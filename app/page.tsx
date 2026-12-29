@@ -6,6 +6,18 @@ import ShowcaseGallery, {
 
 const SPECS = [
   {
+    id: "BTN-03",
+    badge: "03",
+    slug: "MagneticButton",
+    title: "Magnetic",
+    category: "BUTTONS / INTERACTION",
+    statusFlow: "HOVER ME → TRACKING CURSOR",
+    initialStatus: "HOVER ME",
+    filePath: "components/buttons/MagneticButton.tsx",
+    summary:
+      "Matte black pill that leans toward the pointer with spring physics and subtle label parallax.",
+  },
+  {
     id: "BTN-04",
     badge: "04",
     slug: "LoadDoneButton",
