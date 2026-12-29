@@ -22,6 +22,16 @@ export const demos: DemoDefinition[] = [
     page: "app/demos/neumorphic-otp/page.tsx",
     status: "ready",
   },
+  {
+    slug: "christmas-tree",
+    index: 12,
+    title: "Animated Christmas Tree Canvas",
+    subtitle: "Bottom-up tree reveal with twinkling lights, red ribbon & snow",
+    component: "components/christmas-tree/ChristmasTreeCanvas.tsx",
+    route: "/demos/christmas-tree",
+    page: "app/demos/christmas-tree/page.tsx",
+    status: "ready",
+  },
 ];
 
 export const demoStatusBySlug: Record<string, DemoStatus> = Object.fromEntries(

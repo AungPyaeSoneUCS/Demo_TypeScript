@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**22 interactive components · 4 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**23 interactive components · 5 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -88,6 +88,12 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 | 05 | **Long Press Switch** | `components/tabbars/LongPressSwitch.tsx` | `LONG PRESS` → `PICK ACCOUNT` → `SWITCHED` | Hold the profile avatar |
 | 06 | **Badge Catch** | `components/tabbars/BadgeCatch.tsx` | `WAITING...` → `NEW MESSAGE` → `BADGE: 4` | Replay the message orb |
 
+### Canvas / Holiday
+
+| ID | Design | Component | Live status flow | Try it |
+|---:|---|---|---|---|
+| 12 | **Animated Christmas Tree Canvas** — *Bottom-up tree reveal with twinkling lights, red ribbon & snow* | `components/christmas-tree/ChristmasTreeCanvas.tsx` | `GROWING` → `TOPPING` → `WRAPPING` → `SPARKLING` | Click `Replay` or `Pause` / `Play` below the tree; Segment 12 route `/demos/christmas-tree` |
+
 ## 🌟 Features
 
 - **Live previews** — tap, long-press, scroll, hover, and type directly inside each card.
@@ -96,7 +102,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 - **Day / Night / System theme** — CSS-variable tokens persisted in `localStorage` (`motion-lab-theme`) with a pre-hydration boot script to prevent theme flash.
 - **Animated gradient backdrop** — drifting aurora blobs (Framer Motion + CSS keyframes) with `prefers-reduced-motion` support.
 - **Responsive by default** — mobile-first layout for phones, tablets, laptops, and ultra-wide displays.
-- **Category filters** — jump straight to Buttons, Auth, System Toggles, or Tab Bars.
+- **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, or Canvas / Holiday.
 - **Static-first performance** — prerendered with Next.js App Router (Turbopack); zero client-side source fetching.
 
 ## 🚀 Getting started
@@ -131,7 +137,9 @@ npm start
 DemoDesign/
 ├── app/                          # Next.js App Router (server-first)
 │   ├── demos/
-│   │   └── neumorphic-otp/       # Segment 10 route (auto-demo playback + manual override)
+│   │   ├── neumorphic-otp/           # Segment 10 route (auto-demo playback + manual override)
+│   │   │   └── page.tsx
+│   │   └── christmas-tree/           # Segment 12 route (full-viewport canvas)
 │   │       └── page.tsx
 │   ├── neumorphic-otp/
 │   │   └── page.tsx              # Redirects to /demos/neumorphic-otp
@@ -178,10 +186,13 @@ DemoDesign/
 │   │
 │   ├── GlassyOtpV15.tsx          # 15 — glassmorphic OTP morph → cross-link → success
 │   │
-│   └── neumorphic-otp/           # 10 — 3D Neumorphic OTP (3D padlock morphs into a checkmark)
-│       ├── NeumorphicOtpCard.tsx # Card, state machine, auto-demo, canvas & auto-fit
-│       ├── Padlock3D.tsx         # 3D ceramic padlock → emerald checkmark medallion
-│       └── NeumorphicOtpInputs.tsx # 6 inset/extruded OTP boxes with auto-advance & paste
+│   ├── neumorphic-otp/           # 10 — 3D Neumorphic OTP (3D padlock morphs into a checkmark)
+│   │   ├── NeumorphicOtpCard.tsx # Card, state machine, auto-demo, canvas & auto-fit
+│   │   ├── Padlock3D.tsx         # 3D ceramic padlock → emerald checkmark medallion
+│   │   └── NeumorphicOtpInputs.tsx # 6 inset/extruded OTP boxes with auto-advance & paste
+│   │
+│   └── christmas-tree/           # 12 — Animated Christmas Tree Canvas
+│       └── ChristmasTreeCanvas.tsx # HTML5 canvas: stars, snow, tree reveal, bow & ribbon
 │
 ├── data/
 │   └── demos.ts                  # Segment demo registry (slug, index, subtitle, status)

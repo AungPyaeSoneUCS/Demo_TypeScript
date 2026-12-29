@@ -194,6 +194,20 @@ const SPECS: readonly SpecDefinition[] = [
       "Glassmorphic 4-digit OTP that morphs into a 2×2 grid, draws a glowing cross-link, merges to a check, and reveals a success screen.",
   },
   {
+    id: "CANVAS-12",
+    badge: "12",
+    slug: "ChristmasTreeCanvas",
+    title: "Christmas Tree Canvas",
+    category: "CANVAS / HOLIDAY",
+    statusFlow: "GROWING → TOPPING → WRAPPING → SPARKLING",
+    initialStatus: "GROWING",
+    filePath: "components/christmas-tree/ChristmasTreeCanvas.tsx",
+    relatedFiles: ["app/demos/christmas-tree/page.tsx"],
+    standaloneHref: "/demos/christmas-tree",
+    summary:
+      "Bottom-up tree reveal with twinkling lights, red ribbon & snow — 90 stars, 140 snowflakes, and a 5-wrap satin garland on HTML5 canvas.",
+  },
+  {
     id: "SYS-01",
     badge: "01",
     slug: "AirplaneMode",

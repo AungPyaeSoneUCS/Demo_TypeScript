@@ -31,6 +31,7 @@ import GlassyOtpV15 from "@/components/GlassyOtpV15";
 import NeumorphicOtpCard, {
   NeumorphicOtpCanvas,
 } from "@/components/neumorphic-otp/NeumorphicOtpCard";
+import ChristmasTreeCanvas from "@/components/christmas-tree/ChristmasTreeCanvas";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
@@ -58,6 +59,10 @@ function NeumorphicOtpPreview({ onStatusChange }: StatusHandler) {
   );
 }
 
+function ChristmasTreePreview({ onStatusChange }: StatusHandler) {
+  return <ChristmasTreeCanvas compact onStatusChange={onStatusChange} />;
+}
+
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PressButton,
   RippleButton,
@@ -67,6 +72,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   MorphButton,
   GlassyOtpV15,
   NeumorphicOtpCard: NeumorphicOtpPreview,
+  ChristmasTreeCanvas: ChristmasTreePreview,
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
@@ -100,6 +106,10 @@ const CATEGORY_META: Record<string, { title: string; description: string }> = {
     title: "Tab Bar Interactions",
     description: "Six expressive navigation patterns built from live spec files.",
   },
+  "CANVAS / HOLIDAY": {
+    title: "Canvas & Holiday",
+    description: "Procedural HTML5 canvas scenes with particles, glow, and choreographed timelines.",
+  },
 };
 
 const AUTHOR_URL = "https://github.com/AungPyaeSoneUCS";
@@ -124,7 +134,7 @@ export type ShowcaseItem = {
 };
 
 function statusClasses(status: string) {
-  if (status === "IN FLIGHT" || status === "VERIFYING..." || status === "MERGING..." || status === "LOADING" || status === "PRESSED" || status === "SCANNING..." || status === "SIGNING IN..." || status === "LOGGING IN...") {
+  if (status === "IN FLIGHT" || status === "VERIFYING..." || status === "MERGING..." || status === "LOADING" || status === "PRESSED" || status === "SCANNING..." || status === "SIGNING IN..." || status === "LOGGING IN..." || status === "GROWING" || status === "TOPPING" || status === "WRAPPING") {
     return {
       pill: "border-amber-400/25 bg-amber-400/10 text-amber-500 dark:text-amber-300",
       dot: "bg-[#F59E0B]",
@@ -136,7 +146,7 @@ function statusClasses(status: string) {
       dot: "bg-[#38BDF8]",
     };
   }
-  if (status === "DIMMED") {
+  if (status === "DIMMED" || status === "PAUSED") {
     return {
       pill: "border-hairline bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400",
       dot: "bg-slate-400 dark:bg-slate-500",
