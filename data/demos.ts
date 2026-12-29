@@ -32,6 +32,16 @@ export const demos: DemoDefinition[] = [
     page: "app/demos/christmas-tree/page.tsx",
     status: "ready",
   },
+  {
+    slug: "text-heart",
+    index: 13,
+    title: "3D Spinning Text Heart",
+    subtitle: '3D rotating heart built from depth-shaded "I love you" text layers',
+    component: "components/text-heart/TextHeartCanvas.tsx",
+    route: "/demos/text-heart",
+    page: "app/demos/text-heart/page.tsx",
+    status: "ready",
+  },
 ];
 
 export const demoStatusBySlug: Record<string, DemoStatus> = Object.fromEntries(

@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**23 interactive components · 5 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**24 interactive components · 6 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -94,6 +94,12 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 |---:|---|---|---|---|
 | 12 | **Animated Christmas Tree Canvas** — *Bottom-up tree reveal with twinkling lights, red ribbon & snow* | `components/christmas-tree/ChristmasTreeCanvas.tsx` | `GROWING` → `TOPPING` → `WRAPPING` → `SPARKLING` | Click `Replay` or `Pause` / `Play` below the tree; Segment 12 route `/demos/christmas-tree` |
 
+### Canvas / 3D
+
+| ID | Design | Component | Live status flow | Try it |
+|---:|---|---|---|---|
+| 13 | **3D Spinning Text Heart** — *3D rotating heart built from depth-shaded "I love you" text layers* | `components/text-heart/TextHeartCanvas.tsx` | `TRACING` → `SPINNING` | Customize the floating text input, click `Replay` or `Pause` / `Play`; Segment 13 route `/demos/text-heart` |
+
 ## 🌟 Features
 
 - **Live previews** — tap, long-press, scroll, hover, and type directly inside each card.
@@ -102,7 +108,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 - **Day / Night / System theme** — CSS-variable tokens persisted in `localStorage` (`motion-lab-theme`) with a pre-hydration boot script to prevent theme flash.
 - **Animated gradient backdrop** — drifting aurora blobs (Framer Motion + CSS keyframes) with `prefers-reduced-motion` support.
 - **Responsive by default** — mobile-first layout for phones, tablets, laptops, and ultra-wide displays.
-- **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, or Canvas / Holiday.
+- **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, or Canvas / 3D.
 - **Static-first performance** — prerendered with Next.js App Router (Turbopack); zero client-side source fetching.
 
 ## 🚀 Getting started
@@ -139,7 +145,9 @@ DemoDesign/
 │   ├── demos/
 │   │   ├── neumorphic-otp/           # Segment 10 route (auto-demo playback + manual override)
 │   │   │   └── page.tsx
-│   │   └── christmas-tree/           # Segment 12 route (full-viewport canvas)
+│   │   ├── christmas-tree/           # Segment 12 route (full-viewport canvas)
+│   │   │   └── page.tsx
+│   │   └── text-heart/               # Segment 13 route (pure black full-viewport canvas)
 │   │       └── page.tsx
 │   ├── neumorphic-otp/
 │   │   └── page.tsx              # Redirects to /demos/neumorphic-otp
@@ -191,8 +199,11 @@ DemoDesign/
 │   │   ├── Padlock3D.tsx         # 3D ceramic padlock → emerald checkmark medallion
 │   │   └── NeumorphicOtpInputs.tsx # 6 inset/extruded OTP boxes with auto-advance & paste
 │   │
-│   └── christmas-tree/           # 12 — Animated Christmas Tree Canvas
-│       └── ChristmasTreeCanvas.tsx # HTML5 canvas: stars, snow, tree reveal, bow & ribbon
+│   ├── christmas-tree/           # 12 — Animated Christmas Tree Canvas
+│   │   └── ChristmasTreeCanvas.tsx # HTML5 canvas: stars, snow, tree reveal, bow & ribbon
+│   │
+│   └── text-heart/               # 13 — 3D Spinning Text Heart
+│       └── TextHeartCanvas.tsx   # DPR canvas: extruded "I love you" heart contour, perspective & shading
 │
 ├── data/
 │   └── demos.ts                  # Segment demo registry (slug, index, subtitle, status)

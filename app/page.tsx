@@ -208,6 +208,20 @@ const SPECS: readonly SpecDefinition[] = [
       "Bottom-up tree reveal with twinkling lights, red ribbon & snow — 90 stars, 140 snowflakes, and a 5-wrap satin garland on HTML5 canvas.",
   },
   {
+    id: "CANVAS-13",
+    badge: "13",
+    slug: "TextHeartCanvas",
+    title: "3D Spinning Text Heart",
+    category: "CANVAS / 3D",
+    statusFlow: "TRACING → SPINNING",
+    initialStatus: "TRACING",
+    filePath: "components/text-heart/TextHeartCanvas.tsx",
+    relatedFiles: ["app/demos/text-heart/page.tsx"],
+    standaloneHref: "/demos/text-heart",
+    summary:
+      '3D rotating heart built from depth-shaded "I love you" text layers — parametric contour, Z-slice extrusion, and perspective lightness.',
+  },
+  {
     id: "SYS-01",
     badge: "01",
     slug: "AirplaneMode",

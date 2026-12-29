@@ -32,6 +32,7 @@ import NeumorphicOtpCard, {
   NeumorphicOtpCanvas,
 } from "@/components/neumorphic-otp/NeumorphicOtpCard";
 import ChristmasTreeCanvas from "@/components/christmas-tree/ChristmasTreeCanvas";
+import TextHeartCanvas from "@/components/text-heart/TextHeartCanvas";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
@@ -63,6 +64,10 @@ function ChristmasTreePreview({ onStatusChange }: StatusHandler) {
   return <ChristmasTreeCanvas compact onStatusChange={onStatusChange} />;
 }
 
+function TextHeartPreview({ onStatusChange }: StatusHandler) {
+  return <TextHeartCanvas compact onStatusChange={onStatusChange} />;
+}
+
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PressButton,
   RippleButton,
@@ -73,6 +78,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   GlassyOtpV15,
   NeumorphicOtpCard: NeumorphicOtpPreview,
   ChristmasTreeCanvas: ChristmasTreePreview,
+  TextHeartCanvas: TextHeartPreview,
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
@@ -110,6 +116,10 @@ const CATEGORY_META: Record<string, { title: string; description: string }> = {
     title: "Canvas & Holiday",
     description: "Procedural HTML5 canvas scenes with particles, glow, and choreographed timelines.",
   },
+  "CANVAS / 3D": {
+    title: "3D & Canvas",
+    description: "Real-time 3D projection, parametric geometry, and typographic canvas art.",
+  },
 };
 
 const AUTHOR_URL = "https://github.com/AungPyaeSoneUCS";
@@ -134,7 +144,7 @@ export type ShowcaseItem = {
 };
 
 function statusClasses(status: string) {
-  if (status === "IN FLIGHT" || status === "VERIFYING..." || status === "MERGING..." || status === "LOADING" || status === "PRESSED" || status === "SCANNING..." || status === "SIGNING IN..." || status === "LOGGING IN..." || status === "GROWING" || status === "TOPPING" || status === "WRAPPING") {
+  if (status === "IN FLIGHT" || status === "VERIFYING..." || status === "MERGING..." || status === "LOADING" || status === "PRESSED" || status === "SCANNING..." || status === "SIGNING IN..." || status === "LOGGING IN..." || status === "GROWING" || status === "TOPPING" || status === "WRAPPING" || status === "TRACING") {
     return {
       pill: "border-amber-400/25 bg-amber-400/10 text-amber-500 dark:text-amber-300",
       dot: "bg-[#F59E0B]",
@@ -152,7 +162,7 @@ function statusClasses(status: string) {
       dot: "bg-slate-400 dark:bg-slate-500",
     };
   }
-  if (status === "WRONG CODE" || status === "INCOMPLETE CODE") {
+  if (status === "WRONG CODE" || status === "INCOMPLETE CODE" || status === "SPINNING") {
     return {
       pill: "border-rose-400/25 bg-rose-400/10 text-rose-500 dark:text-rose-300",
       dot: "bg-rose-400",
