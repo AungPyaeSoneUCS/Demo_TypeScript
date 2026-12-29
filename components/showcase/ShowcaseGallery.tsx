@@ -28,6 +28,7 @@ import HideOnScroll from "@/components/tabbars/HideOnScroll";
 import LongPressSwitch from "@/components/tabbars/LongPressSwitch";
 import BadgeCatch from "@/components/tabbars/BadgeCatch";
 import GlassyOtpV15 from "@/components/GlassyOtpV15";
+import LoadDoneButton from "@/components/buttons/LoadDoneButton";
 import GlowButton from "@/components/buttons/GlowButton";
 import MorphButton from "@/components/buttons/MorphButton";
 import CodeBlock from "@/components/showcase/CodeBlock";
@@ -38,6 +39,7 @@ import { useTheme, type Theme } from "@/components/showcase/ThemeProvider";
 type StatusHandler = { onStatusChange?: (status: string) => void };
 
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
+  LoadDoneButton,
   GlowButton,
   MorphButton,
   GlassyOtpV15,
@@ -90,7 +92,7 @@ export type ShowcaseItem = {
 };
 
 function statusClasses(status: string) {
-  if (status === "IN FLIGHT" || status === "VERIFYING..." || status === "MERGING...") {
+  if (status === "IN FLIGHT" || status === "VERIFYING..." || status === "MERGING..." || status === "LOADING") {
     return {
       pill: "border-amber-400/25 bg-amber-400/10 text-amber-500 dark:text-amber-300",
       dot: "bg-[#F59E0B]",
@@ -114,7 +116,7 @@ function statusClasses(status: string) {
       dot: "bg-rose-400",
     };
   }
-  if (status === "ONLINE" || status === "SEARCHING" || status === "ENTER CODE") {
+  if (status === "ONLINE" || status === "SEARCHING" || status === "ENTER CODE" || status === "SUBMIT") {
     return {
       pill: "border-hairline bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400",
       dot: "bg-slate-400 dark:bg-slate-500",

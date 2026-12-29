@@ -6,6 +6,18 @@ import ShowcaseGallery, {
 
 const SPECS = [
   {
+    id: "BTN-04",
+    badge: "04",
+    slug: "LoadDoneButton",
+    title: "Load → Done",
+    category: "BUTTONS / INTERACTION",
+    statusFlow: "SUBMIT → LOADING → DONE",
+    initialStatus: "SUBMIT",
+    filePath: "components/buttons/LoadDoneButton.tsx",
+    summary:
+      "Submit pill collapses into a spinning loader, then pops into an emerald checkmark before resetting.",
+  },
+  {
     id: "BTN-05",
     badge: "05",
     slug: "GlowButton",
