@@ -78,6 +78,18 @@ const SPECS = [
       "Royal-blue pill labeled Add item that springs into a 44px + icon circle and back.",
   },
   {
+    id: "AUTH-01",
+    badge: "01",
+    slug: "ClassicLogin",
+    title: "Classic",
+    category: "AUTH / VERIFICATION",
+    statusFlow: "LOG IN → LOGGING IN... → LOGGED IN",
+    initialStatus: "LOG IN",
+    filePath: "components/logins/ClassicLogin.tsx",
+    summary:
+      "Clean white login with royal-blue floating labels, prefilled AungPyaeSoneUCS identity, and spinner-to-check submit.",
+  },
+  {
     id: "AUTH-02",
     badge: "02",
     slug: "GlassAuroraLogin",
@@ -138,7 +150,7 @@ const SPECS = [
       "Dark Face ID passkey screen that pulses, turns emerald, and welcomes back AungPyaeSoneUCS.",
   },
   {
-    id: "AUTH-01",
+    id: "AUTH-15",
     badge: "15",
     slug: "GlassyOtpV15",
     title: "Glassy OTP V15",

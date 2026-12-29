@@ -33,6 +33,7 @@ import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
 import MagicLinkLogin from "@/components/logins/MagicLinkLogin";
 import GlassAuroraLogin from "@/components/logins/GlassAuroraLogin";
+import ClassicLogin from "@/components/logins/ClassicLogin";
 import GlowButton from "@/components/buttons/GlowButton";
 import LoadDoneButton from "@/components/buttons/LoadDoneButton";
 import MagneticButton from "@/components/buttons/MagneticButton";
@@ -59,6 +60,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   OtpCodeLogin,
   MagicLinkLogin,
   GlassAuroraLogin,
+  ClassicLogin,
   AirplaneMode,
   WifiFill,
   FloatingPill,
@@ -108,7 +110,7 @@ export type ShowcaseItem = {
 };
 
 function statusClasses(status: string) {
-  if (status === "IN FLIGHT" || status === "VERIFYING..." || status === "MERGING..." || status === "LOADING" || status === "PRESSED" || status === "SCANNING..." || status === "SIGNING IN...") {
+  if (status === "IN FLIGHT" || status === "VERIFYING..." || status === "MERGING..." || status === "LOADING" || status === "PRESSED" || status === "SCANNING..." || status === "SIGNING IN..." || status === "LOGGING IN...") {
     return {
       pill: "border-amber-400/25 bg-amber-400/10 text-amber-500 dark:text-amber-300",
       dot: "bg-[#F59E0B]",
@@ -132,7 +134,7 @@ function statusClasses(status: string) {
       dot: "bg-rose-400",
     };
   }
-  if (status === "ONLINE" || status === "SEARCHING" || status === "ENTER CODE" || status === "SUBMIT" || status === "HOVER ME" || status === "GET STARTED" || status === "CONTINUE" || status === "USE PASSKEY" || status === "SOCIAL LOGIN" || status === "ENTER EMAIL" || status === "SIGN IN") {
+  if (status === "ONLINE" || status === "SEARCHING" || status === "ENTER CODE" || status === "SUBMIT" || status === "HOVER ME" || status === "GET STARTED" || status === "CONTINUE" || status === "USE PASSKEY" || status === "SOCIAL LOGIN" || status === "ENTER EMAIL" || status === "SIGN IN" || status === "LOG IN") {
     return {
       pill: "border-hairline bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400",
       dot: "bg-slate-400 dark:bg-slate-500",
