@@ -29,6 +29,7 @@ import LongPressSwitch from "@/components/tabbars/LongPressSwitch";
 import BadgeCatch from "@/components/tabbars/BadgeCatch";
 import GlassyOtpV15 from "@/components/GlassyOtpV15";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
+import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import GlowButton from "@/components/buttons/GlowButton";
 import LoadDoneButton from "@/components/buttons/LoadDoneButton";
 import MagneticButton from "@/components/buttons/MagneticButton";
@@ -51,6 +52,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   MorphButton,
   GlassyOtpV15,
   PasskeyLogin,
+  SocialFirstLogin,
   AirplaneMode,
   WifiFill,
   FloatingPill,
@@ -106,7 +108,7 @@ function statusClasses(status: string) {
       dot: "bg-[#F59E0B]",
     };
   }
-  if (status === "CONNECTED" || status === "GLOWING" || status === "TRACKING CURSOR" || status === "RIPPLING") {
+  if (status === "CONNECTED" || status === "GLOWING" || status === "TRACKING CURSOR" || status === "RIPPLING" || status === "CHOOSE ACCOUNT") {
     return {
       pill: "border-sky-400/25 bg-sky-400/10 text-sky-600 dark:text-[#38BDF8]",
       dot: "bg-[#38BDF8]",
@@ -124,7 +126,7 @@ function statusClasses(status: string) {
       dot: "bg-rose-400",
     };
   }
-  if (status === "ONLINE" || status === "SEARCHING" || status === "ENTER CODE" || status === "SUBMIT" || status === "HOVER ME" || status === "GET STARTED" || status === "CONTINUE" || status === "USE PASSKEY") {
+  if (status === "ONLINE" || status === "SEARCHING" || status === "ENTER CODE" || status === "SUBMIT" || status === "HOVER ME" || status === "GET STARTED" || status === "CONTINUE" || status === "USE PASSKEY" || status === "SOCIAL LOGIN") {
     return {
       pill: "border-hairline bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400",
       dot: "bg-slate-400 dark:bg-slate-500",

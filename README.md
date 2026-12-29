@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**16 interactive components · 4 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**17 interactive components · 4 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -61,6 +61,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 
 | ID | Design | Component | Live status flow | Try it |
 |---:|---|---|---|---|
+| 05 | **Social-First** | `components/logins/SocialFirstLogin.tsx` | `SOCIAL LOGIN` → `CHOOSE ACCOUNT` → `SIGNED IN` | Tap `Continue with Google`, then pick the account |
 | 06 | **Passkey** | `components/logins/PasskeyLogin.tsx` | `USE PASSKEY` → `SCANNING...` → `SIGNED IN` | Click `Use passkey`; `Other options` resets |
 | 15 | **Glassy OTP V15** | `components/GlassyOtpV15.tsx` | `ENTER CODE` → `VERIFYING` → `VERIFIED` → `YOU'RE VERIFIED` | `Refill`, `Try wrong`, or type `2468` |
 
@@ -158,6 +159,7 @@ DemoDesign/
 │   │   └── WifiFill.tsx          # 02 — staged Wi-Fi arc illumination
 │   │
 │   ├── logins/                   # Passwordless login spec components
+│   │   ├── SocialFirstLogin.tsx  # 05 — social buttons + spring-up account sheet
 │   │   └── PasskeyLogin.tsx      # 06 — Face ID scan pulse → emerald verified state
 │   │
 │   └── GlassyOtpV15.tsx          # 15 — glassmorphic OTP morph → cross-link → success

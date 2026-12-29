@@ -78,6 +78,18 @@ const SPECS = [
       "Royal-blue pill labeled Add item that springs into a 44px + icon circle and back.",
   },
   {
+    id: "AUTH-05",
+    badge: "05",
+    slug: "SocialFirstLogin",
+    title: "Social-First",
+    category: "AUTH / VERIFICATION",
+    statusFlow: "SOCIAL LOGIN → CHOOSE ACCOUNT → SIGNED IN",
+    initialStatus: "SOCIAL LOGIN",
+    filePath: "components/logins/SocialFirstLogin.tsx",
+    summary:
+      "Clean white social login with Apple, Google, and email actions plus a spring-up account sheet for AungPyaeSoneUCS.",
+  },
+  {
     id: "AUTH-06",
     badge: "06",
     slug: "PasskeyLogin",
