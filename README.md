@@ -44,10 +44,11 @@ Implementation: `components/showcase/TypingEffect.tsx` (client component, type/d
 
 | ID | Design | Component | Live status flow |
 |---:|---|---|---|
-| 06 | **Morph** | `components/buttons/MorphButton.tsx` | `ADD ITEM` → `MORPHED` |
-| 05 | **Glow** | `components/buttons/GlowButton.tsx` | `GLOWING` → `DIMMED` |
-| 04 | **Load → Done** | `components/buttons/LoadDoneButton.tsx` | `SUBMIT` → `LOADING` → `DONE` |
+| 02 | **Ripple** | `components/buttons/RippleButton.tsx` | `GET STARTED` → `RIPPLING` |
 | 03 | **Magnetic** | `components/buttons/MagneticButton.tsx` | `HOVER ME` → `TRACKING CURSOR` |
+| 04 | **Load → Done** | `components/buttons/LoadDoneButton.tsx` | `SUBMIT` → `LOADING` → `DONE` |
+| 05 | **Glow** | `components/buttons/GlowButton.tsx` | `GLOWING` → `DIMMED` |
+| 06 | **Morph** | `components/buttons/MorphButton.tsx` | `ADD ITEM` → `MORPHED` |
 | 15 | **Glassy OTP V15** | `components/GlassyOtpV15.tsx` | `ENTER CODE` → `VERIFYING` → `VERIFIED` → `YOU'RE VERIFIED` |
 | 01 | **Airplane Mode** | `components/toggles/AirplaneMode.tsx` | `ONLINE` → `IN FLIGHT` |
 | 02 | **Wi-Fi Fill** | `components/toggles/WifiFill.tsx` | `SEARCHING` → `CONNECTED` |
@@ -118,6 +119,7 @@ DemoDesign/
 │   │   └── TypingEffect.tsx      # Hero typing / deleting animation
 │   │
 │   ├── buttons/                  # Interactive button spec components
+│   │   ├── RippleButton.tsx      # 02 — pointer-positioned expanding water wave
 │   │   ├── MagneticButton.tsx    # 03 — pointer-tracked magnetic spring pull
 │   │   ├── LoadDoneButton.tsx    # 04 — submit collapses into spinner, then emerald check
 │   │   ├── GlowButton.tsx        # 05 — rotating conic-gradient light runs around the edge

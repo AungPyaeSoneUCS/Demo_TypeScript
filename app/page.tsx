@@ -6,6 +6,18 @@ import ShowcaseGallery, {
 
 const SPECS = [
   {
+    id: "BTN-02",
+    badge: "02",
+    slug: "RippleButton",
+    title: "Ripple",
+    category: "BUTTONS / INTERACTION",
+    statusFlow: "GET STARTED → RIPPLING",
+    initialStatus: "GET STARTED",
+    filePath: "components/buttons/RippleButton.tsx",
+    summary:
+      "Soft ice-blue pill that spawns a translucent royal-blue wave from the exact pointer position.",
+  },
+  {
     id: "BTN-03",
     badge: "03",
     slug: "MagneticButton",

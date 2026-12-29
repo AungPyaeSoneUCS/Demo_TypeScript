@@ -28,9 +28,10 @@ import HideOnScroll from "@/components/tabbars/HideOnScroll";
 import LongPressSwitch from "@/components/tabbars/LongPressSwitch";
 import BadgeCatch from "@/components/tabbars/BadgeCatch";
 import GlassyOtpV15 from "@/components/GlassyOtpV15";
-import MagneticButton from "@/components/buttons/MagneticButton";
-import LoadDoneButton from "@/components/buttons/LoadDoneButton";
 import GlowButton from "@/components/buttons/GlowButton";
+import LoadDoneButton from "@/components/buttons/LoadDoneButton";
+import MagneticButton from "@/components/buttons/MagneticButton";
+import RippleButton from "@/components/buttons/RippleButton";
 import MorphButton from "@/components/buttons/MorphButton";
 import CodeBlock from "@/components/showcase/CodeBlock";
 import GradientBackdrop from "@/components/showcase/GradientBackdrop";
@@ -40,6 +41,7 @@ import { useTheme, type Theme } from "@/components/showcase/ThemeProvider";
 type StatusHandler = { onStatusChange?: (status: string) => void };
 
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
+  RippleButton,
   MagneticButton,
   LoadDoneButton,
   GlowButton,
@@ -100,7 +102,7 @@ function statusClasses(status: string) {
       dot: "bg-[#F59E0B]",
     };
   }
-  if (status === "CONNECTED" || status === "GLOWING" || status === "TRACKING CURSOR") {
+  if (status === "CONNECTED" || status === "GLOWING" || status === "TRACKING CURSOR" || status === "RIPPLING") {
     return {
       pill: "border-sky-400/25 bg-sky-400/10 text-sky-600 dark:text-[#38BDF8]",
       dot: "bg-[#38BDF8]",
@@ -118,7 +120,7 @@ function statusClasses(status: string) {
       dot: "bg-rose-400",
     };
   }
-  if (status === "ONLINE" || status === "SEARCHING" || status === "ENTER CODE" || status === "SUBMIT" || status === "HOVER ME") {
+  if (status === "ONLINE" || status === "SEARCHING" || status === "ENTER CODE" || status === "SUBMIT" || status === "HOVER ME" || status === "GET STARTED") {
     return {
       pill: "border-hairline bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400",
       dot: "bg-slate-400 dark:bg-slate-500",
