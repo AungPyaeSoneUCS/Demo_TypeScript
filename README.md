@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**15 interactive components · 4 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**16 interactive components · 4 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -61,6 +61,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 
 | ID | Design | Component | Live status flow | Try it |
 |---:|---|---|---|---|
+| 06 | **Passkey** | `components/logins/PasskeyLogin.tsx` | `USE PASSKEY` → `SCANNING...` → `SIGNED IN` | Click `Use passkey`; `Other options` resets |
 | 15 | **Glassy OTP V15** | `components/GlassyOtpV15.tsx` | `ENTER CODE` → `VERIFYING` → `VERIFIED` → `YOU'RE VERIFIED` | `Refill`, `Try wrong`, or type `2468` |
 
 ### System Toggles
@@ -155,6 +156,9 @@ DemoDesign/
 │   ├── toggles/                  # Interactive system toggle spec components (01–02)
 │   │   ├── AirplaneMode.tsx      # 01 — spring thumb + plane rotation
 │   │   └── WifiFill.tsx          # 02 — staged Wi-Fi arc illumination
+│   │
+│   ├── logins/                   # Passwordless login spec components
+│   │   └── PasskeyLogin.tsx      # 06 — Face ID scan pulse → emerald verified state
 │   │
 │   └── GlassyOtpV15.tsx          # 15 — glassmorphic OTP morph → cross-link → success
 │

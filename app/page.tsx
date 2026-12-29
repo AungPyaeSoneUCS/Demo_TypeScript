@@ -78,6 +78,18 @@ const SPECS = [
       "Royal-blue pill labeled Add item that springs into a 44px + icon circle and back.",
   },
   {
+    id: "AUTH-06",
+    badge: "06",
+    slug: "PasskeyLogin",
+    title: "Passkey",
+    category: "AUTH / VERIFICATION",
+    statusFlow: "USE PASSKEY → SCANNING... → SIGNED IN",
+    initialStatus: "USE PASSKEY",
+    filePath: "components/logins/PasskeyLogin.tsx",
+    summary:
+      "Dark Face ID passkey screen that pulses, turns emerald, and welcomes back AungPyaeSoneUCS.",
+  },
+  {
     id: "AUTH-01",
     badge: "15",
     slug: "GlassyOtpV15",
