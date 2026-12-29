@@ -10,12 +10,15 @@
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-15-111111?style=for-the-badge&logo=framer&logoColor=white)](https://www.framer.com/motion/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06b6d4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](./LICENSE)
+[![Owner](https://img.shields.io/badge/Owner-AungPyaeSoneUCS-2563EB?style=for-the-badge&logo=github)](https://github.com/AungPyaeSoneUCS)
 
 <br />
 
-**Live interactive design specs. Real motion. Real source code. One click to copy.**
+### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-[Explore](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Project structure](#-project-structure) · [Author](#-owner--author)
+**14 interactive components · 4 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+
+[Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
 </div>
 
@@ -23,13 +26,14 @@
 
 ## ✨ About
 
-**Motion Lab** is a modern, responsive Next.js showcase built from local design spec files. Every card renders a **real interactive component** (not a video/GIF), shows its **live status flow**, and lets you open a built-in **Code Space** to inspect the exact source — then copy it in one click.
+**Motion Lab** is a modern, responsive Next.js showcase built from spec-driven UI designs. Every card renders a **real interactive component** — never a video or GIF — displays its **live status flow**, and opens a built-in **Code Space** showing the exact file on disk so you can inspect and copy the source in one click.
 
-> Designed and owned by **[@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**.
+> [!TIP]
+> Every design component is standalone: it imports only `react`, `framer-motion`, and `lucide-react`. Copy any file straight into your own Next.js project and it works without extra dependencies.
 
-## 🎬 Typing effect
+### 🎬 Typing effect
 
-The app hero includes a live typing animation:
+The hero features a live type/delete animation, complemented by the animated gradient header above (`assets/header.svg`):
 
 ```text
 > feel the motion.
@@ -38,62 +42,75 @@ The app hero includes a live typing animation:
 > ship with confidence.
 ```
 
-Implementation: `components/showcase/TypingEffect.tsx` (client component, type/delete loop, respects `prefers-reduced-motion`).
+Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-reduced-motion`.
 
 ## 🧩 Included designs
 
-| ID | Design | Component | Live status flow |
-|---:|---|---|---|
-| 02 | **Ripple** | `components/buttons/RippleButton.tsx` | `GET STARTED` → `RIPPLING` |
-| 03 | **Magnetic** | `components/buttons/MagneticButton.tsx` | `HOVER ME` → `TRACKING CURSOR` |
-| 04 | **Load → Done** | `components/buttons/LoadDoneButton.tsx` | `SUBMIT` → `LOADING` → `DONE` |
-| 05 | **Glow** | `components/buttons/GlowButton.tsx` | `GLOWING` → `DIMMED` |
-| 06 | **Morph** | `components/buttons/MorphButton.tsx` | `ADD ITEM` → `MORPHED` |
-| 15 | **Glassy OTP V15** | `components/GlassyOtpV15.tsx` | `ENTER CODE` → `VERIFYING` → `VERIFIED` → `YOU'RE VERIFIED` |
-| 01 | **Airplane Mode** | `components/toggles/AirplaneMode.tsx` | `ONLINE` → `IN FLIGHT` |
-| 02 | **Wi-Fi Fill** | `components/toggles/WifiFill.tsx` | `SEARCHING` → `CONNECTED` |
-| 01 | **Floating Pill** | `components/tabbars/FloatingPill.tsx` | `TAP SAVED` → `OUTLINE → FILLED` |
-| 02 | **Liquid Notch** | `components/tabbars/LiquidNotch.tsx` | `TAP LIKES` → `NOTCH ON LIKES` |
-| 03 | **Centre Button Menu** | `components/tabbars/CentreButtonMenu.tsx` | `TAP +` → `MENU OPEN` |
-| 04 | **Hide on Scroll** | `components/tabbars/HideOnScroll.tsx` | `SCROLL DOWN` → `BAR HIDDEN` → `SCROLL UP · BACK` |
-| 05 | **Long Press Switch** | `components/tabbars/LongPressSwitch.tsx` | `LONG PRESS` → `PICK ACCOUNT` → `SWITCHED` |
-| 06 | **Badge Catch** | `components/tabbars/BadgeCatch.tsx` | `WAITING...` → `NEW MESSAGE` → `BADGE: 4` |
+### Buttons / Interaction
 
-Each component is **standalone** (imports only `react`, `framer-motion`, and `lucide-react`) so you can copy the source and drop it into another project.
+| ID | Design | Component | Live status flow | Try it |
+|---:|---|---|---|---|
+| 02 | **Ripple** | `components/buttons/RippleButton.tsx` | `GET STARTED` → `RIPPLING` | Click anywhere on the pill |
+| 03 | **Magnetic** | `components/buttons/MagneticButton.tsx` | `HOVER ME` → `TRACKING CURSOR` | Move your cursor near the pill |
+| 04 | **Load → Done** | `components/buttons/LoadDoneButton.tsx` | `SUBMIT` → `LOADING` → `DONE` | Click `Submit` and watch the cycle |
+| 05 | **Glow** | `components/buttons/GlowButton.tsx` | `GLOWING` → `DIMMED` | Click `✦ Upgrade` to toggle the beam |
+| 06 | **Morph** | `components/buttons/MorphButton.tsx` | `ADD ITEM` → `MORPHED` | Click to fold label into `+` |
+
+### Auth / Verification
+
+| ID | Design | Component | Live status flow | Try it |
+|---:|---|---|---|---|
+| 15 | **Glassy OTP V15** | `components/GlassyOtpV15.tsx` | `ENTER CODE` → `VERIFYING` → `VERIFIED` → `YOU'RE VERIFIED` | `Refill`, `Try wrong`, or type `2468` |
+
+### System Toggles
+
+| ID | Design | Component | Live status flow | Try it |
+|---:|---|---|---|---|
+| 01 | **Airplane Mode** | `components/toggles/AirplaneMode.tsx` | `ONLINE` → `IN FLIGHT` | Toggle the amber thumb |
+| 02 | **Wi-Fi Fill** | `components/toggles/WifiFill.tsx` | `SEARCHING` → `CONNECTED` | Tap the Wi-Fi button |
+
+### Tab Bar · Part 2
+
+| ID | Design | Component | Live status flow | Try it |
+|---:|---|---|---|---|
+| 01 | **Floating Pill** | `components/tabbars/FloatingPill.tsx` | `TAP SAVED` → `OUTLINE → FILLED` | Tap the tab items |
+| 02 | **Liquid Notch** | `components/tabbars/LiquidNotch.tsx` | `TAP LIKES` → `NOTCH ON LIKES` | Tap across the bar |
+| 03 | **Centre Button Menu** | `components/tabbars/CentreButtonMenu.tsx` | `TAP +` → `MENU OPEN` | Tap the raised `+` |
+| 04 | **Hide on Scroll** | `components/tabbars/HideOnScroll.tsx` | `SCROLL DOWN` → `BAR HIDDEN` → `SCROLL UP · BACK` | Scroll inside the preview |
+| 05 | **Long Press Switch** | `components/tabbars/LongPressSwitch.tsx` | `LONG PRESS` → `PICK ACCOUNT` → `SWITCHED` | Hold the profile avatar |
+| 06 | **Badge Catch** | `components/tabbars/BadgeCatch.tsx` | `WAITING...` → `NEW MESSAGE` → `BADGE: 4` | Replay the message orb |
 
 ## 🌟 Features
 
-- **Live previews** — interact with every design directly in the card (tap, long-press, scroll).
-- **Code Space** — IDE-style modal with file explorer, tabs, line numbers, syntax highlighting, and ESC to close.
-- **Copy source** — per-card copy, modal copy, and **Copy all sources** bundle, with toast feedback.
-- **Day / Night / System theme** — token-based theming, persisted in `localStorage`, with a pre-hydration boot script to avoid theme flash.
+- **Live previews** — tap, long-press, scroll, hover, and type directly inside each card.
+- **Code Space** — IDE-style modal with file explorer, tabs, line numbers, syntax highlighting, and `ESC` to close.
+- **One-click copy** — per-card copy, modal copy, and **Copy all sources** bundle with toast feedback.
+- **Day / Night / System theme** — CSS-variable tokens persisted in `localStorage` (`motion-lab-theme`) with a pre-hydration boot script to prevent theme flash.
 - **Animated gradient backdrop** — drifting aurora blobs (Framer Motion + CSS keyframes) with `prefers-reduced-motion` support.
-- **Responsive** — mobile-first layout for phones, tablets, laptops, and large displays.
-- **Modern stack** — Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, Framer Motion, lucide-react.
+- **Responsive by default** — mobile-first layout for phones, tablets, laptops, and ultra-wide displays.
+- **Category filters** — jump straight to Buttons, Auth, System Toggles, or Tab Bars.
+- **Static-first performance** — prerendered with Next.js App Router (Turbopack); zero client-side source fetching.
 
 ## 🚀 Getting started
 
 ### Prerequisites
+
 - Node.js 18+ (recommended: latest LTS)
 - npm
 
 ### Install & run
 
 ```bash
-# clone
 git clone https://github.com/AungPyaeSoneUCS/Demo_TypeScript.git
 cd Demo_TypeScript
 
-# install
 npm install
-
-# start dev server
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-### Production
+### Production build
 
 ```bash
 npm run build
@@ -108,47 +125,47 @@ DemoDesign/
 │   ├── globals.css               # Theme tokens (day/night), aurora animation, utilities
 │   ├── icon.svg                  # App icon
 │   ├── layout.tsx                # Root layout, metadata, theme boot script, ThemeProvider
-│   └── page.tsx                  # Loads real component source from disk and passes to gallery
+│   └── page.tsx                  # Loads real component source from disk, defines SPECS
 │
 ├── components/
-│   ├── showcase/                 # Showcase UI (the “lab” around the designs)
+│   ├── showcase/                 # The “lab” around the designs
 │   │   ├── CodeBlock.tsx         # Line-numbered syntax-highlighted code viewer
-│   │   ├── GradientBackdrop.tsx   # Animated aurora gradient background (motion)
-│   │   ├── ShowcaseGallery.tsx   # Cards, filters, status pills, copy actions, Code Space modal
+│   │   ├── GradientBackdrop.tsx  # Animated aurora gradient background
+│   │   ├── ShowcaseGallery.tsx   # Cards, filters, status pills, copy actions, Code Space
 │   │   ├── ThemeProvider.tsx     # Day/night/system theme context + persistence
 │   │   └── TypingEffect.tsx      # Hero typing / deleting animation
 │   │
-│   ├── buttons/                  # Interactive button spec components
+│   ├── buttons/                  # Interactive button spec components (02–06)
 │   │   ├── RippleButton.tsx      # 02 — pointer-positioned expanding water wave
 │   │   ├── MagneticButton.tsx    # 03 — pointer-tracked magnetic spring pull
 │   │   ├── LoadDoneButton.tsx    # 04 — submit collapses into spinner, then emerald check
-│   │   ├── GlowButton.tsx        # 05 — rotating conic-gradient light runs around the edge
+│   │   ├── GlowButton.tsx        # 05 — rotating conic-gradient edge light
 │   │   └── MorphButton.tsx       # 06 — pill label folds into a circular + icon
 │   │
-│   ├── tabbars/                  # Interactive tab bar spec components
-│   │   ├── BadgeCatch.tsx        # 06 — notification orb arcs into badge
-│   │   ├── CentreButtonMenu.tsx  # 03 — center + expands into radial menu
+│   ├── tabbars/                  # Interactive tab bar spec components (01–06)
 │   │   ├── FloatingPill.tsx      # 01 — pill indicator, outline → filled icons
-│   │   ├── HideOnScroll.tsx      # 04 — bar hides on scroll down, springs back up
 │   │   ├── LiquidNotch.tsx       # 02 — concave liquid notch follows active tab
-│   │   └── LongPressSwitch.tsx   # 05 — long-press opens account switcher
+│   │   ├── CentreButtonMenu.tsx  # 03 — center + expands into radial menu
+│   │   ├── HideOnScroll.tsx      # 04 — hides on scroll down, springs back up
+│   │   ├── LongPressSwitch.tsx   # 05 — long-press opens account switcher
+│   │   └── BadgeCatch.tsx        # 06 — notification orb arcs into badge
 │   │
-│   └── toggles/                  # Interactive system toggle spec components
-│       ├── AirplaneMode.tsx      # 01 — spring thumb + plane rotation (ONLINE/IN FLIGHT)
-│       └── WifiFill.tsx          # 02 — staged Wi-Fi arc illumination (SEARCHING/CONNECTED)
+│   ├── toggles/                  # Interactive system toggle spec components (01–02)
+│   │   ├── AirplaneMode.tsx      # 01 — spring thumb + plane rotation
+│   │   └── WifiFill.tsx          # 02 — staged Wi-Fi arc illumination
+│   │
+│   └── GlassyOtpV15.tsx          # 15 — glassmorphic OTP morph → cross-link → success
 │
 ├── assets/
 │   └── header.svg                # Animated README header (gradient + typing effect)
 │
+├── lib/
+│   └── demoIdentity.ts           # Reusable demo identity constants
+│
 ├── public/
 │   └── favicon.ico               # Favicon
 │
-├── 01_floating_pill_spec.md      # Design spec / prompt (source of truth)
-├── 02_liquid_notch_spec.md
-├── 03_centre_button_menu_spec.md
-├── 04_hide_on_scroll_spec.md
-├── 05_long_press_switch_spec.md
-├── 06_badge_catch_spec.md
+├── *_spec.md                     # Design specs / prompts (source of truth)
 ├── LICENSE                       # MIT license (owned by AungPyaeSoneUCS)
 ├── next.config.ts                # Next.js config (Tailwind Turbopack)
 ├── package.json
@@ -157,21 +174,18 @@ DemoDesign/
 
 ## 🧠 How it works (explanation)
 
-1. **Specs → components.** Each `*_spec.md` describes a visual/motion behavior; the matching component in `components/toggles/` or `components/tabbars/` implements it.
-2. **Real source, no duplication.** `app/page.tsx` (Server Component) reads the actual `.tsx` files from disk (`fs.readFileSync`) and passes the raw source to the gallery.
-3. **Live status.** Each preview component reports its state upward via `onStatusChange`, so the card status pill always reflects the real interaction.
-4. **Code Space & copy.** The gallery renders the passed-in source in `CodeBlock` and copies it to the clipboard (with a fallback) — what you see is exactly what you copy.
-5. **Theme system.** CSS variables in `app/globals.css` define day/night tokens; `ThemeProvider` persists the choice and toggles `data-theme`, while a tiny inline boot script applies the theme before paint.
+1. **Specs → components.** Each spec describes visual/motion behavior; the matching standalone `.tsx` file implements it.
+2. **Real source, no duplication.** `app/page.tsx` (Server Component) reads the actual files with `fs.readFileSync` and passes the raw source into the gallery.
+3. **Live status.** Components report state through `onStatusChange?.(status)`, so each card's pill always reflects the real interaction.
+4. **Code Space & copy.** `CodeBlock` renders the exact source passed from the server; clipboard copy includes a textarea fallback.
+5. **Theme system.** CSS variables in `app/globals.css` define day/night tokens; `ThemeProvider` persists the choice and toggles `data-theme`, while an inline boot script applies it before paint.
 
-## 🛠 Tech stack
+## ➕ Add a new spec
 
-| Layer | Tech |
-|---|---|
-| Framework | Next.js 16 (App Router, Turbopack) |
-| UI | React 19, TypeScript |
-| Styling | Tailwind CSS 4, CSS variables (day/night tokens) |
-| Motion | Framer Motion |
-| Icons | lucide-react |
+1. Create a standalone component under `components/` (imports only `react`, `framer-motion`, `lucide-react`; accept `onStatusChange?: (status: string) => void`).
+2. Add an entry to `SPECS` in `app/page.tsx` (`id`, `badge`, `slug`, `title`, `category`, `statusFlow`, `initialStatus`, `filePath`, `summary`).
+3. Register the component in `COMPONENTS` and add a category entry in `CATEGORY_META` inside `components/showcase/ShowcaseGallery.tsx`.
+4. Add any new status tones to `statusClasses` in the same file, then update the designs table above.
 
 ## 👤 Owner / Author
 
@@ -185,11 +199,13 @@ Repository: [AungPyaeSoneUCS/Demo_TypeScript](https://github.com/AungPyaeSoneUCS
 
 </div>
 
-> Demo identity used across the showcase (messages / OTP / login flows): **AungPyaeSoneUCS** · **aungpyaesone@ucsy.edu.mm** · **09674000113** (Myanmar Region)
+> [!NOTE]
+> Demo identity used across the showcase (messages / OTP / login flows) and reusable for new projects via `lib/demoIdentity.ts`:
+> **AungPyaeSoneUCS** · **aungpyaesone@ucsy.edu.mm** · **09674000113** (Myanmar Region).
 
 ## 📄 License
 
-This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
+Licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
 
 **Copyright © 2026 AungPyaeSoneUCS.**  
 Owned and maintained by **AungPyaeSoneUCS** ([@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)).
