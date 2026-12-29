@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**21 interactive components · 4 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**22 interactive components · 4 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -67,6 +67,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 | 04 | **OTP Code** | `components/logins/OtpCodeLogin.tsx` | `ENTER CODE` → `READY TO VERIFY` → `VERIFIED` | Type any 6 digits, then click `Verify` |
 | 05 | **Social-First** | `components/logins/SocialFirstLogin.tsx` | `SOCIAL LOGIN` → `CHOOSE ACCOUNT` → `SIGNED IN` | Tap `Continue with Google`, then pick the account |
 | 06 | **Passkey** | `components/logins/PasskeyLogin.tsx` | `USE PASSKEY` → `SCANNING...` → `SIGNED IN` | Click `Use passkey`; `Other options` resets |
+| 07 | **Neumorphic OTP** | `components/NeumorphicOtpCard.tsx` (+ `Padlock3D`, `NeumorphicOtpInputs`) | `ENTER CODE` → `VERIFYING...` → `VERIFIED` | Type any 6 digits (or `123456`), paste, auto-fill, or replay; open `/neumorphic-otp` for the full canvas |
 | 15 | **Glassy OTP V15** | `components/GlassyOtpV15.tsx` | `ENTER CODE` → `VERIFYING` → `VERIFIED` → `YOU'RE VERIFIED` | `Refill`, `Try wrong`, or type `2468` |
 
 ### System Toggles
@@ -170,7 +171,10 @@ DemoDesign/
 │   │   ├── SocialFirstLogin.tsx  # 05 — social buttons + spring-up account sheet
 │   │   └── PasskeyLogin.tsx      # 06 — Face ID scan pulse → emerald verified state
 │   │
-│   └── GlassyOtpV15.tsx          # 15 — glassmorphic OTP morph → cross-link → success
+│   ├── GlassyOtpV15.tsx          # 15 — glassmorphic OTP morph → cross-link → success
+│   ├── NeumorphicOtpCard.tsx     # 07 — soft-UI split card, state machine, canvas & auto-fit
+│   ├── Padlock3D.tsx             # 07 — 3D ceramic padlock → emerald checkmark medallion
+│   └── NeumorphicOtpInputs.tsx   # 07 — 6 inset/extruded OTP boxes with auto-advance & paste
 │
 ├── assets/
 │   └── header.svg                # Animated README header (gradient + typing effect)

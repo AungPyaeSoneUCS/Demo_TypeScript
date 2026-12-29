@@ -28,6 +28,9 @@ import HideOnScroll from "@/components/tabbars/HideOnScroll";
 import LongPressSwitch from "@/components/tabbars/LongPressSwitch";
 import BadgeCatch from "@/components/tabbars/BadgeCatch";
 import GlassyOtpV15 from "@/components/GlassyOtpV15";
+import NeumorphicOtpCard, {
+  NeumorphicOtpCanvas,
+} from "@/components/NeumorphicOtpCard";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
@@ -47,6 +50,14 @@ import { useTheme, type Theme } from "@/components/showcase/ThemeProvider";
 
 type StatusHandler = { onStatusChange?: (status: string) => void };
 
+function NeumorphicOtpPreview({ onStatusChange }: StatusHandler) {
+  return (
+    <NeumorphicOtpCanvas compact>
+      <NeumorphicOtpCard compact onStatusChange={onStatusChange} />
+    </NeumorphicOtpCanvas>
+  );
+}
+
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PressButton,
   RippleButton,
@@ -55,6 +66,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   GlowButton,
   MorphButton,
   GlassyOtpV15,
+  NeumorphicOtpCard: NeumorphicOtpPreview,
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
@@ -107,6 +119,8 @@ export type ShowcaseItem = {
   filePath: string;
   summary: string;
   source: string;
+  extraSources?: { filePath: string; source: string }[];
+  standaloneHref?: string;
 };
 
 function statusClasses(status: string) {
@@ -128,7 +142,7 @@ function statusClasses(status: string) {
       dot: "bg-slate-400 dark:bg-slate-500",
     };
   }
-  if (status === "WRONG CODE") {
+  if (status === "WRONG CODE" || status === "INCOMPLETE CODE") {
     return {
       pill: "border-rose-400/25 bg-rose-400/10 text-rose-500 dark:text-rose-300",
       dot: "bg-rose-400",
@@ -212,6 +226,7 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
   );
   const [filter, setFilter] = useState<string>("ALL");
   const [codeSpaceIndex, setCodeSpaceIndex] = useState<number | null>(null);
+  const [selectedFilePath, setSelectedFilePath] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -246,10 +261,14 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
 
   const handleCopyAll = useCallback(async () => {
     const bundle = items
-      .map((item) => `// ===== ${item.filePath} =====\n${item.source}`)
+      .flatMap((item) => [
+        { filePath: item.filePath, source: item.source },
+        ...(item.extraSources ?? []),
+      ])
+      .map((file) => `// ===== ${file.filePath} =====\n${file.source}`)
       .join("\n\n");
     await copyText(bundle);
-    notify(`Copied all ${items.length} source files`);
+    notify(`Copied all ${items.length} specs (${bundle.split("// ===== ").length - 1} files)`);
   }, [items, notify]);
 
   useEffect(() => {
@@ -281,6 +300,25 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
   }, [filter, items]);
 
   const activeItem = codeSpaceIndex === null ? null : items[codeSpaceIndex];
+  const activeFiles = useMemo(() => {
+    if (!activeItem) return [];
+    return [
+      {
+        filePath: activeItem.filePath,
+        label: `${activeItem.slug}.tsx`,
+        source: activeItem.source,
+      },
+      ...(activeItem.extraSources ?? []).map((file) => ({
+        filePath: file.filePath,
+        label: file.filePath.split("/").pop() ?? file.filePath,
+        source: file.source,
+      })),
+    ];
+  }, [activeItem]);
+  const activeFile =
+    activeFiles.find((file) => file.filePath === selectedFilePath) ??
+    activeFiles[0] ??
+    null;
   const filters = [
     { key: "ALL", label: "All designs", count: items.length },
     ...Array.from(new Set(items.map((item) => item.category))).map((category) => ({
@@ -516,16 +554,42 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400/70" />
                               <span className="truncate">{item.filePath}</span>
                             </span>
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                              {item.standaloneHref && (
+                                <a
+                                  href={item.standaloneHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-sky-400/30 bg-sky-500/10 px-2.5 py-2 text-xs font-medium text-sky-600 transition-colors hover:bg-sky-500/15 dark:text-sky-300 sm:flex-none sm:py-1.5"
+                                >
+                                  <ExternalLink size={12} />
+                                  Full view
+                                </a>
+                              )}
                               <button
                                 type="button"
-                                onClick={() =>
+                                onClick={() => {
+                                  const files = [
+                                    { filePath: item.filePath, source: item.source },
+                                    ...(item.extraSources ?? []),
+                                  ];
+                                  const text =
+                                    files.length > 1
+                                      ? files
+                                          .map(
+                                            (file) =>
+                                              `// ===== ${file.filePath} =====\n${file.source}`,
+                                          )
+                                          .join("\n\n")
+                                      : item.source;
                                   handleCopy(
-                                    item.source,
+                                    text,
                                     `card-${item.id}`,
-                                    `${item.slug}.tsx`,
-                                  )
-                                }
+                                    files.length > 1
+                                      ? `${files.length} source files`
+                                      : `${item.slug}.tsx`,
+                                  );
+                                }}
                                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-hairline-strong bg-black/[0.03] px-3 py-2 text-xs font-medium text-ink transition-colors hover:bg-[var(--hover)] dark:bg-white/[0.04] sm:flex-none sm:py-1.5"
                               >
                                 {cardCopied ? (
@@ -537,7 +601,10 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                               </button>
                               <button
                                 type="button"
-                                onClick={() => setCodeSpaceIndex(index)}
+                                onClick={() => {
+                                  setCodeSpaceIndex(index);
+                                  setSelectedFilePath(null);
+                                }}
                                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-2 text-xs font-semibold text-white shadow-md shadow-orange-500/20 transition-opacity hover:opacity-90 sm:flex-none sm:py-1.5"
                               >
                                 <Code2 size={13} />
@@ -632,29 +699,57 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                         Code Space
                       </span>
                       <span className="hidden truncate font-mono text-[11px] text-subtle md:inline">
-                        / {activeItem.filePath}
+                        / {activeFile?.filePath ?? activeItem.filePath}
                       </span>
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+                    {activeFiles.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCopy(
+                            activeFiles
+                              .map(
+                                (file) =>
+                                  `// ===== ${file.filePath} =====\n${file.source}`,
+                              )
+                              .join("\n\n"),
+                            `modal-all-${activeItem.id}`,
+                            `${activeFiles.length} source files`,
+                          )
+                        }
+                        className="hidden items-center gap-1.5 rounded-lg border border-hairline-strong px-2.5 py-1.5 text-xs font-medium text-muted transition-colors hover:text-ink sm:inline-flex"
+                      >
+                        {copiedKey === `modal-all-${activeItem.id}` ? (
+                          <Check size={13} className="text-emerald-400" />
+                        ) : (
+                          <Copy size={13} />
+                        )}
+                        Copy all {activeFiles.length}
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() =>
+                        activeFile &&
                         handleCopy(
-                          activeItem.source,
-                          `modal-${activeItem.id}`,
-                          `${activeItem.slug}.tsx`,
+                          activeFile.source,
+                          `modal-${activeItem.id}-${activeFile.filePath}`,
+                          activeFile.label,
                         )
                       }
                       className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-2.5 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:px-3"
                     >
-                      {copiedKey === `modal-${activeItem.id}` ? (
+                      {copiedKey ===
+                      `modal-${activeItem.id}-${activeFile?.filePath}` ? (
                         <Check size={13} />
                       ) : (
                         <Copy size={13} />
                       )}
                       <span className="hidden sm:inline">
-                        {copiedKey === `modal-${activeItem.id}`
+                        {copiedKey ===
+                        `modal-${activeItem.id}-${activeFile?.filePath}`
                           ? "Copied"
                           : "Copy Source Code"}
                       </span>
@@ -684,21 +779,59 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                           </p>
                           {items.map((item, index) =>
                             item.category === category ? (
-                              <button
-                                key={item.id}
-                                type="button"
-                                onClick={() => setCodeSpaceIndex(index)}
-                                className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[11px] transition-colors ${
-                                  index === codeSpaceIndex
-                                    ? "bg-[var(--active-pill)] font-medium text-ink"
-                                    : "text-muted hover:bg-[var(--hover)] hover:text-ink"
-                                }`}
-                              >
-                                <FileCode2 size={13} className="shrink-0 text-sky-400/80" />
-                                <span className="truncate font-mono">
-                                  {item.slug}.tsx
-                                </span>
-                              </button>
+                              <div key={item.id}>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setCodeSpaceIndex(index);
+                                    setSelectedFilePath(null);
+                                  }}
+                                  className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[11px] transition-colors ${
+                                    index === codeSpaceIndex &&
+                                    (selectedFilePath === null ||
+                                      selectedFilePath === item.filePath ||
+                                      !(item.extraSources ?? []).some(
+                                        (f) => f.filePath === selectedFilePath,
+                                      ))
+                                      ? "bg-[var(--active-pill)] font-medium text-ink"
+                                      : "text-muted hover:bg-[var(--hover)] hover:text-ink"
+                                  }`}
+                                >
+                                  <FileCode2 size={13} className="shrink-0 text-sky-400/80" />
+                                  <span className="truncate font-mono">
+                                    {item.slug}.tsx
+                                  </span>
+                                </button>
+                                {(item.extraSources ?? []).map((file) => {
+                                  const label =
+                                    file.filePath.split("/").pop() ??
+                                    file.filePath;
+                                  const active =
+                                    index === codeSpaceIndex &&
+                                    selectedFilePath === file.filePath;
+                                  return (
+                                    <button
+                                      key={file.filePath}
+                                      type="button"
+                                      title={file.filePath}
+                                      onClick={() => {
+                                        setCodeSpaceIndex(index);
+                                        setSelectedFilePath(file.filePath);
+                                      }}
+                                      className={`flex w-full items-center gap-2 rounded-lg py-1.5 pl-6 pr-2 text-left text-[11px] transition-colors ${
+                                        active
+                                          ? "bg-[var(--active-pill)] font-medium text-ink"
+                                          : "text-subtle hover:bg-[var(--hover)] hover:text-ink"
+                                      }`}
+                                    >
+                                      <FileCode2 size={12} className="shrink-0 text-sky-400/60" />
+                                      <span className="truncate font-mono">
+                                        {label}
+                                      </span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
                             ) : null,
                           )}
                         </div>
@@ -713,7 +846,10 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                         <button
                           key={item.id}
                           type="button"
-                          onClick={() => setCodeSpaceIndex(index)}
+                          onClick={() => {
+                            setCodeSpaceIndex(index);
+                            setSelectedFilePath(null);
+                          }}
                           className={`shrink-0 rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition-colors sm:px-3 ${
                             index === codeSpaceIndex
                               ? "bg-[var(--active-pill)] font-medium text-ink"
@@ -728,13 +864,43 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                       ))}
                     </div>
 
+                    {activeFiles.length > 1 && (
+                      <div className="code-chrome thin-scroll flex items-center gap-1.5 overflow-x-auto border-b border-hairline px-3 py-2 sm:px-5">
+                        <span className="mr-1 shrink-0 text-[10px] font-semibold uppercase tracking-wider text-subtle">
+                          Spec files
+                        </span>
+                        {activeFiles.map((file) => {
+                          const active = activeFile?.filePath === file.filePath;
+                          return (
+                            <button
+                              key={file.filePath}
+                              type="button"
+                              title={file.filePath}
+                              onClick={() => setSelectedFilePath(file.filePath)}
+                              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                                active
+                                  ? "border-sky-400/35 bg-sky-500/12 font-medium text-sky-600 dark:text-sky-300"
+                                  : "border-hairline text-muted hover:bg-[var(--hover)] hover:text-ink"
+                              }`}
+                            >
+                              <FileCode2 size={11} className="text-sky-400" />
+                              {file.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
                     <div className="thin-scroll code-surface flex-1 overflow-auto p-3 sm:p-5">
-                      <CodeBlock code={activeItem.source} />
+                      <CodeBlock code={activeFile?.source ?? activeItem.source} />
                     </div>
 
                     <div className="code-chrome flex items-center justify-between gap-3 border-t border-hairline px-3 py-2 font-mono text-[10px] text-subtle sm:px-5 sm:text-[11px]">
                       <span className="truncate">
-                        {activeItem.source.replace(/\r\n/g, "\n").split("\n").length} lines
+                        {(activeFile?.source ?? activeItem.source)
+                          .replace(/\r\n/g, "\n")
+                          .split("\n").length}{" "}
+                        lines
                         <span className="hidden sm:inline"> · Framer Motion + lucide-react</span>
                       </span>
                       <span className="shrink-0">ESC to close</span>

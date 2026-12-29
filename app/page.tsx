@@ -4,7 +4,21 @@ import ShowcaseGallery, {
   type ShowcaseItem,
 } from "@/components/showcase/ShowcaseGallery";
 
-const SPECS = [
+type SpecDefinition = {
+  id: string;
+  badge?: string;
+  slug: string;
+  title: string;
+  category: string;
+  statusFlow: string;
+  initialStatus: string;
+  filePath: string;
+  summary: string;
+  relatedFiles?: readonly string[];
+  standaloneHref?: string;
+};
+
+const SPECS: readonly SpecDefinition[] = [
   {
     id: "BTN-01",
     badge: "01",
@@ -150,6 +164,24 @@ const SPECS = [
       "Dark Face ID passkey screen that pulses, turns emerald, and welcomes back AungPyaeSoneUCS.",
   },
   {
+    id: "AUTH-07",
+    badge: "07",
+    slug: "NeumorphicOtpCard",
+    title: "Neumorphic OTP",
+    category: "AUTH / VERIFICATION",
+    statusFlow: "ENTER CODE → READY TO VERIFY → VERIFYING... → VERIFIED",
+    initialStatus: "ENTER CODE",
+    filePath: "components/NeumorphicOtpCard.tsx",
+    relatedFiles: [
+      "components/Padlock3D.tsx",
+      "components/NeumorphicOtpInputs.tsx",
+      "app/neumorphic-otp/page.tsx",
+    ],
+    standaloneHref: "/neumorphic-otp",
+    summary:
+      "Soft-UI #EEF2F7 split card pairing a 3D ceramic padlock and inset-to-extruded OTP boxes that morph into an emerald checkmark medallion.",
+  },
+  {
     id: "AUTH-15",
     badge: "15",
     slug: "GlassyOtpV15",
@@ -251,16 +283,25 @@ const SPECS = [
     summary:
       "Frosted dock where a red orb arcs from AungPyaeSoneUCS's message into the Chat badge with a squash-and-stretch catch.",
   },
-] as const;
+];
 
 export default function Home() {
-  const items: ShowcaseItem[] = SPECS.map((spec) => ({
-    ...spec,
-    source: fs.readFileSync(
-      path.join(/* turbopackIgnore: true */ process.cwd(), spec.filePath),
-      "utf8",
-    ),
-  }));
+  const items: ShowcaseItem[] = SPECS.map(
+    ({ relatedFiles, ...spec }): ShowcaseItem => ({
+      ...spec,
+      source: fs.readFileSync(
+        path.join(/* turbopackIgnore: true */ process.cwd(), spec.filePath),
+        "utf8",
+      ),
+      extraSources: relatedFiles?.map((filePath) => ({
+        filePath,
+        source: fs.readFileSync(
+          path.join(/* turbopackIgnore: true */ process.cwd(), filePath),
+          "utf8",
+        ),
+      })),
+    }),
+  );
 
   return <ShowcaseGallery items={items} />;
 }
