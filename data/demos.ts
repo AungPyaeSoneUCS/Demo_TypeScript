@@ -63,6 +63,17 @@ export const demos: DemoDefinition[] = [
     page: "app/demos/storage-bar/page.tsx",
     status: "ready",
   },
+  {
+    slug: "css-cursors",
+    index: 16,
+    title: "CSS Cursors Showcase",
+    subtitle:
+      "12 CSS cursor keywords with live target boxes and animated cursor previews",
+    component: "components/cursors/CssCursorsDemo.tsx",
+    route: "/demos/css-cursors",
+    page: "app/demos/css-cursors/page.tsx",
+    status: "ready",
+  },
 ];
 
 export const demoStatusBySlug: Record<string, DemoStatus> = Object.fromEntries(

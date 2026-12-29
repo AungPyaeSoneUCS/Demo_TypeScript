@@ -250,6 +250,20 @@ const SPECS: readonly SpecDefinition[] = [
       "Tri-zone Safe / Warning / Full bar revealed via a right-anchored mask — hard-stop gradient track with scrubbable GB slider and Replay.",
   },
   {
+    id: "CSS-16",
+    badge: "16",
+    slug: "CssCursorsDemo",
+    title: "CSS Cursors",
+    category: "CSS / CURSOR",
+    statusFlow: "AUTO TOUR → MANUAL",
+    initialStatus: "AUTO TOUR",
+    filePath: "components/cursors/CssCursorsDemo.tsx",
+    relatedFiles: ["app/demos/css-cursors/page.tsx"],
+    standaloneHref: "/demos/css-cursors",
+    summary:
+      "12 CSS cursor keywords with live target boxes and animated cursor previews — pointer, text, help, wait, not-allowed, grab, grabbing, move, zoom-in, col-resize, crosshair, and custom SVG sword.",
+  },
+  {
     id: "SYS-01",
     badge: "01",
     slug: "AirplaneMode",

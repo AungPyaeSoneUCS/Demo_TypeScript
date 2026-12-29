@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**26 interactive components · 8 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**27 interactive components · 9 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -112,6 +112,12 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 |---:|---|---|---|---|
 | 15 | **Storage Usage Bar** — *Tri-zone Safe / Warning / Full bar revealed via a right-anchored mask* | `components/storage-bar/StorageUsageBar.tsx` | `SAFE` → `WARNING` → `FULL` | Scrub the `0–100 GB` slider across the three zones or click `Replay`; Segment 15 route `/demos/storage-bar` |
 
+### CSS / Cursor
+
+| ID | Design | Component | Live status flow | Try it |
+|---:|---|---|---|---|
+| 16 | **CSS Cursors Showcase** — *12 CSS cursor keywords with live target boxes and animated cursor previews* | `components/cursors/CssCursorsDemo.tsx` | `AUTO TOUR` → `MANUAL` (plus `PAUSED` on toggle) | Hover or click any target box to test real OS cursors and pause the tour, toggle `Auto-play`, or click `Replay`; Segment 16 route `/demos/css-cursors` |
+
 ## 🌟 Features
 
 - **Live previews** — tap, long-press, scroll, hover, and type directly inside each card.
@@ -120,7 +126,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 - **Day / Night / System theme** — CSS-variable tokens persisted in `localStorage` (`motion-lab-theme`) with a pre-hydration boot script to prevent theme flash.
 - **Animated gradient backdrop** — drifting aurora blobs (Framer Motion + CSS keyframes) with `prefers-reduced-motion` support.
 - **Responsive by default** — mobile-first layout for phones, tablets, laptops, and ultra-wide displays.
-- **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, HTML / Forms, or UI / Progress.
+- **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, HTML / Forms, UI / Progress, or CSS / Cursor.
 - **Static-first performance** — prerendered with Next.js App Router (Turbopack); zero client-side source fetching.
 
 ## 🚀 Getting started
@@ -163,7 +169,9 @@ DemoDesign/
 │   │   │   └── page.tsx
 │   │   ├── html-inputmode/           # Segment 14 route (HTML inputmode showcase)
 │   │   │   └── page.tsx
-│   │   └── storage-bar/              # Segment 15 route (Storage Usage Bar)
+│   │   ├── storage-bar/              # Segment 15 route (Storage Usage Bar)
+│   │   │   └── page.tsx
+│   │   └── css-cursors/              # Segment 16 route (CSS Cursors Showcase)
 │   │       └── page.tsx
 │   ├── neumorphic-otp/
 │   │   └── page.tsx              # Redirects to /demos/neumorphic-otp
@@ -222,8 +230,10 @@ DemoDesign/
 │   │   └── TextHeartCanvas.tsx   # DPR canvas: extruded "I love you" heart contour, perspective & shading
 │   ├── inputmode/                # 14 — HTML inputmode Showcase
 │   │   └── HtmlInputmodeDemo.tsx # 8 real inputMode fields, auto-tour typing, and simulated virtual keyboards
-│   └── storage-bar/              # 15 — Storage Usage Bar
-│       └── StorageUsageBar.tsx   # Tri-zone hard-stop gradient track with right-anchored #EEEEEE mask reveal
+│   ├── storage-bar/              # 15 — Storage Usage Bar
+│   │   └── StorageUsageBar.tsx   # Tri-zone hard-stop gradient track with right-anchored #EEEEEE mask reveal
+│   └── cursors/                  # 16 — CSS Cursors Showcase
+│       └── CssCursorsDemo.tsx    # 12 real CSS cursor rows, custom SVG badges, and spring pointer auto-tour
 │
 ├── data/
 │   └── demos.ts                  # Segment demo registry (slug, index, subtitle, status)

@@ -35,6 +35,7 @@ import ChristmasTreeCanvas from "@/components/christmas-tree/ChristmasTreeCanvas
 import TextHeartCanvas from "@/components/text-heart/TextHeartCanvas";
 import HtmlInputmodeDemo from "@/components/inputmode/HtmlInputmodeDemo";
 import StorageUsageBar from "@/components/storage-bar/StorageUsageBar";
+import CssCursorsDemo from "@/components/cursors/CssCursorsDemo";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
@@ -78,6 +79,10 @@ function StorageUsageBarPreview({ onStatusChange }: StatusHandler) {
   return <StorageUsageBar compact onStatusChange={onStatusChange} />;
 }
 
+function CssCursorsPreview({ onStatusChange }: StatusHandler) {
+  return <CssCursorsDemo compact onStatusChange={onStatusChange} />;
+}
+
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PressButton,
   RippleButton,
@@ -91,6 +96,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   TextHeartCanvas: TextHeartPreview,
   HtmlInputmodeDemo: HtmlInputmodePreview,
   StorageUsageBar: StorageUsageBarPreview,
+  CssCursorsDemo: CssCursorsPreview,
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
@@ -139,6 +145,10 @@ const CATEGORY_META: Record<string, { title: string; description: string }> = {
   "UI / PROGRESS": {
     title: "Progress & Meters",
     description: "Capacity bars, threshold zones, and right-anchored mask reveals.",
+  },
+  "CSS / CURSOR": {
+    title: "CSS & Cursors",
+    description: "Native CSS cursor keywords, custom SVG cursors, and pointer interactions.",
   },
 };
 
