@@ -30,7 +30,7 @@ import BadgeCatch from "@/components/tabbars/BadgeCatch";
 import GlassyOtpV15 from "@/components/GlassyOtpV15";
 import NeumorphicOtpCard, {
   NeumorphicOtpCanvas,
-} from "@/components/NeumorphicOtpCard";
+} from "@/components/neumorphic-otp/NeumorphicOtpCard";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";

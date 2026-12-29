@@ -14,6 +14,8 @@ import NeumorphicOtpInputs from "./NeumorphicOtpInputs";
 import type { OtpStatus } from "./NeumorphicOtpInputs";
 import Padlock3D from "./Padlock3D";
 
+export type { OtpStatus } from "./NeumorphicOtpInputs";
+
 const RAISED_SHADOW =
   "10px 10px 24px rgba(163, 177, 198, 0.55), -10px -10px 24px rgba(255, 255, 255, 0.9)";
 const PRESSED_SHADOW =
@@ -23,8 +25,12 @@ const PILL_SHADOW =
 
 const LENGTH = 6;
 const EXPIRY_SECONDS = 10 * 60;
-const VERIFY_DURATION = 1050;
 const INITIAL_DIGITS = Array<string>(LENGTH).fill("");
+
+/* Segment 10 demo choreography: digits 1–6 at ~0.5s cadence, verify at ~00:07.0 */
+const INITIAL_DEMO_LEAD_IN_MS = 4000;
+const REPLAY_DEMO_LEAD_IN_MS = 1200;
+const DEMO_TYPE_INTERVAL_MS = 500;
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -160,11 +166,13 @@ export function NeumorphicOtpCanvas({
 export type NeumorphicOtpCardProps = {
   onStatusChange?: (status: string) => void;
   compact?: boolean;
+  autoDemo?: boolean;
 };
 
 export default function NeumorphicOtpCard({
   onStatusChange,
   compact = false,
+  autoDemo = false,
 }: NeumorphicOtpCardProps) {
   const [status, setStatus] = useState<OtpStatus>("idle");
   const [digits, setDigits] = useState<string[]>(INITIAL_DIGITS);
@@ -174,10 +182,17 @@ export default function NeumorphicOtpCard({
   const [pressed, setPressed] = useState(false);
 
   const timers = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+  const demoTimers = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+  const demoRunning = useRef(false);
 
   const clearTimers = useCallback(() => {
     timers.current.forEach((t) => clearTimeout(t));
     timers.current.clear();
+  }, []);
+
+  const clearDemoTimers = useCallback(() => {
+    demoTimers.current.forEach((t) => clearTimeout(t));
+    demoTimers.current.clear();
   }, []);
 
   const schedule = useCallback((fn: () => void, ms: number) => {
@@ -189,7 +204,84 @@ export default function NeumorphicOtpCard({
     return t;
   }, []);
 
-  useEffect(() => clearTimers, [clearTimers]);
+  const scheduleDemo = useCallback((fn: () => void, ms: number) => {
+    const t = setTimeout(() => {
+      demoTimers.current.delete(t);
+      fn();
+    }, ms);
+    demoTimers.current.add(t);
+    return t;
+  }, []);
+
+  useEffect(
+    () => () => {
+      clearTimers();
+      clearDemoTimers();
+    },
+    [clearTimers, clearDemoTimers],
+  );
+
+  const stopAutoDemo = useCallback(() => {
+    demoRunning.current = false;
+    clearDemoTimers();
+  }, [clearDemoTimers]);
+
+  const runAutoDemo = useCallback(
+    (leadInMs: number) => {
+      clearDemoTimers();
+      clearTimers();
+      demoRunning.current = true;
+      setDigits(INITIAL_DIGITS);
+      setStatus("idle");
+      setNotice(null);
+      setPressed(false);
+      setSecondsLeft(EXPIRY_SECONDS);
+
+      // Focus the first box slightly ahead of digit 1 so its cursor blinks first
+      scheduleDemo(() => {
+        setFocusSignal((n) => n + 1);
+      }, Math.max(0, leadInMs - 350));
+
+      for (let i = 0; i < LENGTH; i++) {
+        scheduleDemo(() => {
+          setDigits((prev) => {
+            const next = [...prev];
+            next[i] = String(i + 1);
+            return next;
+          });
+          setFocusSignal((n) => n + 1);
+        }, leadInMs + i * DEMO_TYPE_INTERVAL_MS);
+      }
+
+      scheduleDemo(() => {
+        demoRunning.current = false;
+        setStatus("verified");
+      }, leadInMs + LENGTH * DEMO_TYPE_INTERVAL_MS);
+    },
+    [clearDemoTimers, clearTimers, scheduleDemo],
+  );
+
+  // Segment 10 auto-demo playback: cancelled as soon as the viewer interacts.
+  useEffect(() => {
+    if (!autoDemo) return;
+    runAutoDemo(INITIAL_DEMO_LEAD_IN_MS);
+
+    const onPointerDown = () => {
+      if (demoRunning.current) stopAutoDemo();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (demoRunning.current) stopAutoDemo();
+    };
+
+    window.addEventListener("pointerdown", onPointerDown, true);
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      window.removeEventListener("pointerdown", onPointerDown, true);
+      window.removeEventListener("keydown", onKeyDown, true);
+      stopAutoDemo();
+    };
+  }, [autoDemo, runAutoDemo, stopAutoDemo]);
 
   const complete = digits.every(Boolean);
   const busy = status === "verifying";
@@ -215,14 +307,16 @@ export default function NeumorphicOtpCard({
 
   const handleDigitsChange = useCallback(
     (next: string[]) => {
+      stopAutoDemo();
       setDigits(next);
       if (status === "error") setStatus("idle");
       if (notice) setNotice(null);
     },
-    [status, notice],
+    [status, notice, stopAutoDemo],
   );
 
   const resetAll = useCallback(() => {
+    stopAutoDemo();
     clearTimers();
     setDigits(INITIAL_DIGITS);
     setStatus("idle");
@@ -230,15 +324,23 @@ export default function NeumorphicOtpCard({
     setNotice(null);
     setPressed(false);
     setFocusSignal((n) => n + 1);
-  }, [clearTimers]);
+  }, [clearTimers, stopAutoDemo]);
+
+  const handleReplay = useCallback(() => {
+    resetAll();
+    if (autoDemo) {
+      runAutoDemo(REPLAY_DEMO_LEAD_IN_MS);
+    }
+  }, [autoDemo, resetAll, runAutoDemo]);
 
   const handleVerify = useCallback(() => {
     if (status === "verifying") return;
     if (status === "verified") {
-      resetAll();
+      handleReplay();
       return;
     }
     if (!digits.every(Boolean)) {
+      stopAutoDemo();
       clearTimers();
       setNotice(null);
       setStatus("error");
@@ -249,14 +351,19 @@ export default function NeumorphicOtpCard({
       return;
     }
 
+    stopAutoDemo();
     clearTimers();
     setNotice(null);
     setPressed(false);
-    setStatus("verifying");
-    schedule(() => {
-      setStatus("verified");
-    }, VERIFY_DURATION);
-  }, [status, digits, clearTimers, schedule, resetAll]);
+    setStatus("verified");
+  }, [
+    status,
+    digits,
+    clearTimers,
+    schedule,
+    handleReplay,
+    stopAutoDemo,
+  ]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -272,6 +379,7 @@ export default function NeumorphicOtpCard({
 
   const handleAutoFill = () => {
     if (busy || status === "verified") return;
+    stopAutoDemo();
     clearTimers();
     setStatus("idle");
     setNotice(null);
@@ -297,10 +405,12 @@ export default function NeumorphicOtpCard({
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -5 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-          className="text-xs font-semibold text-emerald-600"
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          aria-label="✓ Access verified successfully"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600"
         >
-          ✓ Access verified successfully
+          <Check size={13} strokeWidth={3} aria-hidden className="shrink-0" />
+          <span>Access verified successfully</span>
         </motion.span>
       );
     }
@@ -434,7 +544,7 @@ export default function NeumorphicOtpCard({
                 busy ? "cursor-wait" : "cursor-pointer"
               }`}
               aria-label={
-                status === "verified" ? "Verified — click to reset" : undefined
+                status === "verified" ? "Verified — click to replay" : undefined
               }
             >
               {/* Outer elevation layer (fades out while depressed) */}
@@ -554,7 +664,7 @@ export default function NeumorphicOtpCard({
 
         <motion.button
           type="button"
-          onClick={resetAll}
+          onClick={handleReplay}
           aria-label="Reset verification"
           whileTap={{ scale: 0.95 }}
           style={{ boxShadow: PILL_SHADOW }}

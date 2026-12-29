@@ -61,7 +61,7 @@ function OtpBox({
     if (filled) {
       pop.start({
         scale: [0.95, 1.05, 1],
-        transition: { duration: 0.32, times: [0, 0.45, 1], ease: "easeOut" },
+        transition: { duration: 0.2, ease: "easeOut" },
       });
     }
   }, [digit, filled, pop]);
@@ -87,7 +87,7 @@ function OtpBox({
         <motion.div
           initial={false}
           animate={{ opacity: filled ? 1 : 0 }}
-          transition={{ duration: 0.24, ease: "easeOut" }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
           className="absolute inset-0 rounded-xl"
           style={{
             background:
@@ -102,9 +102,24 @@ function OtpBox({
           style={{ boxShadow: ringStyle }}
         />
 
-        {/* Digit or faint ghost index (1–6) */}
+        {/* Blinking cursor, filled digit, or faint ghost index (1–6) */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          {filled ? (
+          {focused && !disabled && !filled ? (
+            <motion.span
+              aria-hidden
+              initial={{ opacity: 1 }}
+              animate={{ opacity: [1, 0] }}
+              transition={{
+                duration: 0.9,
+                repeat: Infinity,
+                repeatType: "reverse",
+                ease: "easeInOut",
+              }}
+              className={`w-[2px] rounded-full bg-blue-600 ${
+                compact ? "h-4" : "h-5"
+              }`}
+            />
+          ) : filled ? (
             <span
               className={`font-bold tracking-tight ${
                 compact ? "text-[17px]" : "text-lg sm:text-xl"
@@ -142,7 +157,7 @@ function OtpBox({
         onChange={(event) => onDigitChange(index, event.target.value)}
         onKeyDown={(event) => onKeyDown(index, event)}
         onPaste={(event) => onPaste(index, event)}
-        className="absolute inset-0 z-10 h-full w-full cursor-text rounded-xl bg-transparent text-center text-transparent caret-blue-600 outline-none selection:bg-transparent disabled:cursor-default"
+        className="absolute inset-0 z-10 h-full w-full cursor-text rounded-xl bg-transparent text-center text-transparent caret-transparent outline-none selection:bg-transparent disabled:cursor-default"
         style={{ colorScheme: "light" }}
       />
     </div>

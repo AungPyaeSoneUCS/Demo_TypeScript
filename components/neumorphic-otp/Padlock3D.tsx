@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import type { OtpStatus } from "./NeumorphicOtpInputs";
 
 export type Padlock3DProps = {
@@ -14,13 +14,6 @@ const RAISED_SHADOW =
   "10px 10px 24px rgba(163, 177, 198, 0.55), -10px -10px 24px rgba(255, 255, 255, 0.9)";
 const INSET_SHADOW =
   "inset 5px 5px 10px rgba(163, 177, 198, 0.5), inset -5px -5px 10px rgba(255, 255, 255, 0.95)";
-
-const LOCK_DISSOLVE = {
-  opacity: [1, 1, 0],
-  scale: [1, 1.05, 0.85],
-  filter: ["blur(0px)", "blur(0px)", "blur(6px)"],
-  y: [0, -5, 4],
-};
 
 export default function Padlock3D({
   status,
@@ -58,12 +51,18 @@ export default function Padlock3D({
           className="pointer-events-none absolute h-40 w-40 rounded-full blur-2xl"
         />
 
+        <AnimatePresence mode="wait" initial={false}>
         {verified ? (
           /* ---------- Emerald checkmark medallion ---------- */
           <motion.div
             key="medallion"
             initial={{ scale: 0.6, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
+            exit={{
+              scale: 0.85,
+              opacity: 0,
+              transition: { duration: 0.2, ease: "easeIn" },
+            }}
             transition={{ type: "spring", stiffness: 360, damping: 24 }}
             className="relative flex items-center justify-center"
           >
@@ -112,7 +111,6 @@ export default function Padlock3D({
                   transition={{
                     duration: 0.45,
                     ease: "easeInOut",
-                    delay: 0.12,
                   }}
                 />
               </svg>
@@ -123,16 +121,14 @@ export default function Padlock3D({
           <motion.div
             key="padlock"
             initial={{ opacity: 0, scale: 0.9, filter: "blur(6px)" }}
-            animate={
-              verifying
-                ? LOCK_DISSOLVE
-                : { opacity: 1, scale: 1, filter: "blur(0px)", y: 0 }
-            }
-            transition={
-              verifying
-                ? { duration: 1.0, times: [0, 0.4, 1], ease: "easeInOut" }
-                : { duration: 0.38, ease: [0.22, 1, 0.36, 1] }
-            }
+            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+            exit={{
+              opacity: 0,
+              scale: 0.85,
+              filter: "blur(6px)",
+              transition: { duration: 0.25, ease: "easeOut" },
+            }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             style={{ transformPerspective: 700 }}
             className={`relative ${
               compact ? "h-[134px] w-[116px]" : "h-[158px] w-[132px]"
@@ -322,6 +318,7 @@ export default function Padlock3D({
             </div>
           </motion.div>
         )}
+        </AnimatePresence>
       </div>
 
       {/* Footer strip */}

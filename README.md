@@ -67,7 +67,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 | 04 | **OTP Code** | `components/logins/OtpCodeLogin.tsx` | `ENTER CODE` → `READY TO VERIFY` → `VERIFIED` | Type any 6 digits, then click `Verify` |
 | 05 | **Social-First** | `components/logins/SocialFirstLogin.tsx` | `SOCIAL LOGIN` → `CHOOSE ACCOUNT` → `SIGNED IN` | Tap `Continue with Google`, then pick the account |
 | 06 | **Passkey** | `components/logins/PasskeyLogin.tsx` | `USE PASSKEY` → `SCANNING...` → `SIGNED IN` | Click `Use passkey`; `Other options` resets |
-| 07 | **Neumorphic OTP** | `components/NeumorphicOtpCard.tsx` (+ `Padlock3D`, `NeumorphicOtpInputs`) | `ENTER CODE` → `VERIFYING...` → `VERIFIED` | Type any 6 digits (or `123456`), paste, auto-fill, or replay; open `/neumorphic-otp` for the full canvas |
+| 10 | **3D Neumorphic OTP** — *3D padlock morphs into a checkmark* | `components/neumorphic-otp/NeumorphicOtpCard.tsx` (+ `Padlock3D`, `NeumorphicOtpInputs`) | `ENTER CODE` → `READY TO VERIFY` → `VERIFIED` | Type any 6 digits, paste, or click `Replay`; Segment 10 demo route `/demos/neumorphic-otp` auto-types at 0.5s cadence and verifies at ~7s |
 | 15 | **Glassy OTP V15** | `components/GlassyOtpV15.tsx` | `ENTER CODE` → `VERIFYING` → `VERIFIED` → `YOU'RE VERIFIED` | `Refill`, `Try wrong`, or type `2468` |
 
 ### System Toggles
@@ -130,6 +130,11 @@ npm start
 ```text
 DemoDesign/
 ├── app/                          # Next.js App Router (server-first)
+│   ├── demos/
+│   │   └── neumorphic-otp/       # Segment 10 route (auto-demo playback + manual override)
+│   │       └── page.tsx
+│   ├── neumorphic-otp/
+│   │   └── page.tsx              # Redirects to /demos/neumorphic-otp
 │   ├── globals.css               # Theme tokens (day/night), aurora animation, utilities
 │   ├── icon.svg                  # App icon
 │   ├── layout.tsx                # Root layout, metadata, theme boot script, ThemeProvider
@@ -172,9 +177,14 @@ DemoDesign/
 │   │   └── PasskeyLogin.tsx      # 06 — Face ID scan pulse → emerald verified state
 │   │
 │   ├── GlassyOtpV15.tsx          # 15 — glassmorphic OTP morph → cross-link → success
-│   ├── NeumorphicOtpCard.tsx     # 07 — soft-UI split card, state machine, canvas & auto-fit
-│   ├── Padlock3D.tsx             # 07 — 3D ceramic padlock → emerald checkmark medallion
-│   └── NeumorphicOtpInputs.tsx   # 07 — 6 inset/extruded OTP boxes with auto-advance & paste
+│   │
+│   └── neumorphic-otp/           # 10 — 3D Neumorphic OTP (3D padlock morphs into a checkmark)
+│       ├── NeumorphicOtpCard.tsx # Card, state machine, auto-demo, canvas & auto-fit
+│       ├── Padlock3D.tsx         # 3D ceramic padlock → emerald checkmark medallion
+│       └── NeumorphicOtpInputs.tsx # 6 inset/extruded OTP boxes with auto-advance & paste
+│
+├── data/
+│   └── demos.ts                  # Segment demo registry (slug, index, subtitle, status)
 │
 ├── assets/
 │   └── header.svg                # Animated README header (gradient + typing effect)
