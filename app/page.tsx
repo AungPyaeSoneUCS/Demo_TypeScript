@@ -222,6 +222,20 @@ const SPECS: readonly SpecDefinition[] = [
       '3D rotating heart built from depth-shaded "I love you" text layers — parametric contour, Z-slice extrusion, and perspective lightness.',
   },
   {
+    id: "HTML-14",
+    badge: "14",
+    slug: "HtmlInputmodeDemo",
+    title: "HTML inputmode",
+    category: "HTML / FORMS",
+    statusFlow: "AUTO TOUR → MANUAL",
+    initialStatus: "AUTO TOUR",
+    filePath: "components/inputmode/HtmlInputmodeDemo.tsx",
+    relatedFiles: ["app/demos/html-inputmode/page.tsx"],
+    standaloneHref: "/demos/html-inputmode",
+    summary:
+      '8 HTML inputmode attributes with live virtual keyboard simulation — text, email, url, tel, numeric, decimal, search, and none.',
+  },
+  {
     id: "SYS-01",
     badge: "01",
     slug: "AirplaneMode",

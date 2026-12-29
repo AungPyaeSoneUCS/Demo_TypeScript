@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**24 interactive components · 6 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**25 interactive components · 7 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -100,6 +100,12 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 |---:|---|---|---|---|
 | 13 | **3D Spinning Text Heart** — *3D rotating heart built from depth-shaded "I love you" text layers* | `components/text-heart/TextHeartCanvas.tsx` | `TRACING` → `SPINNING` | Customize the floating text input, click `Replay` or `Pause` / `Play`; Segment 13 route `/demos/text-heart` |
 
+### HTML / Forms
+
+| ID | Design | Component | Live status flow | Try it |
+|---:|---|---|---|---|
+| 14 | **HTML inputmode Showcase** — *8 HTML inputmode attributes with live virtual keyboard simulation* | `components/inputmode/HtmlInputmodeDemo.tsx` | `AUTO TOUR` → `MANUAL` (plus `PAUSED` on toggle) | Click any row to take over and type with physical or virtual keys, toggle `Auto-play`, or click `Replay`; Segment 14 route `/demos/html-inputmode` |
+
 ## 🌟 Features
 
 - **Live previews** — tap, long-press, scroll, hover, and type directly inside each card.
@@ -108,7 +114,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 - **Day / Night / System theme** — CSS-variable tokens persisted in `localStorage` (`motion-lab-theme`) with a pre-hydration boot script to prevent theme flash.
 - **Animated gradient backdrop** — drifting aurora blobs (Framer Motion + CSS keyframes) with `prefers-reduced-motion` support.
 - **Responsive by default** — mobile-first layout for phones, tablets, laptops, and ultra-wide displays.
-- **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, or Canvas / 3D.
+- **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, or HTML / Forms.
 - **Static-first performance** — prerendered with Next.js App Router (Turbopack); zero client-side source fetching.
 
 ## 🚀 Getting started
@@ -147,7 +153,9 @@ DemoDesign/
 │   │   │   └── page.tsx
 │   │   ├── christmas-tree/           # Segment 12 route (full-viewport canvas)
 │   │   │   └── page.tsx
-│   │   └── text-heart/               # Segment 13 route (pure black full-viewport canvas)
+│   │   ├── text-heart/               # Segment 13 route (pure black full-viewport canvas)
+│   │   │   └── page.tsx
+│   │   └── html-inputmode/           # Segment 14 route (HTML inputmode showcase)
 │   │       └── page.tsx
 │   ├── neumorphic-otp/
 │   │   └── page.tsx              # Redirects to /demos/neumorphic-otp
@@ -202,8 +210,10 @@ DemoDesign/
 │   ├── christmas-tree/           # 12 — Animated Christmas Tree Canvas
 │   │   └── ChristmasTreeCanvas.tsx # HTML5 canvas: stars, snow, tree reveal, bow & ribbon
 │   │
-│   └── text-heart/               # 13 — 3D Spinning Text Heart
-│       └── TextHeartCanvas.tsx   # DPR canvas: extruded "I love you" heart contour, perspective & shading
+│   ├── text-heart/               # 13 — 3D Spinning Text Heart
+│   │   └── TextHeartCanvas.tsx   # DPR canvas: extruded "I love you" heart contour, perspective & shading
+│   └── inputmode/                # 14 — HTML inputmode Showcase
+│       └── HtmlInputmodeDemo.tsx # 8 real inputMode fields, auto-tour typing, and simulated virtual keyboards
 │
 ├── data/
 │   └── demos.ts                  # Segment demo registry (slug, index, subtitle, status)

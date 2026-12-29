@@ -33,6 +33,7 @@ import NeumorphicOtpCard, {
 } from "@/components/neumorphic-otp/NeumorphicOtpCard";
 import ChristmasTreeCanvas from "@/components/christmas-tree/ChristmasTreeCanvas";
 import TextHeartCanvas from "@/components/text-heart/TextHeartCanvas";
+import HtmlInputmodeDemo from "@/components/inputmode/HtmlInputmodeDemo";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
@@ -68,6 +69,10 @@ function TextHeartPreview({ onStatusChange }: StatusHandler) {
   return <TextHeartCanvas compact onStatusChange={onStatusChange} />;
 }
 
+function HtmlInputmodePreview({ onStatusChange }: StatusHandler) {
+  return <HtmlInputmodeDemo compact onStatusChange={onStatusChange} />;
+}
+
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PressButton,
   RippleButton,
@@ -79,6 +84,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   NeumorphicOtpCard: NeumorphicOtpPreview,
   ChristmasTreeCanvas: ChristmasTreePreview,
   TextHeartCanvas: TextHeartPreview,
+  HtmlInputmodeDemo: HtmlInputmodePreview,
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
@@ -120,6 +126,10 @@ const CATEGORY_META: Record<string, { title: string; description: string }> = {
     title: "3D & Canvas",
     description: "Real-time 3D projection, parametric geometry, and typographic canvas art.",
   },
+  "HTML / FORMS": {
+    title: "HTML & Forms",
+    description: "Native HTML attributes, form inputs, and live virtual keyboard behaviors.",
+  },
 };
 
 const AUTHOR_URL = "https://github.com/AungPyaeSoneUCS";
@@ -150,7 +160,7 @@ function statusClasses(status: string) {
       dot: "bg-[#F59E0B]",
     };
   }
-  if (status === "CONNECTED" || status === "GLOWING" || status === "TRACKING CURSOR" || status === "RIPPLING" || status === "CHOOSE ACCOUNT" || status === "READY TO VERIFY") {
+  if (status === "CONNECTED" || status === "GLOWING" || status === "TRACKING CURSOR" || status === "RIPPLING" || status === "CHOOSE ACCOUNT" || status === "READY TO VERIFY" || status === "AUTO TOUR") {
     return {
       pill: "border-sky-400/25 bg-sky-400/10 text-sky-600 dark:text-[#38BDF8]",
       dot: "bg-[#38BDF8]",

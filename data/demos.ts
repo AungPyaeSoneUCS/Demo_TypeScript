@@ -42,6 +42,16 @@ export const demos: DemoDefinition[] = [
     page: "app/demos/text-heart/page.tsx",
     status: "ready",
   },
+  {
+    slug: "html-inputmode",
+    index: 14,
+    title: "HTML inputmode Showcase",
+    subtitle: "8 HTML inputmode attributes with live virtual keyboard simulation",
+    component: "components/inputmode/HtmlInputmodeDemo.tsx",
+    route: "/demos/html-inputmode",
+    page: "app/demos/html-inputmode/page.tsx",
+    status: "ready",
+  },
 ];
 
 export const demoStatusBySlug: Record<string, DemoStatus> = Object.fromEntries(
