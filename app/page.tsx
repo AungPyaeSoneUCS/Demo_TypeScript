@@ -78,6 +78,18 @@ const SPECS = [
       "Royal-blue pill labeled Add item that springs into a 44px + icon circle and back.",
   },
   {
+    id: "AUTH-03",
+    badge: "03",
+    slug: "MagicLinkLogin",
+    title: "Magic Link",
+    category: "AUTH / VERIFICATION",
+    statusFlow: "ENTER EMAIL → LINK SENT",
+    initialStatus: "ENTER EMAIL",
+    filePath: "components/logins/MagicLinkLogin.tsx",
+    summary:
+      "Passwordless email form that glides into a self-drawing blue/indigo envelope confirmation for AungPyaeSoneUCS.",
+  },
+  {
     id: "AUTH-04",
     badge: "04",
     slug: "OtpCodeLogin",

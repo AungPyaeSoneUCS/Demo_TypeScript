@@ -31,6 +31,7 @@ import GlassyOtpV15 from "@/components/GlassyOtpV15";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
+import MagicLinkLogin from "@/components/logins/MagicLinkLogin";
 import GlowButton from "@/components/buttons/GlowButton";
 import LoadDoneButton from "@/components/buttons/LoadDoneButton";
 import MagneticButton from "@/components/buttons/MagneticButton";
@@ -55,6 +56,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
+  MagicLinkLogin,
   AirplaneMode,
   WifiFill,
   FloatingPill,
@@ -128,7 +130,7 @@ function statusClasses(status: string) {
       dot: "bg-rose-400",
     };
   }
-  if (status === "ONLINE" || status === "SEARCHING" || status === "ENTER CODE" || status === "SUBMIT" || status === "HOVER ME" || status === "GET STARTED" || status === "CONTINUE" || status === "USE PASSKEY" || status === "SOCIAL LOGIN") {
+  if (status === "ONLINE" || status === "SEARCHING" || status === "ENTER CODE" || status === "SUBMIT" || status === "HOVER ME" || status === "GET STARTED" || status === "CONTINUE" || status === "USE PASSKEY" || status === "SOCIAL LOGIN" || status === "ENTER EMAIL") {
     return {
       pill: "border-hairline bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400",
       dot: "bg-slate-400 dark:bg-slate-500",
