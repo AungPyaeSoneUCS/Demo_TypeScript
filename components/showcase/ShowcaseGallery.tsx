@@ -34,6 +34,7 @@ import NeumorphicOtpCard, {
 import ChristmasTreeCanvas from "@/components/christmas-tree/ChristmasTreeCanvas";
 import TextHeartCanvas from "@/components/text-heart/TextHeartCanvas";
 import HtmlInputmodeDemo from "@/components/inputmode/HtmlInputmodeDemo";
+import StorageUsageBar from "@/components/storage-bar/StorageUsageBar";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
@@ -73,6 +74,10 @@ function HtmlInputmodePreview({ onStatusChange }: StatusHandler) {
   return <HtmlInputmodeDemo compact onStatusChange={onStatusChange} />;
 }
 
+function StorageUsageBarPreview({ onStatusChange }: StatusHandler) {
+  return <StorageUsageBar compact onStatusChange={onStatusChange} />;
+}
+
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PressButton,
   RippleButton,
@@ -85,6 +90,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   ChristmasTreeCanvas: ChristmasTreePreview,
   TextHeartCanvas: TextHeartPreview,
   HtmlInputmodeDemo: HtmlInputmodePreview,
+  StorageUsageBar: StorageUsageBarPreview,
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
@@ -130,6 +136,10 @@ const CATEGORY_META: Record<string, { title: string; description: string }> = {
     title: "HTML & Forms",
     description: "Native HTML attributes, form inputs, and live virtual keyboard behaviors.",
   },
+  "UI / PROGRESS": {
+    title: "Progress & Meters",
+    description: "Capacity bars, threshold zones, and right-anchored mask reveals.",
+  },
 };
 
 const AUTHOR_URL = "https://github.com/AungPyaeSoneUCS";
@@ -154,7 +164,7 @@ export type ShowcaseItem = {
 };
 
 function statusClasses(status: string) {
-  if (status === "IN FLIGHT" || status === "VERIFYING..." || status === "MERGING..." || status === "LOADING" || status === "PRESSED" || status === "SCANNING..." || status === "SIGNING IN..." || status === "LOGGING IN..." || status === "GROWING" || status === "TOPPING" || status === "WRAPPING" || status === "TRACING") {
+  if (status === "IN FLIGHT" || status === "VERIFYING..." || status === "MERGING..." || status === "LOADING" || status === "PRESSED" || status === "SCANNING..." || status === "SIGNING IN..." || status === "LOGGING IN..." || status === "GROWING" || status === "TOPPING" || status === "WRAPPING" || status === "TRACING" || status === "WARNING") {
     return {
       pill: "border-amber-400/25 bg-amber-400/10 text-amber-500 dark:text-amber-300",
       dot: "bg-[#F59E0B]",
@@ -172,7 +182,7 @@ function statusClasses(status: string) {
       dot: "bg-slate-400 dark:bg-slate-500",
     };
   }
-  if (status === "WRONG CODE" || status === "INCOMPLETE CODE" || status === "SPINNING") {
+  if (status === "WRONG CODE" || status === "INCOMPLETE CODE" || status === "SPINNING" || status === "FULL") {
     return {
       pill: "border-rose-400/25 bg-rose-400/10 text-rose-500 dark:text-rose-300",
       dot: "bg-rose-400",

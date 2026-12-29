@@ -236,6 +236,20 @@ const SPECS: readonly SpecDefinition[] = [
       '8 HTML inputmode attributes with live virtual keyboard simulation — text, email, url, tel, numeric, decimal, search, and none.',
   },
   {
+    id: "UI-15",
+    badge: "15",
+    slug: "StorageUsageBar",
+    title: "Storage Usage Bar",
+    category: "UI / PROGRESS",
+    statusFlow: "SAFE → WARNING → FULL",
+    initialStatus: "FULL",
+    filePath: "components/storage-bar/StorageUsageBar.tsx",
+    relatedFiles: ["app/demos/storage-bar/page.tsx"],
+    standaloneHref: "/demos/storage-bar",
+    summary:
+      "Tri-zone Safe / Warning / Full bar revealed via a right-anchored mask — hard-stop gradient track with scrubbable GB slider and Replay.",
+  },
+  {
     id: "SYS-01",
     badge: "01",
     slug: "AirplaneMode",

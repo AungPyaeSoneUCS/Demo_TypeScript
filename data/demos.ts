@@ -52,6 +52,17 @@ export const demos: DemoDefinition[] = [
     page: "app/demos/html-inputmode/page.tsx",
     status: "ready",
   },
+  {
+    slug: "storage-bar",
+    index: 15,
+    title: "Storage Usage Bar",
+    subtitle:
+      "Tri-zone Safe / Warning / Full bar revealed via a right-anchored mask",
+    component: "components/storage-bar/StorageUsageBar.tsx",
+    route: "/demos/storage-bar",
+    page: "app/demos/storage-bar/page.tsx",
+    status: "ready",
+  },
 ];
 
 export const demoStatusBySlug: Record<string, DemoStatus> = Object.fromEntries(

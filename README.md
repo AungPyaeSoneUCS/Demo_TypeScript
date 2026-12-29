@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**25 interactive components · 7 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**26 interactive components · 8 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -106,6 +106,12 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 |---:|---|---|---|---|
 | 14 | **HTML inputmode Showcase** — *8 HTML inputmode attributes with live virtual keyboard simulation* | `components/inputmode/HtmlInputmodeDemo.tsx` | `AUTO TOUR` → `MANUAL` (plus `PAUSED` on toggle) | Click any row to take over and type with physical or virtual keys, toggle `Auto-play`, or click `Replay`; Segment 14 route `/demos/html-inputmode` |
 
+### UI / Progress
+
+| ID | Design | Component | Live status flow | Try it |
+|---:|---|---|---|---|
+| 15 | **Storage Usage Bar** — *Tri-zone Safe / Warning / Full bar revealed via a right-anchored mask* | `components/storage-bar/StorageUsageBar.tsx` | `SAFE` → `WARNING` → `FULL` | Scrub the `0–100 GB` slider across the three zones or click `Replay`; Segment 15 route `/demos/storage-bar` |
+
 ## 🌟 Features
 
 - **Live previews** — tap, long-press, scroll, hover, and type directly inside each card.
@@ -114,7 +120,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 - **Day / Night / System theme** — CSS-variable tokens persisted in `localStorage` (`motion-lab-theme`) with a pre-hydration boot script to prevent theme flash.
 - **Animated gradient backdrop** — drifting aurora blobs (Framer Motion + CSS keyframes) with `prefers-reduced-motion` support.
 - **Responsive by default** — mobile-first layout for phones, tablets, laptops, and ultra-wide displays.
-- **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, or HTML / Forms.
+- **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, HTML / Forms, or UI / Progress.
 - **Static-first performance** — prerendered with Next.js App Router (Turbopack); zero client-side source fetching.
 
 ## 🚀 Getting started
@@ -155,7 +161,9 @@ DemoDesign/
 │   │   │   └── page.tsx
 │   │   ├── text-heart/               # Segment 13 route (pure black full-viewport canvas)
 │   │   │   └── page.tsx
-│   │   └── html-inputmode/           # Segment 14 route (HTML inputmode showcase)
+│   │   ├── html-inputmode/           # Segment 14 route (HTML inputmode showcase)
+│   │   │   └── page.tsx
+│   │   └── storage-bar/              # Segment 15 route (Storage Usage Bar)
 │   │       └── page.tsx
 │   ├── neumorphic-otp/
 │   │   └── page.tsx              # Redirects to /demos/neumorphic-otp
@@ -212,8 +220,10 @@ DemoDesign/
 │   │
 │   ├── text-heart/               # 13 — 3D Spinning Text Heart
 │   │   └── TextHeartCanvas.tsx   # DPR canvas: extruded "I love you" heart contour, perspective & shading
-│   └── inputmode/                # 14 — HTML inputmode Showcase
-│       └── HtmlInputmodeDemo.tsx # 8 real inputMode fields, auto-tour typing, and simulated virtual keyboards
+│   ├── inputmode/                # 14 — HTML inputmode Showcase
+│   │   └── HtmlInputmodeDemo.tsx # 8 real inputMode fields, auto-tour typing, and simulated virtual keyboards
+│   └── storage-bar/              # 15 — Storage Usage Bar
+│       └── StorageUsageBar.tsx   # Tri-zone hard-stop gradient track with right-anchored #EEEEEE mask reveal
 │
 ├── data/
 │   └── demos.ts                  # Segment demo registry (slug, index, subtitle, status)
