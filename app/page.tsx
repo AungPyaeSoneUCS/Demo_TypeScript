@@ -6,6 +6,18 @@ import ShowcaseGallery, {
 
 const SPECS = [
   {
+    id: "BTN-01",
+    badge: "01",
+    slug: "PressButton",
+    title: "Press",
+    category: "BUTTONS / INTERACTION",
+    statusFlow: "CONTINUE → PRESSED",
+    initialStatus: "CONTINUE",
+    filePath: "components/buttons/PressButton.tsx",
+    summary:
+      "Royal-blue pill that sinks, darkens, and tightens its shadow on press, then springs back.",
+  },
+  {
     id: "BTN-02",
     badge: "02",
     slug: "RippleButton",

@@ -32,6 +32,7 @@ import GlowButton from "@/components/buttons/GlowButton";
 import LoadDoneButton from "@/components/buttons/LoadDoneButton";
 import MagneticButton from "@/components/buttons/MagneticButton";
 import RippleButton from "@/components/buttons/RippleButton";
+import PressButton from "@/components/buttons/PressButton";
 import MorphButton from "@/components/buttons/MorphButton";
 import CodeBlock from "@/components/showcase/CodeBlock";
 import GradientBackdrop from "@/components/showcase/GradientBackdrop";
@@ -41,6 +42,7 @@ import { useTheme, type Theme } from "@/components/showcase/ThemeProvider";
 type StatusHandler = { onStatusChange?: (status: string) => void };
 
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
+  PressButton,
   RippleButton,
   MagneticButton,
   LoadDoneButton,
@@ -96,7 +98,7 @@ export type ShowcaseItem = {
 };
 
 function statusClasses(status: string) {
-  if (status === "IN FLIGHT" || status === "VERIFYING..." || status === "MERGING..." || status === "LOADING") {
+  if (status === "IN FLIGHT" || status === "VERIFYING..." || status === "MERGING..." || status === "LOADING" || status === "PRESSED") {
     return {
       pill: "border-amber-400/25 bg-amber-400/10 text-amber-500 dark:text-amber-300",
       dot: "bg-[#F59E0B]",
@@ -120,7 +122,7 @@ function statusClasses(status: string) {
       dot: "bg-rose-400",
     };
   }
-  if (status === "ONLINE" || status === "SEARCHING" || status === "ENTER CODE" || status === "SUBMIT" || status === "HOVER ME" || status === "GET STARTED") {
+  if (status === "ONLINE" || status === "SEARCHING" || status === "ENTER CODE" || status === "SUBMIT" || status === "HOVER ME" || status === "GET STARTED" || status === "CONTINUE") {
     return {
       pill: "border-hairline bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400",
       dot: "bg-slate-400 dark:bg-slate-500",

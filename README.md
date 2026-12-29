@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**14 interactive components · 4 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**15 interactive components · 4 curated collections · Day / Night / System themes · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -50,6 +50,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 
 | ID | Design | Component | Live status flow | Try it |
 |---:|---|---|---|---|
+| 01 | **Press** | `components/buttons/PressButton.tsx` | `CONTINUE` → `PRESSED` | Press and hold the pill |
 | 02 | **Ripple** | `components/buttons/RippleButton.tsx` | `GET STARTED` → `RIPPLING` | Click anywhere on the pill |
 | 03 | **Magnetic** | `components/buttons/MagneticButton.tsx` | `HOVER ME` → `TRACKING CURSOR` | Move your cursor near the pill |
 | 04 | **Load → Done** | `components/buttons/LoadDoneButton.tsx` | `SUBMIT` → `LOADING` → `DONE` | Click `Submit` and watch the cycle |
@@ -135,7 +136,8 @@ DemoDesign/
 │   │   ├── ThemeProvider.tsx     # Day/night/system theme context + persistence
 │   │   └── TypingEffect.tsx      # Hero typing / deleting animation
 │   │
-│   ├── buttons/                  # Interactive button spec components (02–06)
+│   ├── buttons/                  # Interactive button spec components (01–06)
+│   │   ├── PressButton.tsx       # 01 — sinks in on press, springs back on release
 │   │   ├── RippleButton.tsx      # 02 — pointer-positioned expanding water wave
 │   │   ├── MagneticButton.tsx    # 03 — pointer-tracked magnetic spring pull
 │   │   ├── LoadDoneButton.tsx    # 04 — submit collapses into spinner, then emerald check
