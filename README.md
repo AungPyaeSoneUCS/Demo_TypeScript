@@ -44,6 +44,7 @@ Implementation: `components/showcase/TypingEffect.tsx` (client component, type/d
 
 | ID | Design | Component | Live status flow |
 |---:|---|---|---|
+| 06 | **Morph** | `components/buttons/MorphButton.tsx` | `ADD ITEM` → `MORPHED` |
 | 15 | **Glassy OTP V15** | `components/GlassyOtpV15.tsx` | `ENTER CODE` → `VERIFYING` → `VERIFIED` → `YOU'RE VERIFIED` |
 | 01 | **Airplane Mode** | `components/toggles/AirplaneMode.tsx` | `ONLINE` → `IN FLIGHT` |
 | 02 | **Wi-Fi Fill** | `components/toggles/WifiFill.tsx` | `SEARCHING` → `CONNECTED` |
@@ -112,6 +113,9 @@ DemoDesign/
 │   │   ├── ShowcaseGallery.tsx   # Cards, filters, status pills, copy actions, Code Space modal
 │   │   ├── ThemeProvider.tsx     # Day/night/system theme context + persistence
 │   │   └── TypingEffect.tsx      # Hero typing / deleting animation
+│   │
+│   ├── buttons/                  # Interactive button spec components
+│   │   └── MorphButton.tsx       # 06 — pill label folds into a circular + icon
 │   │
 │   ├── tabbars/                  # Interactive tab bar spec components
 │   │   ├── BadgeCatch.tsx        # 06 — notification orb arcs into badge

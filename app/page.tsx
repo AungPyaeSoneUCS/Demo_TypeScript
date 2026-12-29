@@ -6,6 +6,18 @@ import ShowcaseGallery, {
 
 const SPECS = [
   {
+    id: "BTN-06",
+    badge: "06",
+    slug: "MorphButton",
+    title: "Morph",
+    category: "BUTTONS / INTERACTION",
+    statusFlow: "ADD ITEM → MORPHED",
+    initialStatus: "ADD ITEM",
+    filePath: "components/buttons/MorphButton.tsx",
+    summary:
+      "Royal-blue pill labeled Add item that springs into a 44px + icon circle and back.",
+  },
+  {
     id: "AUTH-01",
     badge: "15",
     slug: "GlassyOtpV15",

@@ -28,6 +28,7 @@ import HideOnScroll from "@/components/tabbars/HideOnScroll";
 import LongPressSwitch from "@/components/tabbars/LongPressSwitch";
 import BadgeCatch from "@/components/tabbars/BadgeCatch";
 import GlassyOtpV15 from "@/components/GlassyOtpV15";
+import MorphButton from "@/components/buttons/MorphButton";
 import CodeBlock from "@/components/showcase/CodeBlock";
 import GradientBackdrop from "@/components/showcase/GradientBackdrop";
 import TypingEffect from "@/components/showcase/TypingEffect";
@@ -36,6 +37,7 @@ import { useTheme, type Theme } from "@/components/showcase/ThemeProvider";
 type StatusHandler = { onStatusChange?: (status: string) => void };
 
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
+  MorphButton,
   GlassyOtpV15,
   AirplaneMode,
   WifiFill,
@@ -48,6 +50,10 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
 };
 
 const CATEGORY_META: Record<string, { title: string; description: string }> = {
+  "BUTTONS / MORPH": {
+    title: "Morphing Buttons",
+    description: "Shape-shifting actions that fold labels into icons with spring motion.",
+  },
   "AUTH / VERIFICATION": {
     title: "Auth & Verification",
     description: "Glassmorphic sign-in flows with expressive state transitions.",
