@@ -42,7 +42,7 @@ export const viewport: Viewport = {
   ],
 };
 
-const themeBootScript = `(function(){try{var t=localStorage.getItem('motion-lab-theme');var l=window.matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(l?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}})();`;
+const themeBootScript = `(function(){try{var t=localStorage.getItem('motion-lab-theme');var l=window.matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(t==='system'||!t?(l?'light':'dark'):'dark')}catch(e){document.documentElement.dataset.theme='dark'}})();`;
 
 export default function RootLayout({
   children,

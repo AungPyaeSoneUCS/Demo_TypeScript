@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**28 interactive components · 10 curated collections · Day / Night / System themes · Installable PWA · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**30 interactive components · 12 curated collections · Day / Night / System themes · Installable PWA · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -29,7 +29,7 @@
 **Motion Lab** is a modern, responsive Next.js showcase built from spec-driven UI designs. Every card renders a **real interactive component** — never a video or GIF — displays its **live status flow**, and opens a built-in **Code Space** showing the exact file on disk so you can inspect and copy the source in one click.
 
 > [!TIP]
-> Every design component is standalone: it imports only `react`, `framer-motion`, and `lucide-react`. Copy any file straight into your own Next.js project and it works without extra dependencies.
+> Design components depend only on `react`, `framer-motion`, and `lucide-react` — never extra packages. Single-file components copy straight into your own Next.js project; multi-file components (like 3D Neumorphic OTP with `Padlock3D` and `NeumorphicOtpInputs`) bundle all their sibling files together in Code Space and **Copy Source**.
 
 ### 🎬 Typing effect
 
@@ -68,7 +68,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 | 05 | **Social-First** | `components/logins/SocialFirstLogin.tsx` | `SOCIAL LOGIN` → `CHOOSE ACCOUNT` → `SIGNED IN` | Tap `Continue with Google`, then pick the account |
 | 06 | **Passkey** | `components/logins/PasskeyLogin.tsx` | `USE PASSKEY` → `SCANNING...` → `SIGNED IN` | Click `Use passkey`; `Other options` resets |
 | 10 | **3D Neumorphic OTP** — *3D padlock morphs into a checkmark* | `components/neumorphic-otp/NeumorphicOtpCard.tsx` (+ `Padlock3D`, `NeumorphicOtpInputs`) | `ENTER CODE` → `READY TO VERIFY` → `VERIFIED` | Type any 6 digits, paste, or click `Replay`; Segment 10 demo route `/demos/neumorphic-otp` auto-types at 0.5s cadence and verifies at ~7s |
-| 15 | **Glassy OTP V15** | `components/GlassyOtpV15.tsx` | `ENTER CODE` → `VERIFYING` → `VERIFIED` → `YOU'RE VERIFIED` | `Refill`, `Try wrong`, or type `2468` |
+| 11 | **Glassy OTP V15** | `components/GlassyOtpV15.tsx` | `ENTER CODE` → `VERIFYING...` → `MERGING...` → `YOU'RE VERIFIED` | `Refill`, `Try wrong`, or type `2468` |
 
 ### System Toggles
 
@@ -145,14 +145,15 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 - **Installable PWA with offline shell** — web app manifest (`app/manifest.ts`) with `any` + `maskable` PNG icons, Apple touch icon and standalone meta tags, and a service worker (`public/sw.js`, production-only) with network-first pages and cache-first immutable assets. The top-nav **Install** button triggers the native install prompt (`beforeinstallprompt`), shows a custom **Installed** badge once installed (`appinstalled` / standalone display mode), and opens step-by-step instructions for iOS Safari (**Share → Add to Home Screen**) or desktop browsers when a native prompt isn't pending. Includes an `/offline` fallback screen and home-screen shortcuts.
 - **Animated gradient backdrop** — drifting aurora blobs (Framer Motion + CSS keyframes) with `prefers-reduced-motion` support.
 - **Responsive by default** — mobile-first layout for phones, tablets, laptops, and ultra-wide displays.
-- **Category filters** — jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, HTML / Forms, UI / Progress, CSS / Cursor, JS / Strings, CSS / Animations, or JS / Dates.
+- **Category icons & filters** — every collection and filter chip has its own icon; jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, HTML / Forms, UI / Progress, CSS / Cursor, JS / Strings, CSS / Animations, or JS / Dates.
+- **Centered icon footer** — centered brand badge, icon contact chips (GitHub, email, click-to-call phone, region), icon quick links (repo, issues, browse, back-to-top), and tech-stack badges.
 - **Static-first performance** — prerendered with Next.js App Router (Turbopack); zero client-side source fetching.
 
 ## 🚀 Getting started
 
 ### Prerequisites
 
-- Node.js 18+ (recommended: latest LTS)
+- Node.js 20.9+ (required by Next.js 16; Node 22 LTS recommended)
 - npm
 
 ### Install & run
@@ -170,6 +171,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ### Production build
 
 ```bash
+npm run typecheck   # or `npm run lint` (both run `tsc --noEmit`)
 npm run build
 npm start
 ```
@@ -245,7 +247,7 @@ DemoDesign/
 │   │   ├── SocialFirstLogin.tsx  # 05 — social buttons + spring-up account sheet
 │   │   └── PasskeyLogin.tsx      # 06 — Face ID scan pulse → emerald verified state
 │   │
-│   ├── GlassyOtpV15.tsx          # 15 — glassmorphic OTP morph → cross-link → success
+│   ├── GlassyOtpV15.tsx          # 11 — glassmorphic OTP morph → cross-link → success (V15 motion)
 │   │
 │   ├── neumorphic-otp/           # 10 — 3D Neumorphic OTP (3D padlock morphs into a checkmark)
 │   │   ├── NeumorphicOtpCard.tsx # Card, state machine, auto-demo, canvas & auto-fit
@@ -268,13 +270,13 @@ DemoDesign/
 │   ├── css-animations/           # 18 — CSS Animations Showcase
 │   │   └── CssAnimationsDemo.tsx # 6 real CSS @keyframes presets, browser stage, and synced code panel
 │   ├── js-date/                  # 19 — JavaScript Date Showcase
-│   │   └── JsDateDemo.tsx        # 9 Date getters/ISO/locale rows, Prague-deterministic hero colorize tour
+│   │   └── JsDateDemo.tsx        # 9 Date getters/ISO/locale rows, live MMT (UTC+06:30) hero tour
 │   └── pwa/                      # Progressive Web App install UX
 │       ├── PwaProvider.tsx       # SW registration, beforeinstallprompt/appinstalled state, instructions sheet
 │       └── PwaInstallButton.tsx  # Nav Install button, native prompt trigger, and Installed badge
 │
 ├── data/
-│   └── demos.ts                  # Segment demo registry (slug, index, subtitle, status)
+│   └── demos.ts                  # Standalone /demos/* route registry (slug, index, subtitle, status)
 │
 ├── assets/
 │   └── header.svg                # Animated README header (gradient + typing effect)
@@ -287,7 +289,7 @@ DemoDesign/
 │   ├── sw.js                     # Service worker (app shell precache + offline runtime caching)
 │   └── icons/                    # PWA icons (192/512 any, 192/512 maskable)
 │
-├── *_spec.md                     # Design specs / prompts (source of truth)
+├── AGENTS.md                     # Next.js agent guidance
 ├── LICENSE                       # MIT license (owned by AungPyaeSoneUCS)
 ├── next.config.ts                # Next.js config (Tailwind Turbopack, /sw.js scope & cache headers)
 ├── package.json
@@ -296,7 +298,7 @@ DemoDesign/
 
 ## 🧠 How it works (explanation)
 
-1. **Specs → components.** Each spec describes visual/motion behavior; the matching standalone `.tsx` file implements it.
+1. **Specs → components.** Each `SPECS` entry in `app/page.tsx` describes visual/motion behavior; the matching standalone `.tsx` file implements it. Design status flows and summaries live directly in `SPECS` and component source.
 2. **Real source, no duplication.** `app/page.tsx` (Server Component) reads the actual files with `fs.readFileSync` and passes the raw source into the gallery.
 3. **Live status.** Components report state through `onStatusChange?.(status)`, so each card's pill always reflects the real interaction.
 4. **Code Space & copy.** `CodeBlock` renders the exact source passed from the server; clipboard copy includes a textarea fallback.
@@ -306,8 +308,8 @@ DemoDesign/
 
 1. Create a standalone component under `components/` (imports only `react`, `framer-motion`, `lucide-react`; accept `onStatusChange?: (status: string) => void`).
 2. Add an entry to `SPECS` in `app/page.tsx` (`id`, `badge`, `slug`, `title`, `category`, `statusFlow`, `initialStatus`, `filePath`, `summary`).
-3. Register the component in `COMPONENTS` and add a category entry in `CATEGORY_META` inside `components/showcase/ShowcaseGallery.tsx`.
-4. Add any new status tones to `statusClasses` in the same file, then update the designs table above.
+3. Register the component in `COMPONENTS` and add a category entry (including its `Icon`) in `CATEGORY_META` inside `components/showcase/ShowcaseGallery.tsx`.
+4. Add any new status tones to `statusClasses` in the same file, update the designs table above, and run `npm run typecheck && npm run build`.
 
 ## 👤 Owner / Author
 
@@ -315,7 +317,7 @@ DemoDesign/
 
 **AungPyaeSoneUCS**  
 [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS) · [aungpyaesone@ucsy.edu.mm](mailto:aungpyaesone@ucsy.edu.mm)  
-`09674000113` · Myanmar Region
+[`09674000113`](tel:+959674000113) · Myanmar Region
 
 Repository: [AungPyaeSoneUCS/Demo_TypeScript](https://github.com/AungPyaeSoneUCS/Demo_TypeScript)
 

@@ -60,9 +60,15 @@ export default function manifest(): MetadataRoute.Manifest {
         icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }],
       },
       {
-        name: "Glassy OTP V15",
+        name: "3D Neumorphic OTP",
         short_name: "OTP",
-        url: "/neumorphic-otp",
+        url: "/demos/neumorphic-otp",
+        icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }],
+      },
+      {
+        name: "JavaScript Date",
+        short_name: "Date",
+        url: "/demos/js-date",
         icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }],
       },
     ],

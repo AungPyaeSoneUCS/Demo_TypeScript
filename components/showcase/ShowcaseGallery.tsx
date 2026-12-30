@@ -5,19 +5,40 @@ import type { ComponentType } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
   ArrowDownRight,
+  ArrowUp,
+  Box,
+  Bug,
+  CalendarDays,
   Check,
+  Clapperboard,
   Code2,
   Copy,
-  AtSign,
+  Cpu,
   ExternalLink,
   FileCode2,
+  Gauge,
+  GitBranch,
+  Heart,
+  Keyboard,
   Layers,
+  LayoutGrid,
   Mail,
+  MapPin,
   Monitor,
   Moon,
+  MousePointer2,
+  MousePointerClick,
+  Palette,
+  PanelBottom,
+  Phone,
+  ShieldCheck,
   Sparkles,
   Sun,
+  ToggleRight,
+  Trees,
+  Type,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import AirplaneMode from "@/components/toggles/AirplaneMode";
 import WifiFill from "@/components/toggles/WifiFill";
@@ -56,6 +77,7 @@ import GradientBackdrop from "@/components/showcase/GradientBackdrop";
 import TypingEffect from "@/components/showcase/TypingEffect";
 import PwaInstallButton from "@/components/pwa/PwaInstallButton";
 import { useTheme, type Theme } from "@/components/showcase/ThemeProvider";
+import { DEMO_IDENTITY } from "@/lib/demoIdentity";
 
 type StatusHandler = { onStatusChange?: (status: string) => void };
 
@@ -132,62 +154,85 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   BadgeCatch,
 };
 
-const CATEGORY_META: Record<string, { title: string; description: string }> = {
+type CategoryMeta = {
+  title: string;
+  description: string;
+  Icon: LucideIcon;
+};
+
+const CATEGORY_META: Record<string, CategoryMeta> = {
   "BUTTONS / INTERACTION": {
     title: "Interactive Buttons",
     description: "Motion-rich button states with glow, morph, and tactile feedback.",
+    Icon: MousePointerClick,
   },
   "AUTH / VERIFICATION": {
     title: "Auth & Verification",
     description: "Passkey and OTP sign-in flows with expressive state transitions.",
+    Icon: ShieldCheck,
   },
   "01 / SYSTEM": {
     title: "System Toggles",
     description: "Tactile controls with sequential illumination and spring feedback.",
+    Icon: ToggleRight,
   },
   "TAB BAR • PART 2": {
     title: "Tab Bar Interactions",
-    description: "Six expressive navigation patterns built from live spec files.",
+    description: "Six expressive navigation patterns with spring physics and gesture feedback.",
+    Icon: PanelBottom,
   },
   "CANVAS / HOLIDAY": {
     title: "Canvas & Holiday",
     description: "Procedural HTML5 canvas scenes with particles, glow, and choreographed timelines.",
+    Icon: Trees,
   },
   "CANVAS / 3D": {
     title: "3D & Canvas",
     description: "Real-time 3D projection, parametric geometry, and typographic canvas art.",
+    Icon: Box,
   },
   "HTML / FORMS": {
     title: "HTML & Forms",
     description: "Native HTML attributes, form inputs, and live virtual keyboard behaviors.",
+    Icon: Keyboard,
   },
   "UI / PROGRESS": {
     title: "Progress & Meters",
     description: "Capacity bars, threshold zones, and right-anchored mask reveals.",
+    Icon: Gauge,
   },
   "CSS / CURSOR": {
     title: "CSS & Cursors",
     description: "Native CSS cursor keywords, custom SVG cursors, and pointer interactions.",
+    Icon: MousePointer2,
   },
   "JS / STRINGS": {
     title: "JavaScript Strings",
     description: "String methods, index slicing, and character-level highlighting.",
+    Icon: Type,
   },
   "CSS / ANIMATIONS": {
     title: "CSS Animations",
     description: "Pure CSS @keyframes motion inside a live browser stage with synced code.",
+    Icon: Clapperboard,
   },
   "JS / DATES": {
     title: "JavaScript Dates",
     description: "Date getters, UTC conversion, and locale formats with live timestamp highlighting.",
+    Icon: CalendarDays,
   },
 };
 
-const AUTHOR_URL = "https://github.com/AungPyaeSoneUCS";
-const REPO_URL = "https://github.com/AungPyaeSoneUCS/Demo_TypeScript";
-const AUTHOR_EMAIL = "aungpyaesone@ucsy.edu.mm";
-const AUTHOR_PHONE = "09674000113";
-const AUTHOR_REGION = "Myanmar Region";
+function getCategoryIcon(category: string): LucideIcon {
+  return CATEGORY_META[category]?.Icon ?? Layers;
+}
+
+const AUTHOR_URL = DEMO_IDENTITY.github;
+const REPO_URL = DEMO_IDENTITY.repo;
+const AUTHOR_EMAIL = DEMO_IDENTITY.email;
+const AUTHOR_PHONE = DEMO_IDENTITY.phone;
+const AUTHOR_PHONE_HREF = `tel:${DEMO_IDENTITY.phoneIntl.replace(/\s+/g, "")}`;
+const AUTHOR_REGION = DEMO_IDENTITY.region;
 
 export type ShowcaseItem = {
   id: string;
@@ -204,41 +249,120 @@ export type ShowcaseItem = {
   standaloneHref?: string;
 };
 
-function statusClasses(status: string) {
-  if (status === "IN FLIGHT" || status === "VERIFYING..." || status === "MERGING..." || status === "LOADING" || status === "PRESSED" || status === "SCANNING..." || status === "SIGNING IN..." || status === "LOGGING IN..." || status === "GROWING" || status === "TOPPING" || status === "WRAPPING" || status === "TRACING" || status === "WARNING") {
-    return {
-      pill: "border-amber-400/25 bg-amber-400/10 text-amber-500 dark:text-amber-300",
-      dot: "bg-[#F59E0B]",
-    };
-  }
-  if (status === "CONNECTED" || status === "GLOWING" || status === "TRACKING CURSOR" || status === "RIPPLING" || status === "CHOOSE ACCOUNT" || status === "READY TO VERIFY" || status === "AUTO TOUR") {
-    return {
-      pill: "border-sky-400/25 bg-sky-400/10 text-sky-600 dark:text-[#38BDF8]",
-      dot: "bg-[#38BDF8]",
-    };
-  }
-  if (status === "DIMMED" || status === "PAUSED") {
-    return {
-      pill: "border-hairline bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400",
-      dot: "bg-slate-400 dark:bg-slate-500",
-    };
-  }
-  if (status === "WRONG CODE" || status === "INCOMPLETE CODE" || status === "SPINNING" || status === "FULL") {
-    return {
-      pill: "border-rose-400/25 bg-rose-400/10 text-rose-500 dark:text-rose-300",
-      dot: "bg-rose-400",
-    };
-  }
-  if (status === "ONLINE" || status === "SEARCHING" || status === "ENTER CODE" || status === "SUBMIT" || status === "HOVER ME" || status === "GET STARTED" || status === "CONTINUE" || status === "USE PASSKEY" || status === "SOCIAL LOGIN" || status === "ENTER EMAIL" || status === "SIGN IN" || status === "LOG IN") {
-    return {
-      pill: "border-hairline bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400",
-      dot: "bg-slate-400 dark:bg-slate-500",
-    };
-  }
-  return {
+const AMBER_STATUSES = new Set([
+  "IN FLIGHT",
+  "VERIFYING",
+  "VERIFYING...",
+  "AUTO-FILLING...",
+  "MERGING...",
+  "LOADING",
+  "PRESSED",
+  "SCANNING...",
+  "SIGNING IN...",
+  "LOGGING IN...",
+  "GROWING",
+  "TOPPING",
+  "WRAPPING",
+  "TRACING",
+  "WARNING",
+  "PICK ACCOUNT",
+]);
+
+const SKY_STATUSES = new Set([
+  "CONNECTED",
+  "GLOWING",
+  "TRACKING CURSOR",
+  "RIPPLING",
+  "CHOOSE ACCOUNT",
+  "READY TO VERIFY",
+  "AUTO TOUR",
+  "SPINNING",
+  "MENU OPEN",
+  "OUTLINE → FILLED",
+  "TAP SAVED",
+  "TAP LIKES",
+  "CODE RESENT",
+]);
+
+const NEUTRAL_STATUSES = new Set([
+  "DIMMED",
+  "PAUSED",
+  "ONLINE",
+  "SEARCHING",
+  "ENTER CODE",
+  "SUBMIT",
+  "HOVER ME",
+  "GET STARTED",
+  "CONTINUE",
+  "USE PASSKEY",
+  "SOCIAL LOGIN",
+  "ENTER EMAIL",
+  "SIGN IN",
+  "LOG IN",
+  "ADD ITEM",
+  "TAP +",
+  "SCROLL DOWN",
+  "LONG PRESS",
+  "WAITING...",
+  "BAR HIDDEN",
+]);
+
+const ROSE_STATUSES = new Set([
+  "WRONG CODE",
+  "INCOMPLETE CODE",
+  "FULL",
+]);
+
+const TONES = {
+  amber: {
+    pill: "border-amber-400/25 bg-amber-400/10 text-amber-500 dark:text-amber-300",
+    dot: "bg-[#F59E0B]",
+  },
+  sky: {
+    pill: "border-sky-400/25 bg-sky-400/10 text-sky-600 dark:text-[#38BDF8]",
+    dot: "bg-[#38BDF8]",
+  },
+  neutral: {
+    pill: "border-hairline bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400",
+    dot: "bg-slate-400 dark:bg-slate-500",
+  },
+  rose: {
+    pill: "border-rose-400/25 bg-rose-400/10 text-rose-500 dark:text-rose-300",
+    dot: "bg-rose-400",
+  },
+  emerald: {
     pill: "border-emerald-400/25 bg-emerald-400/10 text-emerald-600 dark:text-emerald-300",
     dot: "bg-emerald-400",
-  };
+  },
+} as const;
+
+function statusClasses(status: string) {
+  if (AMBER_STATUSES.has(status)) return TONES.amber;
+  if (SKY_STATUSES.has(status) || status.startsWith("NOTCH ON ")) return TONES.sky;
+  if (NEUTRAL_STATUSES.has(status)) return TONES.neutral;
+  if (ROSE_STATUSES.has(status)) return TONES.rose;
+  return TONES.emerald;
+}
+
+function GithubIcon({
+  size = 14,
+  className = "",
+}: {
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+    </svg>
+  );
 }
 
 async function copyText(text: string) {
@@ -311,6 +435,8 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const codeSpaceCloseRef = useRef<HTMLButtonElement>(null);
 
   const handleStatus = useCallback((id: string, status: string) => {
     setStatuses((prev) => (prev[id] === status ? prev : { ...prev, [id]: status }));
@@ -325,6 +451,7 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
   useEffect(() => {
     return () => {
       if (toastTimer.current) clearTimeout(toastTimer.current);
+      if (copiedTimer.current) clearTimeout(copiedTimer.current);
     };
   }, []);
 
@@ -333,7 +460,8 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
       await copyText(text);
       setCopiedKey(key);
       notify(`Copied ${label}`);
-      setTimeout(() => {
+      if (copiedTimer.current) clearTimeout(copiedTimer.current);
+      copiedTimer.current = setTimeout(() => {
         setCopiedKey((current) => (current === key ? null : current));
       }, 1800);
     },
@@ -359,6 +487,7 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    codeSpaceCloseRef.current?.focus();
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
@@ -400,12 +529,18 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
     activeFiles.find((file) => file.filePath === selectedFilePath) ??
     activeFiles[0] ??
     null;
-  const filters = [
-    { key: "ALL", label: "All designs", count: items.length },
+  const filters: { key: string; label: string; count: number; Icon: LucideIcon }[] = [
+    {
+      key: "ALL",
+      label: "All designs",
+      count: items.length,
+      Icon: LayoutGrid,
+    },
     ...Array.from(new Set(items.map((item) => item.category))).map((category) => ({
       key: category,
       label: category,
       count: items.filter((item) => item.category === category).length,
+      Icon: getCategoryIcon(category),
     })),
   ];
 
@@ -439,7 +574,10 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
               <PwaInstallButton />
               <button
                 type="button"
-                onClick={() => setCodeSpaceIndex(0)}
+                onClick={() => {
+                  setCodeSpaceIndex(0);
+                  setSelectedFilePath(null);
+                }}
                 aria-label="Open code space"
                 className="inline-flex items-center gap-2 rounded-xl border border-orange-400/30 bg-orange-500/12 px-2.5 py-2 text-xs font-semibold text-orange-600 transition-colors hover:bg-orange-500/20 dark:text-orange-200 sm:px-3.5"
               >
@@ -479,7 +617,8 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
               />
             </div>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-              A curated playground of system toggles and tab bar interactions.
+              A curated playground of {items.length} interactive buttons, auth
+              flows, system toggles, tab bars, canvas art, and JS/CSS showcases.
               Try every motion, inspect the exact component source in the code
               space, and copy it in one click.
             </p>
@@ -500,7 +639,8 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                 <Copy size={14} />
                 Copy all sources
               </button>
-              <span className="text-center font-mono text-[11px] text-subtle sm:ml-1 sm:text-left">
+              <span className="inline-flex items-center justify-center gap-1.5 text-center font-mono text-[11px] text-subtle sm:ml-1 sm:justify-start sm:text-left">
+                <Cpu size={12} className="shrink-0" />
                 Next.js 16 · Framer Motion · lucide-react
               </span>
             </div>
@@ -512,11 +652,13 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
               <div className="inline-flex items-center gap-1 rounded-xl border border-hairline bg-black/[0.03] p-1 dark:bg-white/[0.03]">
                 {filters.map((option) => {
                   const selected = filter === option.key;
+                  const FilterIcon = option.Icon;
                   return (
                     <button
                       key={option.key}
                       type="button"
                       onClick={() => setFilter(option.key)}
+                      aria-pressed={selected}
                       className={`relative shrink-0 rounded-lg px-3 py-2 text-xs font-medium transition-colors sm:px-3.5 ${
                         selected ? "text-ink" : "text-muted hover:text-ink"
                       }`}
@@ -528,9 +670,17 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                           className="absolute inset-0 rounded-lg border border-hairline-strong bg-[var(--active-pill)]"
                         />
                       )}
-                      <span className="relative flex items-center gap-2 whitespace-nowrap">
+                      <span className="relative flex items-center gap-1.5 whitespace-nowrap">
+                        <FilterIcon
+                          size={13}
+                          className={
+                            selected
+                              ? "text-orange-500 dark:text-orange-300"
+                              : "text-subtle"
+                          }
+                        />
                         {option.label}
-                        <span className="font-mono text-[10px] text-subtle">
+                        <span className="ml-0.5 font-mono text-[10px] text-subtle">
                           {option.count}
                         </span>
                       </span>
@@ -539,7 +689,8 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                 })}
               </div>
             </div>
-            <p className="hidden text-[11px] text-subtle lg:block">
+            <p className="hidden items-center gap-1.5 text-[11px] text-subtle lg:inline-flex">
+              <MousePointerClick size={12} />
               Tap, hold, and scroll inside each preview
             </p>
           </div>
@@ -548,12 +699,13 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
           <div id="gallery" className="space-y-12 scroll-mt-20 sm:space-y-14 sm:scroll-mt-24">
             {categories.map((group) => {
               const meta = CATEGORY_META[group.category];
+              const SectionIcon = meta?.Icon ?? Sparkles;
               return (
                 <section key={group.category}>
                   <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] text-orange-600 dark:text-orange-300/90">
-                        <Sparkles size={12} />
+                        <SectionIcon size={13} />
                         {group.category}
                       </div>
                       <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
@@ -563,7 +715,8 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                         {meta?.description}
                       </p>
                     </div>
-                    <span className="rounded-full border border-hairline bg-black/[0.03] px-2.5 py-1 font-mono text-[10px] text-subtle dark:bg-white/[0.03]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-black/[0.03] px-2.5 py-1 font-mono text-[10px] text-subtle dark:bg-white/[0.03]">
+                      <Layers size={11} />
                       {group.entries.length} SPEC
                       {group.entries.length > 1 ? "S" : ""}
                     </span>
@@ -631,12 +784,15 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                             </div>
                           </div>
 
-                          <footer className="mt-auto flex flex-col gap-3 border-t border-hairline px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-5">
-                            <span className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-subtle">
-                              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400/70" />
+                          <footer className="mt-auto flex flex-col items-center justify-center gap-3 border-t border-hairline px-4 py-3.5 text-center sm:px-5">
+                            <span
+                              title={item.filePath}
+                              className="inline-flex max-w-full min-w-0 items-center justify-center gap-1.5 rounded-lg border border-hairline bg-black/[0.02] px-2.5 py-1 font-mono text-[10px] text-subtle dark:bg-white/[0.03] sm:text-[11px]"
+                            >
+                              <FileCode2 size={12} className="shrink-0 text-emerald-500 dark:text-emerald-400" />
                               <span className="truncate">{item.filePath}</span>
                             </span>
-                            <div className="flex flex-wrap items-center gap-2">
+                            <div className="flex w-full flex-wrap items-center justify-center gap-2">
                               {item.standaloneHref && (
                                 <a
                                   href={item.standaloneHref}
@@ -703,48 +859,136 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
             })}
           </div>
 
-          {/* Author & repository credit */}
-          <footer className="mt-14 flex flex-col gap-4 border-t border-hairline pt-6 text-xs text-muted sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span>
-                Made by{" "}
-                <a
-                  href={AUTHOR_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-ink underline decoration-orange-400/50 underline-offset-4 hover:decoration-orange-400"
-                >
-                  <AtSign size={13} />
-                  @AungPyaeSoneUCS
-                </a>
+          {/* Author & repository credit — centered icon footer */}
+          <footer
+            data-testid="site-footer"
+            className="mt-16 flex flex-col items-center justify-center gap-6 border-t border-hairline pt-10 pb-2 text-center text-xs text-muted sm:mt-20 sm:gap-7 sm:pt-12"
+          >
+            <a
+              href="#top"
+              className="group inline-flex items-center gap-2.5 rounded-2xl border border-hairline bg-black/[0.02] px-4 py-2.5 transition-colors hover:border-hairline-strong hover:bg-[var(--hover)] dark:bg-white/[0.03]"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-rose-500 text-white shadow-md shadow-orange-500/25">
+                <Layers size={16} strokeWidth={2.2} />
               </span>
+              <span className="text-left leading-tight">
+                <span className="block text-sm font-semibold tracking-tight text-ink">
+                  Motion Lab
+                </span>
+                <span className="block font-mono text-[10px] tracking-[0.14em] text-subtle">
+                  {items.length} INTERACTIVE SPECS
+                </span>
+              </span>
+            </a>
+
+            {/* Icon contact chips */}
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+              <a
+                href={AUTHOR_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-hairline bg-black/[0.03] px-3.5 py-2 font-medium text-ink transition-colors hover:border-orange-400/40 hover:bg-orange-500/10 dark:bg-white/[0.04]"
+              >
+                <GithubIcon
+                  size={14}
+                  className="text-orange-500 dark:text-orange-300"
+                />
+                <span>{DEMO_IDENTITY.username}</span>
+              </a>
               <a
                 href={`mailto:${AUTHOR_EMAIL}`}
-                className="inline-flex items-center gap-1 text-subtle transition-colors hover:text-ink"
+                className="inline-flex items-center gap-2 rounded-full border border-hairline bg-black/[0.03] px-3.5 py-2 font-medium text-muted transition-colors hover:border-sky-400/40 hover:text-ink dark:bg-white/[0.04]"
               >
-                <Mail size={12} />
-                {AUTHOR_EMAIL}
+                <Mail
+                  size={13}
+                  className="shrink-0 text-sky-500 dark:text-sky-300"
+                />
+                <span>{AUTHOR_EMAIL}</span>
               </a>
-              <span className="inline-flex items-center gap-1 text-subtle">
-                <span className="font-mono text-[11px]">{AUTHOR_PHONE}</span>
-                <span className="text-muted">·</span>
+              <a
+                href={AUTHOR_PHONE_HREF}
+                className="inline-flex items-center gap-2 rounded-full border border-hairline bg-black/[0.03] px-3.5 py-2 font-medium text-muted transition-colors hover:border-emerald-400/40 hover:text-ink dark:bg-white/[0.04]"
+              >
+                <Phone
+                  size={13}
+                  className="shrink-0 text-emerald-500 dark:text-emerald-300"
+                />
+                <span className="font-mono">{AUTHOR_PHONE}</span>
+              </a>
+              <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-black/[0.03] px-3.5 py-2 font-medium text-muted dark:bg-white/[0.04]">
+                <MapPin
+                  size={13}
+                  className="shrink-0 text-rose-500 dark:text-rose-300"
+                />
                 <span>{AUTHOR_REGION}</span>
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+
+            {/* Icon quick links */}
+            <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-2">
               <a
                 href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-mono text-[11px] text-subtle transition-colors hover:text-ink"
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-[11px] text-subtle transition-colors hover:bg-[var(--hover)] hover:text-ink"
               >
+                <GitBranch size={13} />
                 Demo_TypeScript
                 <ExternalLink size={11} />
               </a>
-              <span className="font-mono text-[11px] text-subtle">
-                Next.js 16 · Tailwind 4 · Framer Motion
+              <a
+                href={`${REPO_URL}/issues`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] text-subtle transition-colors hover:bg-[var(--hover)] hover:text-ink"
+              >
+                <Bug size={13} />
+                Report an issue
+              </a>
+              <a
+                href="#gallery"
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] text-subtle transition-colors hover:bg-[var(--hover)] hover:text-ink"
+              >
+                <LayoutGrid size={13} />
+                Browse designs
+              </a>
+              <a
+                href="#top"
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] text-subtle transition-colors hover:bg-[var(--hover)] hover:text-ink"
+              >
+                <ArrowUp size={13} />
+                Back to top
+              </a>
+            </div>
+
+            {/* Tech stack badges */}
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[11px] text-subtle">
+              <span className="inline-flex items-center gap-1.5">
+                <Cpu size={12} className="text-sky-500 dark:text-sky-300" />
+                Next.js 16
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Palette size={12} className="text-cyan-500 dark:text-cyan-300" />
+                Tailwind 4
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Sparkles
+                  size={12}
+                  className="text-orange-500 dark:text-orange-300"
+                />
+                Framer Motion
               </span>
             </div>
+
+            <p className="flex flex-wrap items-center justify-center gap-1.5 font-mono text-[11px] text-subtle">
+              <span>© 2026 {DEMO_IDENTITY.name}</span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1">
+                Made with
+                <Heart size={11} className="fill-rose-500 text-rose-500" />
+                in Myanmar (UTC+06:30)
+              </span>
+            </p>
           </footer>
         </main>
 
@@ -759,6 +1003,9 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
               className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-0 backdrop-blur-md sm:p-6"
             >
               <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label="Code Space"
                 initial={{ opacity: 0, scale: 0.98, y: 12 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.98, y: 12 }}
@@ -821,6 +1068,12 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                           activeFile.label,
                         )
                       }
+                      aria-label={
+                        copiedKey ===
+                        `modal-${activeItem.id}-${activeFile?.filePath}`
+                          ? "Copied"
+                          : "Copy source code"
+                      }
                       className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-2.5 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:px-3"
                     >
                       {copiedKey ===
@@ -837,6 +1090,7 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                       </span>
                     </button>
                     <button
+                      ref={codeSpaceCloseRef}
                       type="button"
                       aria-label="Close code space"
                       onClick={() => setCodeSpaceIndex(null)}
@@ -854,9 +1108,15 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                       EXPLORER
                     </p>
                     {Array.from(new Set(items.map((item) => item.category))).map(
-                      (category) => (
+                      (category) => {
+                        const CatIcon = getCategoryIcon(category);
+                        return (
                         <div key={category} className="mb-3">
-                          <p className="px-2 py-1 text-[10px] font-medium text-subtle">
+                          <p className="flex items-center gap-1.5 px-2 py-1 text-[10px] font-medium text-subtle">
+                            <CatIcon
+                              size={11}
+                              className="shrink-0 text-orange-400/80"
+                            />
                             {category}
                           </p>
                           {items.map((item, index) =>
@@ -917,7 +1177,8 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                             ) : null,
                           )}
                         </div>
-                      ),
+                        );
+                      },
                     )}
                   </aside>
 
@@ -985,7 +1246,10 @@ export default function ShowcaseGallery({ items }: { items: ShowcaseItem[] }) {
                         lines
                         <span className="hidden sm:inline"> · Framer Motion + lucide-react</span>
                       </span>
-                      <span className="shrink-0">ESC to close</span>
+                      <span className="inline-flex shrink-0 items-center gap-1.5">
+                        <Keyboard size={11} />
+                        ESC to close
+                      </span>
                     </div>
                   </div>
                 </div>
