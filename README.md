@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**31 interactive components · 13 curated collections · Day / Night / System themes · Installable PWA · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**32 interactive components · 14 curated collections · Day / Night / System themes · Installable PWA · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -142,6 +142,12 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 |---:|---|---|---|---|
 | 20 | **CSS Shadows Showcase** — *8 CSS shadow techniques comparing box-shadow, filter: drop-shadow, and text-shadow* | `components/css-shadows/CssShadowsDemo.tsx` | `AUTO TOUR` → `MANUAL` (plus `PAUSED` on toggle) | Click `box vs drop`, `offset`, `blur`, `spread`, `inset`, `text-shadow`, `layers`, or `glow` to apply its exact CSS shadow with a left-to-right `#6D5EF3` fill sweep and synced syntax-highlighted CSS, or use `Replay` / `Auto-play`; Segment 20 route `/demos/css-shadows` |
 
+### HTML / Tables
+
+| ID | Design | Component | Live status flow | Try it |
+|---:|---|---|---|---|
+| 21 | **HTML Tables Showcase** — *7 semantic HTML table steps turning a weekly schedule into an annotated, accessible grid* | `components/html-tables/HtmlTablesDemo.tsx` | `AUTO TOUR` → `MANUAL` (plus `PAUSED` on toggle) | Click any of the 7 steps or `Summary` in the step strip to inspect real `<table>`, `<caption>`, `<thead>`, `<th>`, `<tbody>`, `colspan`, `rowspan`, and `<tfoot>` markup, toggle `Play` / `Pause`, or click `Replay`; Segment 21 route `/demos/html-tables` |
+
 ## 🌟 Features
 
 - **Live previews** — tap, long-press, scroll, hover, and type directly inside each card.
@@ -151,7 +157,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 - **Installable PWA with offline shell** — web app manifest (`app/manifest.ts`) with `any` + `maskable` PNG icons, Apple touch icon and standalone meta tags, and a service worker (`public/sw.js`, production-only) with network-first pages and cache-first immutable assets. The top-nav **Install** button triggers the native install prompt (`beforeinstallprompt`), shows a custom **Installed** badge once installed (`appinstalled` / standalone display mode), and opens step-by-step instructions for iOS Safari (**Share → Add to Home Screen**) or desktop browsers when a native prompt isn't pending. Includes an `/offline` fallback screen and home-screen shortcuts.
 - **Animated gradient backdrop** — drifting aurora blobs (Framer Motion + CSS keyframes) with `prefers-reduced-motion` support.
 - **Responsive by default** — mobile-first layout for phones, tablets, laptops, and ultra-wide displays.
-- **Category icons & filters** — every collection and filter chip has its own icon; jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, HTML / Forms, UI / Progress, CSS / Cursor, JS / Strings, CSS / Animations, JS / Dates, or CSS / Effects.
+- **Category icons & filters** — every collection and filter chip has its own icon; jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, HTML / Forms, UI / Progress, CSS / Cursor, JS / Strings, CSS / Animations, JS / Dates, CSS / Effects, or HTML / Tables.
 - **Centered icon footer** — centered brand badge, icon contact chips (GitHub, email, click-to-call phone, region), icon quick links (repo, issues, browse, back-to-top), and tech-stack badges.
 - **Static-first performance** — prerendered with Next.js App Router (Turbopack); zero client-side source fetching.
 
@@ -206,7 +212,9 @@ DemoDesign/
 │   │   │   └── page.tsx
 │   │   ├── js-date/                  # Segment 19 route (JavaScript Date Showcase)
 │   │   │   └── page.tsx
-│   │   └── css-shadows/              # Segment 20 route (CSS Shadows Showcase)
+│   │   ├── css-shadows/              # Segment 20 route (CSS Shadows Showcase)
+│   │   │   └── page.tsx
+│   │   └── html-tables/              # Segment 21 route (HTML Tables Showcase)
 │   │       └── page.tsx
 │   ├── neumorphic-otp/
 │   │   └── page.tsx              # Redirects to /demos/neumorphic-otp
@@ -281,6 +289,8 @@ DemoDesign/
 │   │   └── JsDateDemo.tsx        # 9 Date getters/ISO/locale rows, live MMT (UTC+06:30) hero tour
 │   ├── css-shadows/              # 20 — CSS Shadows Showcase
 │   │   └── CssShadowsDemo.tsx    # 8 shadow presets (box/drop, offset, blur, spread, inset, text, layers, glow), browser stage & CSS card
+│   ├── html-tables/              # 21 — HTML Tables Showcase
+│   │   └── HtmlTablesDemo.tsx    # 7 semantic table steps (caption, th, tbody, colspan, rowspan, tfoot) + summary beat on a live schedule grid
 │   └── pwa/                      # Progressive Web App install UX
 │       ├── PwaProvider.tsx       # SW registration, beforeinstallprompt/appinstalled state, instructions sheet
 │       └── PwaInstallButton.tsx  # Nav Install button, native prompt trigger, and Installed badge

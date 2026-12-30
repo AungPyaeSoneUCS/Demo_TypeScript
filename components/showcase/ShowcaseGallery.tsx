@@ -35,6 +35,7 @@ import {
   ShieldCheck,
   Sparkles,
   Sun,
+  Table2,
   ToggleRight,
   Trees,
   Type,
@@ -62,6 +63,7 @@ import StringMethodsDemo from "@/components/string-methods/StringMethodsDemo";
 import CssAnimationsDemo from "@/components/css-animations/CssAnimationsDemo";
 import JsDateDemo from "@/components/js-date/JsDateDemo";
 import CssShadowsDemo from "@/components/css-shadows/CssShadowsDemo";
+import HtmlTablesDemo from "@/components/html-tables/HtmlTablesDemo";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
@@ -127,6 +129,10 @@ function CssShadowsPreview({ onStatusChange }: StatusHandler) {
   return <CssShadowsDemo compact onStatusChange={onStatusChange} />;
 }
 
+function HtmlTablesPreview({ onStatusChange }: StatusHandler) {
+  return <HtmlTablesDemo compact onStatusChange={onStatusChange} />;
+}
+
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PressButton,
   RippleButton,
@@ -145,6 +151,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   CssAnimationsDemo: CssAnimationsPreview,
   JsDateDemo: JsDatePreview,
   CssShadowsDemo: CssShadowsPreview,
+  HtmlTablesDemo: HtmlTablesPreview,
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
@@ -232,6 +239,11 @@ const CATEGORY_META: Record<string, CategoryMeta> = {
     title: "CSS Shadows",
     description: "Box-shadow, drop-shadow filter, and text-shadow techniques with live CSS.",
     Icon: Blend,
+  },
+  "HTML / TABLES": {
+    title: "HTML Tables",
+    description: "Semantic table elements, spans, and accessible structure step by step.",
+    Icon: Table2,
   },
 };
 

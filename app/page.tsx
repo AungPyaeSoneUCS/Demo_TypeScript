@@ -320,6 +320,20 @@ const SPECS: readonly SpecDefinition[] = [
       "8 CSS shadow techniques comparing box-shadow, filter: drop-shadow, and text-shadow — offset, blur, spread, inset, text-shadow, layers, and glow.",
   },
   {
+    id: "HTML-21",
+    badge: "21",
+    slug: "HtmlTablesDemo",
+    title: "HTML Tables",
+    category: "HTML / TABLES",
+    statusFlow: "AUTO TOUR → MANUAL",
+    initialStatus: "AUTO TOUR",
+    filePath: "components/html-tables/HtmlTablesDemo.tsx",
+    relatedFiles: ["app/demos/html-tables/page.tsx"],
+    standaloneHref: "/demos/html-tables",
+    summary:
+      "7 semantic HTML table steps turning a weekly schedule into an annotated, accessible grid",
+  },
+  {
     id: "SYS-01",
     badge: "01",
     slug: "AirplaneMode",

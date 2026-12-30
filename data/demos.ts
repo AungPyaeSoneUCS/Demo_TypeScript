@@ -118,6 +118,17 @@ export const demos: DemoDefinition[] = [
     page: "app/demos/css-shadows/page.tsx",
     status: "ready",
   },
+  {
+    slug: "html-tables",
+    index: 21,
+    title: "HTML Tables Showcase",
+    subtitle:
+      "7 semantic HTML table steps turning a weekly schedule into an annotated, accessible grid",
+    component: "components/html-tables/HtmlTablesDemo.tsx",
+    route: "/demos/html-tables",
+    page: "app/demos/html-tables/page.tsx",
+    status: "ready",
+  },
 ];
 
 export const demoStatusBySlug: Record<string, DemoStatus> = Object.fromEntries(
