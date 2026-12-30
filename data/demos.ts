@@ -107,6 +107,17 @@ export const demos: DemoDefinition[] = [
     page: "app/demos/js-date/page.tsx",
     status: "ready",
   },
+  {
+    slug: "css-shadows",
+    index: 20,
+    title: "CSS Shadows Showcase",
+    subtitle:
+      "8 CSS shadow techniques comparing box-shadow, filter: drop-shadow, and text-shadow",
+    component: "components/css-shadows/CssShadowsDemo.tsx",
+    route: "/demos/css-shadows",
+    page: "app/demos/css-shadows/page.tsx",
+    status: "ready",
+  },
 ];
 
 export const demoStatusBySlug: Record<string, DemoStatus> = Object.fromEntries(

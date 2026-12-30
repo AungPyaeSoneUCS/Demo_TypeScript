@@ -6,6 +6,7 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
   ArrowDownRight,
   ArrowUp,
+  Blend,
   Box,
   Bug,
   CalendarDays,
@@ -60,6 +61,7 @@ import CssCursorsDemo from "@/components/cursors/CssCursorsDemo";
 import StringMethodsDemo from "@/components/string-methods/StringMethodsDemo";
 import CssAnimationsDemo from "@/components/css-animations/CssAnimationsDemo";
 import JsDateDemo from "@/components/js-date/JsDateDemo";
+import CssShadowsDemo from "@/components/css-shadows/CssShadowsDemo";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
@@ -121,6 +123,10 @@ function JsDatePreview({ onStatusChange }: StatusHandler) {
   return <JsDateDemo compact onStatusChange={onStatusChange} />;
 }
 
+function CssShadowsPreview({ onStatusChange }: StatusHandler) {
+  return <CssShadowsDemo compact onStatusChange={onStatusChange} />;
+}
+
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PressButton,
   RippleButton,
@@ -138,6 +144,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   StringMethodsDemo: StringMethodsPreview,
   CssAnimationsDemo: CssAnimationsPreview,
   JsDateDemo: JsDatePreview,
+  CssShadowsDemo: CssShadowsPreview,
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
@@ -220,6 +227,11 @@ const CATEGORY_META: Record<string, CategoryMeta> = {
     title: "JavaScript Dates",
     description: "Date getters, UTC conversion, and locale formats with live timestamp highlighting.",
     Icon: CalendarDays,
+  },
+  "CSS / EFFECTS": {
+    title: "CSS Shadows",
+    description: "Box-shadow, drop-shadow filter, and text-shadow techniques with live CSS.",
+    Icon: Blend,
   },
 };
 

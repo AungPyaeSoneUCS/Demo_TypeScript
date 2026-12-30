@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**30 interactive components · 12 curated collections · Day / Night / System themes · Installable PWA · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**31 interactive components · 13 curated collections · Day / Night / System themes · Installable PWA · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -136,6 +136,12 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 |---:|---|---|---|---|
 | 19 | **JavaScript Date Showcase** — *9 JavaScript Date methods with live Myanmar Time (UTC+06:30) highlighting and return-value pills* | `components/js-date/JsDateDemo.tsx` | `AUTO TOUR` → `MANUAL` (plus `PAUSED` on toggle) | Live ticking current time in Myanmar Time (`Asia/Yangon`, MMT `UTC+06:30`) on any visitor OS timezone; click any method row to run it manually, toggle sound pops/chime (muted by default), `Auto-play`, or `Replay`; Segment 19 route `/demos/js-date` |
 
+### CSS / Effects
+
+| ID | Design | Component | Live status flow | Try it |
+|---:|---|---|---|---|
+| 20 | **CSS Shadows Showcase** — *8 CSS shadow techniques comparing box-shadow, filter: drop-shadow, and text-shadow* | `components/css-shadows/CssShadowsDemo.tsx` | `AUTO TOUR` → `MANUAL` (plus `PAUSED` on toggle) | Click `box vs drop`, `offset`, `blur`, `spread`, `inset`, `text-shadow`, `layers`, or `glow` to apply its exact CSS shadow with a left-to-right `#6D5EF3` fill sweep and synced syntax-highlighted CSS, or use `Replay` / `Auto-play`; Segment 20 route `/demos/css-shadows` |
+
 ## 🌟 Features
 
 - **Live previews** — tap, long-press, scroll, hover, and type directly inside each card.
@@ -145,7 +151,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 - **Installable PWA with offline shell** — web app manifest (`app/manifest.ts`) with `any` + `maskable` PNG icons, Apple touch icon and standalone meta tags, and a service worker (`public/sw.js`, production-only) with network-first pages and cache-first immutable assets. The top-nav **Install** button triggers the native install prompt (`beforeinstallprompt`), shows a custom **Installed** badge once installed (`appinstalled` / standalone display mode), and opens step-by-step instructions for iOS Safari (**Share → Add to Home Screen**) or desktop browsers when a native prompt isn't pending. Includes an `/offline` fallback screen and home-screen shortcuts.
 - **Animated gradient backdrop** — drifting aurora blobs (Framer Motion + CSS keyframes) with `prefers-reduced-motion` support.
 - **Responsive by default** — mobile-first layout for phones, tablets, laptops, and ultra-wide displays.
-- **Category icons & filters** — every collection and filter chip has its own icon; jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, HTML / Forms, UI / Progress, CSS / Cursor, JS / Strings, CSS / Animations, or JS / Dates.
+- **Category icons & filters** — every collection and filter chip has its own icon; jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Canvas / 3D, HTML / Forms, UI / Progress, CSS / Cursor, JS / Strings, CSS / Animations, JS / Dates, or CSS / Effects.
 - **Centered icon footer** — centered brand badge, icon contact chips (GitHub, email, click-to-call phone, region), icon quick links (repo, issues, browse, back-to-top), and tech-stack badges.
 - **Static-first performance** — prerendered with Next.js App Router (Turbopack); zero client-side source fetching.
 
@@ -198,7 +204,9 @@ DemoDesign/
 │   │   │   └── page.tsx
 │   │   ├── css-animations/           # Segment 18 route (CSS Animations Showcase)
 │   │   │   └── page.tsx
-│   │   └── js-date/                  # Segment 19 route (JavaScript Date Showcase)
+│   │   ├── js-date/                  # Segment 19 route (JavaScript Date Showcase)
+│   │   │   └── page.tsx
+│   │   └── css-shadows/              # Segment 20 route (CSS Shadows Showcase)
 │   │       └── page.tsx
 │   ├── neumorphic-otp/
 │   │   └── page.tsx              # Redirects to /demos/neumorphic-otp
@@ -271,6 +279,8 @@ DemoDesign/
 │   │   └── CssAnimationsDemo.tsx # 6 real CSS @keyframes presets, browser stage, and synced code panel
 │   ├── js-date/                  # 19 — JavaScript Date Showcase
 │   │   └── JsDateDemo.tsx        # 9 Date getters/ISO/locale rows, live MMT (UTC+06:30) hero tour
+│   ├── css-shadows/              # 20 — CSS Shadows Showcase
+│   │   └── CssShadowsDemo.tsx    # 8 shadow presets (box/drop, offset, blur, spread, inset, text, layers, glow), browser stage & CSS card
 │   └── pwa/                      # Progressive Web App install UX
 │       ├── PwaProvider.tsx       # SW registration, beforeinstallprompt/appinstalled state, instructions sheet
 │       └── PwaInstallButton.tsx  # Nav Install button, native prompt trigger, and Installed badge

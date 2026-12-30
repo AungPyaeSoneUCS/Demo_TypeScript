@@ -306,6 +306,20 @@ const SPECS: readonly SpecDefinition[] = [
       "9 JavaScript Date methods on live current Myanmar Time (UTC+06:30) — getFullYear, getMonth, getDate, getDay, getHours, getMinutes, toISOString, and locale dates.",
   },
   {
+    id: "CSS-20",
+    badge: "20",
+    slug: "CssShadowsDemo",
+    title: "CSS Shadows",
+    category: "CSS / EFFECTS",
+    statusFlow: "AUTO TOUR → MANUAL",
+    initialStatus: "AUTO TOUR",
+    filePath: "components/css-shadows/CssShadowsDemo.tsx",
+    relatedFiles: ["app/demos/css-shadows/page.tsx"],
+    standaloneHref: "/demos/css-shadows",
+    summary:
+      "8 CSS shadow techniques comparing box-shadow, filter: drop-shadow, and text-shadow — offset, blur, spread, inset, text-shadow, layers, and glow.",
+  },
+  {
     id: "SYS-01",
     badge: "01",
     slug: "AirplaneMode",
