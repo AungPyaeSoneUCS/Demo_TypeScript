@@ -140,6 +140,17 @@ export const demos: DemoDefinition[] = [
     page: "app/demos/css-gradients/page.tsx",
     status: "ready",
   },
+  {
+    slug: "new-year-2027",
+    index: 33,
+    title: "New Year 2027 Celebration",
+    subtitle:
+      "Live 2026 → 2027 countdown with mechanical digit flip, click-to-launch canvas fireworks, and shimmering glass celebration card",
+    component: "components/new-year-2027/NewYear2027Demo.tsx",
+    route: "/demos/new-year-2027",
+    page: "app/demos/new-year-2027/page.tsx",
+    status: "ready",
+  },
 ];
 
 export const demoStatusBySlug: Record<string, DemoStatus> = Object.fromEntries(

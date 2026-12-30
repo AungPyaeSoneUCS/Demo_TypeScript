@@ -31,6 +31,7 @@ import {
   MousePointerClick,
   Palette,
   PanelBottom,
+  PartyPopper,
   Phone,
   ShieldCheck,
   Sparkles,
@@ -65,6 +66,7 @@ import JsDateDemo from "@/components/js-date/JsDateDemo";
 import CssShadowsDemo from "@/components/css-shadows/CssShadowsDemo";
 import HtmlTablesDemo from "@/components/html-tables/HtmlTablesDemo";
 import CssGradientsDemo from "@/components/css-gradients/CssGradientsDemo";
+import NewYear2027Demo from "@/components/new-year-2027/NewYear2027Demo";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
@@ -138,6 +140,10 @@ function CssGradientsPreview({ onStatusChange }: StatusHandler) {
   return <CssGradientsDemo compact onStatusChange={onStatusChange} />;
 }
 
+function NewYear2027Preview({ onStatusChange }: StatusHandler) {
+  return <NewYear2027Demo compact onStatusChange={onStatusChange} />;
+}
+
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PressButton,
   RippleButton,
@@ -158,6 +164,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   CssShadowsDemo: CssShadowsPreview,
   HtmlTablesDemo: HtmlTablesPreview,
   CssGradientsDemo: CssGradientsPreview,
+  NewYear2027Demo: NewYear2027Preview,
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
@@ -205,6 +212,12 @@ const CATEGORY_META: Record<string, CategoryMeta> = {
     title: "Canvas & Holiday",
     description: "Procedural HTML5 canvas scenes with particles, glow, and choreographed timelines.",
     Icon: Trees,
+  },
+  "SEASONAL / CELEBRATION": {
+    title: "Seasonal & Celebration",
+    description:
+      "Countdowns, digit flips, and interactive canvas fireworks for milestone celebrations.",
+    Icon: PartyPopper,
   },
   "CANVAS / 3D": {
     title: "3D & Canvas",
@@ -300,6 +313,7 @@ const AMBER_STATUSES = new Set([
   "TOPPING",
   "WRAPPING",
   "TRACING",
+  "FINAL 5S",
   "WARNING",
   "PICK ACCOUNT",
 ]);
@@ -312,6 +326,8 @@ const SKY_STATUSES = new Set([
   "CHOOSE ACCOUNT",
   "READY TO VERIFY",
   "AUTO TOUR",
+  "COUNTDOWN",
+  "FLIPPING",
   "SPINNING",
   "MENU OPEN",
   "OUTLINE → FILLED",

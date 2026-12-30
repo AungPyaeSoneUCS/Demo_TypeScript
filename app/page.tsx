@@ -208,6 +208,20 @@ const SPECS: readonly SpecDefinition[] = [
       "Bottom-up tree reveal with twinkling lights, red ribbon & snow — 90 stars, 140 snowflakes, and a 5-wrap satin garland on HTML5 canvas.",
   },
   {
+    id: "SEASONAL-33",
+    badge: "33",
+    slug: "NewYear2027Demo",
+    title: "New Year 2027",
+    category: "SEASONAL / CELEBRATION",
+    statusFlow: "COUNTDOWN → FINAL 5S → HAPPY 2027",
+    initialStatus: "COUNTDOWN",
+    filePath: "components/new-year-2027/NewYear2027Demo.tsx",
+    relatedFiles: ["app/demos/new-year-2027/page.tsx"],
+    standaloneHref: "/demos/new-year-2027",
+    summary:
+      "Live 2026 → 2027 countdown with mechanical digit flip, click-to-launch canvas fireworks, and shimmering glass celebration card",
+  },
+  {
     id: "CANVAS-13",
     badge: "13",
     slug: "TextHeartCanvas",
