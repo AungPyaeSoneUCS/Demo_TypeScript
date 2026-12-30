@@ -129,6 +129,17 @@ export const demos: DemoDefinition[] = [
     page: "app/demos/html-tables/page.tsx",
     status: "ready",
   },
+  {
+    slug: "css-gradients",
+    index: 22,
+    title: "CSS Gradients Showcase",
+    subtitle:
+      "8 CSS gradient techniques with live swatch buttons, progress-filled selector, and synced code preview",
+    component: "components/css-gradients/CssGradientsDemo.tsx",
+    route: "/demos/css-gradients",
+    page: "app/demos/css-gradients/page.tsx",
+    status: "ready",
+  },
 ];
 
 export const demoStatusBySlug: Record<string, DemoStatus> = Object.fromEntries(

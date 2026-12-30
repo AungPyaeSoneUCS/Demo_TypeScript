@@ -64,6 +64,7 @@ import CssAnimationsDemo from "@/components/css-animations/CssAnimationsDemo";
 import JsDateDemo from "@/components/js-date/JsDateDemo";
 import CssShadowsDemo from "@/components/css-shadows/CssShadowsDemo";
 import HtmlTablesDemo from "@/components/html-tables/HtmlTablesDemo";
+import CssGradientsDemo from "@/components/css-gradients/CssGradientsDemo";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
@@ -133,6 +134,10 @@ function HtmlTablesPreview({ onStatusChange }: StatusHandler) {
   return <HtmlTablesDemo compact onStatusChange={onStatusChange} />;
 }
 
+function CssGradientsPreview({ onStatusChange }: StatusHandler) {
+  return <CssGradientsDemo compact onStatusChange={onStatusChange} />;
+}
+
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PressButton,
   RippleButton,
@@ -152,6 +157,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   JsDateDemo: JsDatePreview,
   CssShadowsDemo: CssShadowsPreview,
   HtmlTablesDemo: HtmlTablesPreview,
+  CssGradientsDemo: CssGradientsPreview,
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
@@ -244,6 +250,12 @@ const CATEGORY_META: Record<string, CategoryMeta> = {
     title: "HTML Tables",
     description: "Semantic table elements, spans, and accessible structure step by step.",
     Icon: Table2,
+  },
+  "CSS / BACKGROUNDS": {
+    title: "CSS Gradients",
+    description:
+      "Linear, radial, and conic gradients with hard stops, repeating patterns, and clipped text.",
+    Icon: Palette,
   },
 };
 

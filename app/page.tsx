@@ -334,6 +334,20 @@ const SPECS: readonly SpecDefinition[] = [
       "7 semantic HTML table steps turning a weekly schedule into an annotated, accessible grid",
   },
   {
+    id: "CSS-22",
+    badge: "22",
+    slug: "CssGradientsDemo",
+    title: "CSS Gradients",
+    category: "CSS / BACKGROUNDS",
+    statusFlow: "AUTO TOUR → MANUAL",
+    initialStatus: "AUTO TOUR",
+    filePath: "components/css-gradients/CssGradientsDemo.tsx",
+    relatedFiles: ["app/demos/css-gradients/page.tsx"],
+    standaloneHref: "/demos/css-gradients",
+    summary:
+      "8 CSS gradient techniques with live swatch buttons, progress-filled selector, and synced code preview",
+  },
+  {
     id: "SYS-01",
     badge: "01",
     slug: "AirplaneMode",
