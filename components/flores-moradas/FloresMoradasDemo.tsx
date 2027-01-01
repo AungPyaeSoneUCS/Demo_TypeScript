@@ -651,6 +651,8 @@ function GrowGroup({
   attrIndex,
   children,
   head,
+  headX = 0,
+  headY = 0,
 }: {
   x: number;
   y: number;
@@ -665,29 +667,46 @@ function GrowGroup({
   attrIndex?: number;
   children: ReactNode;
   head?: ReactNode;
+  headX?: number;
+  headY?: number;
 }) {
   const growthRef = useRef<SVGGElement>(null);
   const swayRef = useRef<SVGGElement>(null);
+  const headRef = useRef<SVGGElement>(null);
 
   useIsomorphicLayoutEffect(() => {
     const gEl = growthRef.current;
     const sEl = swayRef.current;
+    const hEl = headRef.current;
     if (!gEl) return;
     const stops: Array<() => void> = [];
+    const setGrowth = (sy: number) => {
+      const safeY = Math.max(0, sy);
+      gEl.setAttribute(
+        "transform",
+        safeY === 1 ? "scale(1, 1)" : `scale(1, ${safeY.toFixed(5)})`,
+      );
+      if (hEl) {
+        hEl.setAttribute(
+          "transform",
+          `translate(${headX.toFixed(2)}, ${(headY * safeY).toFixed(2)})`,
+        );
+      }
+    };
 
     if (instant) {
-      gEl.setAttribute("transform", "scale(1, 1)");
+      setGrowth(1);
     } else {
-      gEl.setAttribute("transform", "scale(1, 0)");
+      setGrowth(0);
       const controls = animate(0, 1, {
         duration,
         delay,
         ease: EASE_GROW,
         onUpdate: (v) => {
-          gEl.setAttribute("transform", `scale(1, ${Math.max(0, v).toFixed(5)})`);
+          setGrowth(v);
         },
         onComplete: () => {
-          gEl.setAttribute("transform", "scale(1, 1)");
+          setGrowth(1);
         },
       });
       stops.push(() => controls.stop());
@@ -729,6 +748,8 @@ function GrowGroup({
     swayDuration,
     swayPhase,
     withSway,
+    headX,
+    headY,
   ]);
 
   const dataProps = attrName ? { [attrName]: attrIndex } : {};
@@ -739,7 +760,14 @@ function GrowGroup({
         <g ref={growthRef} transform={`scale(1, ${instant ? 1 : 0})`} {...dataProps}>
           {children}
         </g>
-        {head}
+        {head ? (
+          <g
+            ref={headRef}
+            transform={`translate(${headX.toFixed(2)}, ${(headY * (instant ? 1 : 0)).toFixed(2)})`}
+          >
+            {head}
+          </g>
+        ) : null}
       </g>
     </g>
   );
@@ -753,35 +781,35 @@ type BloomSpec = {
   scale: number;
 };
 
-/* Depth-ordered (back to front) so front-center bloom overlaps naturally */
+/* Depth-ordered (back to front), mirrored in pairs around bowX = 280 so the dome is balanced */
 const BLOOM_SPECS: BloomSpec[] = [
-  { x: 288, y: 112, scale: 1.08 }, // crown back
-  { x: 244, y: 130, scale: 1.0 }, // upper-left back
-  { x: 334, y: 134, scale: 0.98 }, // upper-right back
-  { x: 198, y: 174, scale: 0.95 }, // left-mid
-  { x: 378, y: 180, scale: 0.93 }, // right-mid
-  { x: 158, y: 228, scale: 0.86 }, // far-left low
-  { x: 410, y: 232, scale: 0.85 }, // far-right low
-  { x: 280, y: 210, scale: 1.15 }, // front-center hero
+  { x: 280, y: 76, scale: 1.06 }, // crown top-center
+  { x: 224, y: 116, scale: 0.99 }, // upper-left
+  { x: 336, y: 116, scale: 0.99 }, // upper-right
+  { x: 176, y: 170, scale: 0.95 }, // left-mid
+  { x: 384, y: 170, scale: 0.95 }, // right-mid
+  { x: 144, y: 232, scale: 0.88 }, // far-left low
+  { x: 416, y: 232, scale: 0.88 }, // far-right low
+  { x: 280, y: 178, scale: 1.14 }, // front-center hero
 ];
 
 const GRASS_BLADES = [
-  { x: 114, bend: -62, h: 86 },
-  { x: 132, bend: -52, h: 108 },
-  { x: 150, bend: -44, h: 122 },
-  { x: 170, bend: -32, h: 112 },
-  { x: 190, bend: -24, h: 128 },
-  { x: 210, bend: -16, h: 112 },
-  { x: 230, bend: -8, h: 96 },
-  { x: 246, bend: -4, h: 84 },
-  { x: 314, bend: 4, h: 84 },
-  { x: 330, bend: 8, h: 96 },
-  { x: 350, bend: 16, h: 112 },
-  { x: 370, bend: 24, h: 128 },
-  { x: 390, bend: 32, h: 112 },
-  { x: 410, bend: 44, h: 122 },
-  { x: 428, bend: 52, h: 108 },
-  { x: 446, bend: 62, h: 86 },
+  { x: 140, bend: -32, h: 92 },
+  { x: 158, bend: -30, h: 110 },
+  { x: 176, bend: -26, h: 122 },
+  { x: 194, bend: -20, h: 112 },
+  { x: 212, bend: -14, h: 124 },
+  { x: 230, bend: -8, h: 110 },
+  { x: 248, bend: -4, h: 96 },
+  { x: 262, bend: -2, h: 86 },
+  { x: 298, bend: 2, h: 86 },
+  { x: 312, bend: 4, h: 96 },
+  { x: 330, bend: 8, h: 110 },
+  { x: 348, bend: 14, h: 124 },
+  { x: 366, bend: 20, h: 112 },
+  { x: 384, bend: 26, h: 122 },
+  { x: 402, bend: 30, h: 110 },
+  { x: 420, bend: 32, h: 92 },
 ];
 
 type BouquetSceneProps = {
@@ -801,6 +829,33 @@ const BouquetScene = memo(function BouquetScene({
 }: BouquetSceneProps) {
   const bowX = 280;
   const bowY = 356;
+  const bowRef = useRef<SVGGElement>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const el = bowRef.current;
+    if (!el) return;
+    if (instant || reducedMotion) {
+      el.setAttribute("transform", "scale(1)");
+      el.setAttribute("opacity", "1");
+      return;
+    }
+    el.setAttribute("transform", "scale(0.85)");
+    el.setAttribute("opacity", "0");
+    const controls = animate(0, 1, {
+      duration: 0.45,
+      delay: 0.1,
+      ease: "easeOut",
+      onUpdate: (t) => {
+        el.setAttribute("transform", `scale(${(0.85 + 0.15 * t).toFixed(4)})`);
+        el.setAttribute("opacity", t.toFixed(3));
+      },
+      onComplete: () => {
+        el.setAttribute("transform", "scale(1)");
+        el.setAttribute("opacity", "1");
+      },
+    });
+    return () => controls.stop();
+  }, [instant, reducedMotion]);
 
   return (
     <div
@@ -972,15 +1027,16 @@ const BouquetScene = memo(function BouquetScene({
         </div>
       )}
 
-      {/* Bouquet artwork anchored bottom-center */}
+      {/* Bouquet artwork centered & bottom-anchored with consistent scale across viewports */}
       <svg
-        viewBox="0 0 560 420"
-        className="pointer-events-none absolute bottom-0 left-1/2 h-auto w-full max-w-[540px] -translate-x-1/2"
+        viewBox="0 0 560 440"
+        preserveAspectRatio="xMidYMax meet"
+        className="pointer-events-none absolute bottom-0 left-1/2 h-full w-[141%] max-w-[470px] -translate-x-1/2 sm:w-full sm:max-w-[470px]"
         aria-hidden="true"
       >
         {/* Ground soft shadow */}
-        <ellipse cx="280" cy="402" rx="138" ry="14" fill="#000000" opacity="0.55" />
-        <ellipse cx="280" cy="400" rx="96" ry="8" fill="#4C1D95" opacity="0.22" />
+        <ellipse cx="280" cy="412" rx="128" ry="12" fill="#000000" opacity="0.55" />
+        <ellipse cx="280" cy="410" rx="88" ry="7" fill="#4C1D95" opacity="0.22" />
 
         {/* Back foliage leaves growing from bow base */}
         {[
@@ -1014,7 +1070,7 @@ const BouquetScene = memo(function BouquetScene({
             <GrowGroup
               key={`grass-${i}`}
               x={g.x}
-              y={404}
+              y={372}
               delay={i * 0.06}
               instant={instant}
               reducedMotion={reducedMotion}
@@ -1065,38 +1121,38 @@ const BouquetScene = memo(function BouquetScene({
               swayPhase={i * 0.65}
               attrName="data-stem"
               attrIndex={i}
+              headX={tipX}
+              headY={tipY}
               head={
-                <g transform={`translate(${tipX.toFixed(1)}, ${tipY.toFixed(1)})`}>
-                  <motion.g
-                    data-testid="fm-bloom"
-                    data-bloom-index={i}
-                    initial={instant ? false : { scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={
-                      instant
-                        ? { duration: 0 }
-                        : {
-                            scale: {
-                              type: "spring",
-                              stiffness: 260,
-                              damping: 20,
-                              delay: bloomDelay,
-                            },
-                            opacity: {
-                              duration: 0.26,
-                              delay: bloomDelay,
-                              ease: "easeOut",
-                            },
-                          }
-                    }
-                  >
-                    <DaisyBloom
-                      idPrefix={idPrefix}
-                      index={i}
-                      scaleFactor={b.scale}
-                    />
-                  </motion.g>
-                </g>
+                <motion.g
+                  data-testid="fm-bloom"
+                  data-bloom-index={i}
+                  initial={instant ? false : { scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={
+                    instant
+                      ? { duration: 0 }
+                      : {
+                          scale: {
+                            type: "spring",
+                            stiffness: 260,
+                            damping: 20,
+                            delay: bloomDelay,
+                          },
+                          opacity: {
+                            duration: 0.26,
+                            delay: bloomDelay,
+                            ease: "easeOut",
+                          },
+                        }
+                  }
+                >
+                  <DaisyBloom
+                    idPrefix={idPrefix}
+                    index={i}
+                    scaleFactor={b.scale}
+                  />
+                </motion.g>
               }
             >
               <path
@@ -1128,18 +1184,9 @@ const BouquetScene = memo(function BouquetScene({
 
         {/* Glossy lavender-violet satin ribbon bow grounding the bouquet */}
         <g transform={`translate(${bowX}, ${bowY})`}>
-          <motion.g
-            data-testid="fm-bow"
-            initial={instant ? false : { scale: 0.85, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{
-              duration: instant ? 0 : 0.35,
-              ease: "easeOut",
-            }}
-            style={{ transformOrigin: "0px 0px" }}
-          >
+          <g ref={bowRef} data-testid="fm-bow" transform="scale(1)" opacity="1">
             <SatinBowArtwork idPrefix={idPrefix} palette="lavender" />
-          </motion.g>
+          </g>
         </g>
       </svg>
 
