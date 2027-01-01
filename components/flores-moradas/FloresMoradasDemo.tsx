@@ -1239,7 +1239,7 @@ const LetterFloralCluster = memo(function LetterFloralCluster({
 }) {
   return (
     <svg
-      viewBox="0 0 260 166"
+      viewBox="-18 -8 296 182"
       className="relative z-10 h-full w-full"
       aria-hidden="true"
     >
@@ -1370,6 +1370,93 @@ const LetterFloralCluster = memo(function LetterFloralCluster({
   );
 });
 
+const BUTTERFLY_WING_D =
+  "M -1.6 -1 C -8 -19, -27 -21, -26 -7 C -25 2, -14 4, -11 4 C -21 9, -16 19, -6 14 C -3 11, -1.6 4, -1.6 -1 Z";
+
+function CornerButterfly({
+  x,
+  y,
+  rotate,
+  scale,
+  duration,
+  reducedMotion,
+}: {
+  x: number;
+  y: number;
+  rotate: number;
+  scale: number;
+  duration: number;
+  reducedMotion: boolean;
+}) {
+  const leftWingRef = useRef<SVGGElement>(null);
+  const rightWingRef = useRef<SVGGElement>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const wl = leftWingRef.current;
+    const wr = rightWingRef.current;
+    if (!wl || !wr) return;
+    if (reducedMotion) {
+      wl.setAttribute("transform", "scale(1, 1)");
+      wr.setAttribute("transform", "scale(1, 1)");
+      return;
+    }
+    const controls = animate(0, Math.PI * 2, {
+      duration,
+      repeat: Infinity,
+      ease: "linear",
+      onUpdate: (p) => {
+        // Smooth cosine flutter between 1 and 0.62 about local x = 0 (body axis)
+        const sx = 0.81 + 0.19 * Math.cos(p);
+        wl.setAttribute("transform", `scale(${sx.toFixed(4)}, 1)`);
+        wr.setAttribute("transform", `scale(${sx.toFixed(4)}, 1)`);
+      },
+    });
+    return () => controls.stop();
+  }, [duration, reducedMotion]);
+
+  return (
+    <g transform={`translate(${x}, ${y}) rotate(${rotate}) scale(${scale})`}>
+      <g ref={leftWingRef} transform="scale(1, 1)">
+        <path
+          d={BUTTERFLY_WING_D}
+          fill="#F5F3FF"
+          fillOpacity="0.62"
+          stroke="#FFFFFF"
+          strokeOpacity="0.5"
+          strokeWidth="0.7"
+        />
+      </g>
+      <g ref={rightWingRef} transform="scale(1, 1)">
+        <g transform="scale(-1, 1)">
+          <path
+            d={BUTTERFLY_WING_D}
+            fill="#F5F3FF"
+            fillOpacity="0.62"
+            stroke="#FFFFFF"
+            strokeOpacity="0.5"
+            strokeWidth="0.7"
+          />
+        </g>
+      </g>
+      <path
+        d="M 0 -9 L 0 12"
+        stroke="#FFFFFF"
+        strokeOpacity="0.75"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M 0 -9 C -3 -14, -6 -15, -8 -16 M 0 -9 C 3 -14, 6 -15, 8 -16"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeOpacity="0.55"
+        strokeWidth="1"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
 const CornerFloralAccent = memo(function CornerFloralAccent({
   idPrefix,
   reducedMotion,
@@ -1383,121 +1470,81 @@ const CornerFloralAccent = memo(function CornerFloralAccent({
     <div
       data-testid={side === "tl" ? "fm-corner-tl" : "fm-corner-tr"}
       className={`pointer-events-none absolute top-1 h-24 w-24 sm:top-1.5 sm:h-28 sm:w-28 ${
-        side === "tl" ? "left-1 sm:left-1.5" : "right-1 -scale-x-100 sm:right-1.5"
+        side === "tl" ? "left-1 sm:left-1.5" : "right-1 sm:right-1.5"
       }`}
     >
       <svg viewBox="0 0 170 170" className="h-full w-full" aria-hidden="true">
-        {/* Curving botanical stem */}
-        <path
-          d="M 4 4 C 28 26, 38 58, 72 74 C 96 86, 118 84, 136 100"
-          fill="none"
-          stroke="#EDE9FE"
-          strokeOpacity="0.55"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-        <path
-          d="M 22 36 C 18 54, 26 74, 44 88"
-          fill="none"
-          stroke="#EDE9FE"
-          strokeOpacity="0.4"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
-        {/* Translucent pale leaves */}
-        {[
-          { d: "M 22 28 C 36 22, 48 24, 54 32 C 42 36, 30 36, 22 28 Z" },
-          { d: "M 38 52 C 26 50, 18 54, 14 62 C 26 64, 34 60, 38 52 Z" },
-          { d: "M 66 72 C 78 62, 90 62, 96 68 C 86 76, 74 78, 66 72 Z" },
-          { d: "M 96 84 C 88 96, 88 106, 96 112 C 102 102, 104 92, 96 84 Z" },
-          { d: "M 26 62 C 38 60, 48 64, 52 72 C 40 74, 30 70, 26 62 Z" },
-        ].map((l, i) => (
-          <path key={i} d={l.d} fill="#E9D5FF" fillOpacity="0.5" />
-        ))}
-        {/* Pale blossoms */}
-        {[
-          { cx: 30, cy: 36, s: 0.52 },
-          { cx: 76, cy: 76, s: 0.38 },
-          { cx: 18, cy: 68, s: 0.28 },
-        ].map((b, i) => (
-          <g key={`cb-${i}`} transform={`translate(${b.cx}, ${b.cy}) scale(${b.s})`}>
-            {[0, 1, 2, 3, 4].map((k) => (
-              <path
-                key={k}
-                transform={`rotate(${k * 72})`}
-                d="M0 -6 C-13 -16, -11 -36, 0 -40 C11 -36, 13 -16, 0 -6 Z"
-                fill="#F5F3FF"
-                fillOpacity="0.62"
-              />
-            ))}
-            <circle r="7" fill="#C4B5FD" fillOpacity="0.8" />
-          </g>
-        ))}
-        {/* Butterflies with gentle wing flutter */}
-        {[
-          { x: 112, y: 42, r: -18, s: 1, dur: 3.1 },
-          { x: 64, y: 122, r: 24, s: 0.68, dur: 3.8 },
-        ].map((b, bi) => (
-          <g key={`bf-${bi}`} transform={`translate(${b.x}, ${b.y}) rotate(${b.r}) scale(${b.s})`}>
-            <motion.g
-              animate={{ scaleX: reducedMotion ? 1 : [1, 0.62, 1] }}
-              transition={{
-                duration: b.dur,
-                repeat: reducedMotion ? 0 : Infinity,
-                ease: "easeInOut",
-              }}
-              style={{ transformOrigin: "0px 0px" }}
-            >
-              <path
-                d="M 0 -2 C -10 -22, -30 -22, -28 -6 C -26 4, -14 6, -12 6 C -24 12, -18 24, -6 18 C -2 14, 0 6, 0 -2 Z"
-                fill="#F5F3FF"
-                fillOpacity="0.58"
-                stroke="#FFFFFF"
-                strokeOpacity="0.5"
-                strokeWidth="0.8"
-              />
-            </motion.g>
-            <motion.g
-              animate={{ scaleX: reducedMotion ? -1 : [-1, -0.62, -1] }}
-              transition={{
-                duration: b.dur,
-                repeat: reducedMotion ? 0 : Infinity,
-                ease: "easeInOut",
-              }}
-              style={{ transformOrigin: "0px 0px" }}
-            >
-              <g transform="scale(-1, 1)">
+        <defs>
+          <linearGradient id={`${idPrefix}-corner-leaf`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#F5F3FF" stopOpacity="0.68" />
+            <stop offset="100%" stopColor="#C4B5FD" stopOpacity="0.36" />
+          </linearGradient>
+        </defs>
+        {/* Botanical sprig mirrored into each corner's spandrel */}
+        <g transform={side === "tr" ? "translate(170, 0) scale(-1, 1)" : undefined}>
+          {/* Delicate stems hugging the corner spandrel */}
+          <path
+            d="M 6 6 C 18 20, 26 44, 52 64"
+            fill="none"
+            stroke="#EDE9FE"
+            strokeOpacity="0.55"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M 20 30 C 14 44, 14 62, 24 78"
+            fill="none"
+            stroke="#EDE9FE"
+            strokeOpacity="0.4"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+          {/* Translucent pale leaves */}
+          {[
+            { d: "M 16 22 C 26 16, 36 18, 40 26 C 30 30, 22 28, 16 22 Z" },
+            { d: "M 26 42 C 16 40, 8 44, 5 52 C 15 55, 23 51, 26 42 Z" },
+            { d: "M 34 52 C 44 44, 54 45, 58 52 C 50 58, 41 58, 34 52 Z" },
+            { d: "M 20 58 C 28 62, 32 70, 28 78 C 20 74, 17 66, 20 58 Z" },
+            { d: "M 14 40 C 22 38, 28 42, 30 48 C 22 50, 16 47, 14 40 Z" },
+          ].map((l, i) => (
+            <path
+              key={i}
+              d={l.d}
+              fill={`url(#${idPrefix}-corner-leaf)`}
+              fillOpacity="0.85"
+            />
+          ))}
+          {/* Small pale blossoms */}
+          {[
+            { cx: 25, cy: 25, s: 0.4 },
+            { cx: 45, cy: 59, s: 0.32 },
+          ].map((b, i) => (
+            <g key={`cb-${i}`} transform={`translate(${b.cx}, ${b.cy}) scale(${b.s})`}>
+              {[0, 1, 2, 3, 4].map((k) => (
                 <path
-                  d="M 0 -2 C -10 -22, -30 -22, -28 -6 C -26 4, -14 6, -12 6 C -24 12, -18 24, -6 18 C -2 14, 0 6, 0 -2 Z"
+                  key={k}
+                  transform={`rotate(${k * 72})`}
+                  d="M0 -5 C-11 -14, -9 -30, 0 -34 C9 -30, 11 -14, 0 -5 Z"
                   fill="#F5F3FF"
-                  fillOpacity="0.58"
-                  stroke="#FFFFFF"
-                  strokeOpacity="0.5"
-                  strokeWidth="0.8"
+                  fillOpacity="0.64"
                 />
-              </g>
-            </motion.g>
-            <path
-              d="M 0 -9 L 0 12"
-              stroke="#FFFFFF"
-              strokeOpacity="0.7"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-            <path
-              d="M 0 -9 C -3 -14, -6 -15, -8 -16 M 0 -9 C 3 -14, 6 -15, 8 -16"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeOpacity="0.55"
-              strokeWidth="1"
-              strokeLinecap="round"
-            />
-          </g>
-        ))}
-        {/* Decorative tiny sparkles */}
-        <circle cx="132" cy="72" r="2" fill="#FFFFFF" fillOpacity="0.65" />
-        <circle cx="90" cy="26" r="1.6" fill="#FFFFFF" fillOpacity="0.55" />
-        <circle cx="48" cy="108" r="1.8" fill="#FFFFFF" fillOpacity="0.5" />
+              ))}
+              <circle r="6" fill="#C4B5FD" fillOpacity="0.85" />
+            </g>
+          ))}
+          {/* Decorative tiny sparkles */}
+          <circle cx="61" cy="43" r="1.5" fill="#FFFFFF" fillOpacity="0.65" />
+          <circle cx="9" cy="70" r="1.3" fill="#FFFFFF" fillOpacity="0.5" />
+        </g>
+        {/* Single butterfly perched upright (never mirrored, so left/right wings stay screen-ordered) */}
+        <CornerButterfly
+          x={side === "tl" ? 49 : 121}
+          y={22}
+          rotate={0}
+          scale={0.62}
+          duration={3.4}
+          reducedMotion={reducedMotion}
+        />
       </svg>
     </div>
   );
@@ -2192,7 +2239,7 @@ export default function FloresMoradasDemo({
           <motion.div
             key="letter"
             data-testid="fm-letter-layer"
-            className="absolute inset-0 z-30 flex items-center justify-center"
+            className="absolute inset-0 z-30 flex items-center justify-center pb-[44px] sm:pb-0"
           >
             <motion.div
               data-testid="fm-letter-backdrop"
@@ -2315,11 +2362,11 @@ export default function FloresMoradasDemo({
               >
                 <div className="pointer-events-none absolute inset-x-0 top-[20%] h-[18%] bg-white/25 blur-[1.5px]" />
                 <div className="pointer-events-none absolute inset-x-0 bottom-[16%] h-[12%] bg-[#4A044E]/25" />
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[46%]">
+                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[56%]">
                   <svg
                     data-testid="fm-letter-bow"
                     viewBox="-76 -38 152 92"
-                    className="h-[84px] w-[132px] overflow-visible"
+                    className="h-[78px] w-[124px] overflow-visible"
                     style={{
                       filter: "drop-shadow(0 6px 12px rgba(74,4,78,0.45))",
                     }}
@@ -2334,7 +2381,7 @@ export default function FloresMoradasDemo({
               </div>
 
               {/* Copy stack */}
-              <div className="relative z-10 flex w-full flex-1 flex-col items-center justify-between px-2.5 pt-2.5 pb-3.5 text-center sm:pt-3 sm:pb-4">
+              <div className="relative z-10 flex w-full flex-1 flex-col items-center px-2.5 pt-3.5 pb-4 text-center">
                 <p
                   data-testid="fm-letter-greeting"
                   className="text-[27px] leading-none font-bold italic sm:text-[30px]"
@@ -2347,7 +2394,7 @@ export default function FloresMoradasDemo({
                   {COPY.letterTo}
                 </p>
 
-                <div className="space-y-2">
+                <div className="mt-[18px] flex flex-col items-center">
                   <p
                     data-testid="fm-letter-body"
                     className="text-[12.5px] leading-[1.5] font-medium text-white sm:text-[13.5px]"
@@ -2363,29 +2410,31 @@ export default function FloresMoradasDemo({
                     </span>
                     <span
                       data-testid="fm-letter-line-2"
-                      className="mt-0.5 block whitespace-nowrap"
+                      className="mt-1 block whitespace-nowrap"
                     >
                       {COPY.letterLine2}
                     </span>
                   </p>
+                </div>
+
+                <div className="mt-auto flex flex-col items-center gap-2.5">
                   <div className="flex items-center justify-center gap-2 text-[#F0ABFC]/70">
                     <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#F0ABFC]/60" />
                     <Heart size={9} fill="currentColor" aria-hidden="true" />
                     <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#F0ABFC]/60" />
                   </div>
+                  <p
+                    data-testid="fm-letter-signoff"
+                    className="text-[23px] leading-none font-bold italic sm:text-[26px]"
+                    style={{
+                      fontFamily: SERIF_FONT,
+                      color: "#F5D0FE",
+                      textShadow: "0 2px 14px rgba(232,121,249,0.4)",
+                    }}
+                  >
+                    {COPY.letterSignoff}
+                  </p>
                 </div>
-
-                <p
-                  data-testid="fm-letter-signoff"
-                  className="text-[23px] leading-none font-bold italic sm:text-[26px]"
-                  style={{
-                    fontFamily: SERIF_FONT,
-                    color: "#F5D0FE",
-                    textShadow: "0 2px 14px rgba(232,121,249,0.4)",
-                  }}
-                >
-                  {COPY.letterSignoff}
-                </p>
               </div>
             </motion.div>
           </motion.div>
