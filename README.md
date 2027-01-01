@@ -16,7 +16,7 @@
 
 ### Live interactive design specs. Real motion. Real source code. One click to copy.
 
-**34 interactive components · 16 curated collections · Day / Night / System themes · Installable PWA · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
+**35 interactive components · 17 curated collections · Day / Night / System themes · Installable PWA · Built by [@AungPyaeSoneUCS](https://github.com/AungPyaeSoneUCS)**
 
 [Overview](#-about) · [Designs](#-included-designs) · [Features](#-features) · [Run locally](#-getting-started) · [Structure](#-project-structure) · [How it works](#-how-it-works) · [Add a spec](#-add-a-new-spec) · [Owner](#-owner--author)
 
@@ -100,6 +100,12 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 |---:|---|---|---|---|
 | 33 | **New Year 2027 Celebration** — *Live 2026 → 2027 countdown with mechanical digit flip, click-to-launch canvas fireworks, and shimmering glass celebration card* | `components/new-year-2027/NewYear2027Demo.tsx` | `COUNTDOWN` → `FINAL 5S` → `FLIPPING` → `HAPPY 2027` | Click anywhere in the night sky to launch fireworks at that spot, run `5s demo` or `Launch 2027` to trigger the `6 → 7` flip and chime, toggle `Sound` (muted by default), `Live timer`, or `Replay`; Segment 33 route `/demos/new-year-2027` |
 
+### Seasonal / Greeting
+
+| ID | Design | Component | Live status flow | Try it |
+|---:|---|---|---|---|
+| 34 | **Flores Moradas Greeting Card** — *4-stage animated bouquet experience with flower-tracked loader, moonlit growing flowers, blossom transition, and revealable letter card* | `components/flores-moradas/FloresMoradasDemo.tsx` | `LOADING` → `BOUQUET` → `BLOSSOM` → `PARA TI` | Click the mini flower badge to trigger the blossom reveal and `Para Ti` card, click the card or backdrop to shrink it away onto the settled moonlit bouquet, or use `Open letter` / `Show bouquet`, `Auto-play`, `ES / EN`, `Chat intro` (click `Para Ti ❤️.html`), and `Replay`; Segment 34 route `/demos/flores-moradas` |
+
 ### Canvas / 3D
 
 | ID | Design | Component | Live status flow | Try it |
@@ -169,7 +175,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 - **Installable PWA with offline shell** — web app manifest (`app/manifest.ts`) with `any` + `maskable` PNG icons, Apple touch icon and standalone meta tags, and a service worker (`public/sw.js`, production-only) with network-first pages and cache-first immutable assets. The top-nav **Install** button triggers the native install prompt (`beforeinstallprompt`), shows a custom **Installed** badge once installed (`appinstalled` / standalone display mode), and opens step-by-step instructions for iOS Safari (**Share → Add to Home Screen**) or desktop browsers when a native prompt isn't pending. Includes an `/offline` fallback screen and home-screen shortcuts.
 - **Animated gradient backdrop** — drifting aurora blobs (Framer Motion + CSS keyframes) with `prefers-reduced-motion` support.
 - **Responsive by default** — mobile-first layout for phones, tablets, laptops, and ultra-wide displays.
-- **Category icons & filters** — every collection and filter chip has its own icon; jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Seasonal / Celebration, Canvas / 3D, HTML / Forms, UI / Progress, CSS / Cursor, JS / Strings, CSS / Animations, JS / Dates, CSS / Effects, HTML / Tables, or CSS / Backgrounds.
+- **Category icons & filters** — every collection and filter chip has its own icon; jump straight to Buttons, Auth, System Toggles, Tab Bars, Canvas / Holiday, Seasonal / Celebration, Seasonal / Greeting, Canvas / 3D, HTML / Forms, UI / Progress, CSS / Cursor, JS / Strings, CSS / Animations, JS / Dates, CSS / Effects, HTML / Tables, or CSS / Backgrounds.
 - **Centered icon footer** — centered brand badge, icon contact chips (GitHub, email, click-to-call phone, region), icon quick links (repo, issues, browse, back-to-top), and tech-stack badges.
 - **Static-first performance** — prerendered with Next.js App Router (Turbopack); zero client-side source fetching.
 
@@ -230,7 +236,9 @@ DemoDesign/
 │   │   │   └── page.tsx
 │   │   ├── css-gradients/            # Segment 22 route (CSS Gradients Showcase)
 │   │   │   └── page.tsx
-│   │   └── new-year-2027/            # Segment 33 route (New Year 2027 Celebration)
+│   │   ├── new-year-2027/            # Segment 33 route (New Year 2027 Celebration)
+│   │   │   └── page.tsx
+│   │   └── flores-moradas/            # Segment 34 route (Flores Moradas Greeting Card)
 │   │       └── page.tsx
 │   ├── neumorphic-otp/
 │   │   └── page.tsx              # Redirects to /demos/neumorphic-otp
@@ -311,6 +319,8 @@ DemoDesign/
 │   │   └── CssGradientsDemo.tsx  # 8 gradient presets with live swatch buttons, fill-sweep selector, hero stage & synced CSS card
 │   ├── new-year-2027/            # 33 — New Year 2027 Celebration
 │   │   └── NewYear2027Demo.tsx   # Live countdown, 3D 6→7 flip, DPR canvas fireworks & confetti, frosted controls & Web Audio chime
+│   ├── flores-moradas/           # 34 — Flores Moradas Greeting Card
+│   │   └── FloresMoradasDemo.tsx # Flower-tracked loader, moonlit SVG bouquet growth, blossom wipe, Para Ti card & ES/EN dock
 │   └── pwa/                      # Progressive Web App install UX
 │       ├── PwaProvider.tsx       # SW registration, beforeinstallprompt/appinstalled state, instructions sheet
 │       └── PwaInstallButton.tsx  # Nav Install button, native prompt trigger, and Installed badge

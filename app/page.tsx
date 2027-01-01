@@ -222,6 +222,20 @@ const SPECS: readonly SpecDefinition[] = [
       "Live 2026 → 2027 countdown with mechanical digit flip, click-to-launch canvas fireworks, and shimmering glass celebration card",
   },
   {
+    id: "SEASONAL-34",
+    badge: "34",
+    slug: "FloresMoradasDemo",
+    title: "Flores Moradas",
+    category: "SEASONAL / GREETING",
+    statusFlow: "LOADING → BOUQUET → BLOSSOM → PARA TI",
+    initialStatus: "LOADING",
+    filePath: "components/flores-moradas/FloresMoradasDemo.tsx",
+    relatedFiles: ["app/demos/flores-moradas/page.tsx"],
+    standaloneHref: "/demos/flores-moradas",
+    summary:
+      "4-stage animated bouquet experience with flower-tracked loader, moonlit growing flowers, blossom transition, and revealable letter card.",
+  },
+  {
     id: "CANVAS-13",
     badge: "13",
     slug: "TextHeartCanvas",

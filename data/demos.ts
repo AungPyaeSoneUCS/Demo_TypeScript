@@ -151,6 +151,17 @@ export const demos: DemoDefinition[] = [
     page: "app/demos/new-year-2027/page.tsx",
     status: "ready",
   },
+  {
+    slug: "flores-moradas",
+    index: 34,
+    title: "Flores Moradas Greeting Card",
+    subtitle:
+      "4-stage animated bouquet experience with flower-tracked loader, moonlit growing flowers, blossom transition, and revealable letter card",
+    component: "components/flores-moradas/FloresMoradasDemo.tsx",
+    route: "/demos/flores-moradas",
+    page: "app/demos/flores-moradas/page.tsx",
+    status: "ready",
+  },
 ];
 
 export const demoStatusBySlug: Record<string, DemoStatus> = Object.fromEntries(

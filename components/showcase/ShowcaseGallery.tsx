@@ -17,6 +17,7 @@ import {
   Cpu,
   ExternalLink,
   FileCode2,
+  Flower2,
   Gauge,
   GitBranch,
   Heart,
@@ -67,6 +68,7 @@ import CssShadowsDemo from "@/components/css-shadows/CssShadowsDemo";
 import HtmlTablesDemo from "@/components/html-tables/HtmlTablesDemo";
 import CssGradientsDemo from "@/components/css-gradients/CssGradientsDemo";
 import NewYear2027Demo from "@/components/new-year-2027/NewYear2027Demo";
+import FloresMoradasDemo from "@/components/flores-moradas/FloresMoradasDemo";
 import PasskeyLogin from "@/components/logins/PasskeyLogin";
 import SocialFirstLogin from "@/components/logins/SocialFirstLogin";
 import OtpCodeLogin from "@/components/logins/OtpCodeLogin";
@@ -144,6 +146,10 @@ function NewYear2027Preview({ onStatusChange }: StatusHandler) {
   return <NewYear2027Demo compact onStatusChange={onStatusChange} />;
 }
 
+function FloresMoradasPreview({ onStatusChange }: StatusHandler) {
+  return <FloresMoradasDemo compact onStatusChange={onStatusChange} />;
+}
+
 const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   PressButton,
   RippleButton,
@@ -165,6 +171,7 @@ const COMPONENTS: Record<string, ComponentType<StatusHandler>> = {
   HtmlTablesDemo: HtmlTablesPreview,
   CssGradientsDemo: CssGradientsPreview,
   NewYear2027Demo: NewYear2027Preview,
+  FloresMoradasDemo: FloresMoradasPreview,
   PasskeyLogin,
   SocialFirstLogin,
   OtpCodeLogin,
@@ -218,6 +225,12 @@ const CATEGORY_META: Record<string, CategoryMeta> = {
     description:
       "Countdowns, digit flips, and interactive canvas fireworks for milestone celebrations.",
     Icon: PartyPopper,
+  },
+  "SEASONAL / GREETING": {
+    title: "Seasonal & Greeting",
+    description:
+      "Blooming floral bouquets, glowing keepsake cards, and animated greeting reveals.",
+    Icon: Flower2,
   },
   "CANVAS / 3D": {
     title: "3D & Canvas",
@@ -329,6 +342,7 @@ const SKY_STATUSES = new Set([
   "COUNTDOWN",
   "FLIPPING",
   "SPINNING",
+  "BOUQUET",
   "MENU OPEN",
   "OUTLINE → FILLED",
   "TAP SAVED",
