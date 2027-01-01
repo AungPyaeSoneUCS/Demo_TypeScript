@@ -2478,22 +2478,22 @@ export default function FloresMoradasDemo({
 
   /* Detached frosted control pill dock */
   const controlBtnSize = compact
-    ? "px-2.5 py-1.5 text-[11px]"
-    : "px-3 py-2 text-xs sm:px-3.5";
+    ? "gap-1.5 px-2.5 py-1.5 text-[11px]"
+    : "gap-1 px-[5px] py-2 text-[10.5px] leading-none sm:gap-1.5 sm:px-2.5 sm:text-xs";
 
   const controlDock = (
     <div
       data-testid="fm-control-dock"
-      className="mt-4 flex flex-wrap items-center justify-center gap-1.5 rounded-[26px] border border-violet-200/85 bg-white/85 p-1.5 shadow-[0_12px_32px_rgba(124,58,237,0.13)] backdrop-blur-md sm:rounded-full sm:p-2"
+      className="mt-4 flex flex-wrap items-center justify-center gap-1 rounded-full border border-violet-200/85 bg-white/85 p-1.5 shadow-[0_12px_32px_rgba(124,58,237,0.13)] backdrop-blur-md sm:gap-1.5 sm:p-2"
       style={{ colorScheme: "light" }}
     >
       <button
         type="button"
         data-control="replay"
         onClick={handleReplay}
-        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full font-semibold text-slate-700 transition-colors hover:bg-violet-50 hover:text-[#6D28D9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9333EA]/40 ${controlBtnSize}`}
+        className={`inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full font-semibold text-slate-700 transition-colors hover:bg-violet-50 hover:text-[#6D28D9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9333EA]/40 ${controlBtnSize}`}
       >
-        <RotateCcw size={13} aria-hidden="true" />
+        <RotateCcw size={compact ? 13 : 11} aria-hidden="true" />
         Replay
       </button>
 
@@ -2502,13 +2502,13 @@ export default function FloresMoradasDemo({
         data-control="autoplay"
         aria-pressed={autoPlay}
         onClick={handleAutoPlayToggle}
-        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9333EA]/40 ${controlBtnSize} ${
+        className={`inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9333EA]/40 ${controlBtnSize} ${
           autoPlay
             ? "bg-[#F3E8FF] text-[#6D28D9] shadow-[inset_0_0_0_1px_rgba(168,85,247,0.28)]"
             : "text-slate-700 hover:bg-violet-50 hover:text-[#6D28D9]"
         }`}
       >
-        <Sparkles size={13} aria-hidden="true" />
+        <Sparkles size={compact ? 13 : 11} aria-hidden="true" />
         Auto-play
       </button>
 
@@ -2517,13 +2517,13 @@ export default function FloresMoradasDemo({
         data-control="letter-toggle"
         aria-pressed={stage === "letter"}
         onClick={handleLetterControlToggle}
-        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9333EA]/40 ${controlBtnSize} ${
+        className={`inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9333EA]/40 ${controlBtnSize} ${
           stage === "letter"
             ? "bg-[#F3E8FF] text-[#6D28D9] shadow-[inset_0_0_0_1px_rgba(168,85,247,0.28)]"
             : "text-slate-700 hover:bg-violet-50 hover:text-[#6D28D9]"
         }`}
       >
-        <Mail size={13} aria-hidden="true" />
+        <Mail size={compact ? 13 : 11} aria-hidden="true" />
         {stage === "letter" ? "Show bouquet" : "Open letter"}
       </button>
 
@@ -2532,13 +2532,13 @@ export default function FloresMoradasDemo({
         data-control="chat-intro"
         aria-pressed={stage === "inbox"}
         onClick={handleChatIntro}
-        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9333EA]/40 ${controlBtnSize} ${
+        className={`inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9333EA]/40 ${controlBtnSize} ${
           stage === "inbox"
             ? "bg-[#F3E8FF] text-[#6D28D9] shadow-[inset_0_0_0_1px_rgba(168,85,247,0.28)]"
             : "text-slate-700 hover:bg-violet-50 hover:text-[#6D28D9]"
         }`}
       >
-        <MessageCircle size={13} aria-hidden="true" />
+        <MessageCircle size={compact ? 13 : 11} aria-hidden="true" />
         Chat intro
       </button>
     </div>
