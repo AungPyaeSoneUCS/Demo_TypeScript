@@ -27,7 +27,6 @@ import {
   Download,
   FileCode2,
   Heart,
-  Languages,
   Mail,
   MessageCircle,
   RotateCcw,
@@ -41,7 +40,6 @@ export type FloresMoradasDemoProps = {
 };
 
 type Stage = "inbox" | "loading" | "bouquet" | "blossom" | "letter";
-type Lang = "es" | "en";
 
 const EASE_GROW = [0.22, 1, 0.36, 1] as const;
 const EASE_BAR = [0.35, 0.1, 0.25, 1] as const;
@@ -63,36 +61,24 @@ const STATUS_BY_STAGE: Record<Stage, string> = {
   loading: "LOADING",
   bouquet: "BOUQUET",
   blossom: "BLOSSOM",
-  letter: "PARA TI",
+  letter: "FOR YOU",
 };
 
 const COPY = {
-  es: {
-    loadingLine1: "Cargando tu ramo de",
-    loadingLine2: "Flores Moradas...",
-    headingLine1: "Feliz Día de las",
-    headingLine2: "Flores Moradas",
-    letterTo: "Para Ti",
-    letterLine1: "Cuanto más tiempo estoy",
-    letterLine2: "contigo, más te amo.",
-    letterSignoff: "Te Amo",
-    chatDate: "Hoy",
-    chatName: "Mi Amor",
-    chatStatus: "en línea",
-  },
-  en: {
-    loadingLine1: "Loading your bouquet of",
-    loadingLine2: "Purple Flowers...",
-    headingLine1: "Happy Day of",
-    headingLine2: "Purple Flowers",
-    letterTo: "For You",
-    letterLine1: "The more time I spend",
-    letterLine2: "with you, the more I love you.",
-    letterSignoff: "I Love You",
-    chatDate: "Today",
-    chatName: "My Love",
-    chatStatus: "online",
-  },
+  loadingLine1: "Loading your bouquet of",
+  loadingLine2: "Purple Flowers...",
+  headingLine1: "Happy Day of",
+  headingLine2: "Purple Flowers",
+  letterTo: "For You",
+  letterLine1: "The more time I spend",
+  letterLine2: "with you, the more I love you.",
+  letterSignoff: "I Love You",
+  chatDate: "Today",
+  chatName: "My Love",
+  chatStatus: "online",
+  attachmentName: "For You ❤️.html",
+  attachmentMeta: "HTML · 217 B",
+  inboxTime: "5:15 PM",
 } as const;
 
 const useIsomorphicLayoutEffect =
@@ -1481,7 +1467,6 @@ export default function FloresMoradasDemo({
   const idPrefix = `fm-${rawId.replace(/[^a-zA-Z0-9]/g, "")}`;
 
   const [stage, setStage] = useState<Stage>("loading");
-  const [lang, setLang] = useState<Lang>("es");
   const [autoPlay, setAutoPlay] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [hasBloomed, setHasBloomed] = useState(false);
@@ -1507,8 +1492,6 @@ export default function FloresMoradasDemo({
   compactRef.current = compact;
   const autoPlayPropRef = useRef(autoPlayProp);
   autoPlayPropRef.current = autoPlayProp;
-
-  const copy = COPY[lang];
 
   const clearTimers = useCallback(() => {
     timersRef.current.forEach((t) => clearTimeout(t));
@@ -1788,10 +1771,6 @@ export default function FloresMoradasDemo({
     [handleCloseLetter],
   );
 
-  const handleLangToggle = useCallback(() => {
-    setLang((l) => (l === "es" ? "en" : "es"));
-  }, []);
-
   const handleChatIntro = useCallback(() => {
     clearTimers();
     setInboxRipple(false);
@@ -1819,7 +1798,6 @@ export default function FloresMoradasDemo({
     <div
       data-testid="fm-stage"
       data-stage={stage}
-      data-lang={lang}
       data-reduced-motion={reducedMotion ? "true" : "false"}
       className="relative h-[490px] min-h-[460px] w-full overflow-hidden rounded-3xl border border-white/15 sm:h-[500px]"
       style={{
@@ -1869,8 +1847,8 @@ export default function FloresMoradasDemo({
               idPrefix={`${idPrefix}-bq`}
               instant={bouquetInstant || reducedMotion}
               reducedMotion={reducedMotion}
-              headingLine1={copy.headingLine1}
-              headingLine2={copy.headingLine2}
+              headingLine1={COPY.headingLine1}
+              headingLine2={COPY.headingLine2}
             />
           </motion.div>
         )}
@@ -1896,9 +1874,9 @@ export default function FloresMoradasDemo({
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] font-semibold text-[#E9EDEF]">
-                  {copy.chatName}
+                  {COPY.chatName}
                 </p>
-                <p className="text-[11px] text-[#8696A0]">{copy.chatStatus}</p>
+                <p className="text-[11px] text-[#8696A0]">{COPY.chatStatus}</p>
               </div>
               <Heart
                 size={16}
@@ -1922,7 +1900,7 @@ export default function FloresMoradasDemo({
                 data-testid="fm-inbox-date"
                 className="relative mb-5 rounded-lg bg-[#182229] px-3 py-1 text-[11px] font-medium text-[#E9EDEF] shadow-sm"
               >
-                {copy.chatDate}
+                {COPY.chatDate}
               </div>
 
               <div className="relative flex w-full max-w-[330px] justify-end">
@@ -1947,13 +1925,13 @@ export default function FloresMoradasDemo({
                         data-testid="fm-attachment-name"
                         className="block truncate text-[13.5px] font-semibold text-[#E9EDEF]"
                       >
-                        Para Ti ❤️.html
+                        {COPY.attachmentName}
                       </span>
                       <span
                         data-testid="fm-attachment-meta"
                         className="mt-0.5 block text-[11.5px] text-[#A7B4BC]"
                       >
-                        HTML · 217 B
+                        {COPY.attachmentMeta}
                       </span>
                     </span>
                     <span
@@ -1969,7 +1947,7 @@ export default function FloresMoradasDemo({
                       data-testid="fm-inbox-time"
                       className="text-[10.5px] text-[#C4CED4]"
                     >
-                      5:15 p.m.
+                      {COPY.inboxTime}
                     </span>
                     <CheckCheck
                       size={14}
@@ -2050,7 +2028,7 @@ export default function FloresMoradasDemo({
                     "0 0 18px rgba(192,132,252,0.65), 0 0 40px rgba(168,85,247,0.35)",
                 }}
               >
-                {copy.loadingLine1}
+                {COPY.loadingLine1}
               </p>
               <p
                 data-testid="fm-loader-line-2"
@@ -2061,7 +2039,7 @@ export default function FloresMoradasDemo({
                     "0 0 20px rgba(192,132,252,0.75), 0 0 44px rgba(168,85,247,0.42)",
                 }}
               >
-                {copy.loadingLine2}
+                {COPY.loadingLine2}
               </p>
             </motion.div>
 
@@ -2162,7 +2140,7 @@ export default function FloresMoradasDemo({
           </motion.div>
         )}
 
-        {/* Stage 4: Keepsake Para Ti letter card */}
+        {/* Stage 4: Keepsake For You letter card */}
         {stage === "letter" && (
           <motion.div
             key="letter"
@@ -2195,10 +2173,8 @@ export default function FloresMoradasDemo({
               data-testid="fm-letter-card"
               role="button"
               tabIndex={0}
-              aria-label={
-                lang === "es" ? "Cerrar tarjeta Para Ti" : "Close For You card"
-              }
-              title={lang === "es" ? "Para Ti" : "For You"}
+              aria-label="Close For You card"
+              title="For You"
               onClick={handleCardClick}
               onKeyDown={handleCardKeyDown}
               initial={
@@ -2321,7 +2297,7 @@ export default function FloresMoradasDemo({
                     textShadow: "0 2px 14px rgba(232,121,249,0.4)",
                   }}
                 >
-                  {copy.letterTo}
+                  {COPY.letterTo}
                 </p>
 
                 <div className="space-y-2">
@@ -2336,13 +2312,13 @@ export default function FloresMoradasDemo({
                       data-testid="fm-letter-line-1"
                       className="block whitespace-nowrap"
                     >
-                      {copy.letterLine1}
+                      {COPY.letterLine1}
                     </span>
                     <span
                       data-testid="fm-letter-line-2"
                       className="mt-0.5 block whitespace-nowrap"
                     >
-                      {copy.letterLine2}
+                      {COPY.letterLine2}
                     </span>
                   </p>
                   <div className="flex items-center justify-center gap-2 text-[#F0ABFC]/70">
@@ -2361,7 +2337,7 @@ export default function FloresMoradasDemo({
                     textShadow: "0 2px 14px rgba(232,121,249,0.4)",
                   }}
                 >
-                  {copy.letterSignoff}
+                  {COPY.letterSignoff}
                 </p>
               </div>
             </motion.div>
@@ -2374,15 +2350,7 @@ export default function FloresMoradasDemo({
             key="mini-flower"
             type="button"
             data-testid="fm-mini-flower"
-            aria-label={
-              stage === "letter"
-                ? lang === "es"
-                  ? "Mostrar ramo"
-                  : "Show bouquet"
-                : lang === "es"
-                  ? "Abrir tarjeta"
-                  : "Open letter"
-            }
+            aria-label={stage === "letter" ? "Show bouquet" : "Open letter"}
             onClick={handleMiniFlowerClick}
             initial={reducedMotion ? false : { opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -2465,26 +2433,6 @@ export default function FloresMoradasDemo({
 
       <button
         type="button"
-        data-control="lang"
-        data-lang={lang}
-        aria-pressed={lang === "en"}
-        onClick={handleLangToggle}
-        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full font-semibold text-slate-700 transition-colors hover:bg-violet-50 hover:text-[#6D28D9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9333EA]/40 ${controlBtnSize}`}
-      >
-        <Languages size={13} aria-hidden="true" className="text-slate-500" />
-        <span>
-          <span className={lang === "es" ? "text-[#6D28D9]" : "text-slate-400"}>
-            ES
-          </span>
-          {" / "}
-          <span className={lang === "en" ? "text-[#6D28D9]" : "text-slate-400"}>
-            EN
-          </span>
-        </span>
-      </button>
-
-      <button
-        type="button"
         data-control="chat-intro"
         aria-pressed={stage === "inbox"}
         onClick={handleChatIntro}
@@ -2546,7 +2494,6 @@ export default function FloresMoradasDemo({
         ref={compactOuterRef}
         data-testid="fm-compact-root"
         data-stage={stage}
-        data-lang={lang}
         data-reduced-motion={reducedMotion ? "true" : "false"}
         className="relative flex h-full w-full items-center justify-center overflow-hidden"
         style={{ ...HEX_PATTERN_BG, colorScheme: "light" }}
@@ -2579,7 +2526,6 @@ export default function FloresMoradasDemo({
     <div
       data-testid="fm-demo-root"
       data-stage={stage}
-      data-lang={lang}
       data-auto-play={autoPlay ? "true" : "false"}
       data-reduced-motion={reducedMotion ? "true" : "false"}
       className="relative flex min-h-dvh w-full flex-col items-center justify-center px-3 py-14 sm:px-6 sm:py-12"

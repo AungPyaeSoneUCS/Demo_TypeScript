@@ -104,7 +104,7 @@ Implementation: `components/showcase/TypingEffect.tsx` — respects `prefers-red
 
 | ID | Design | Component | Live status flow | Try it |
 |---:|---|---|---|---|
-| 34 | **Flores Moradas Greeting Card** — *4-stage animated bouquet experience with flower-tracked loader, moonlit growing flowers, blossom transition, and revealable letter card* | `components/flores-moradas/FloresMoradasDemo.tsx` | `LOADING` → `BOUQUET` → `BLOSSOM` → `PARA TI` | Click the mini flower badge to trigger the blossom reveal and `Para Ti` card, click the card or backdrop to shrink it away onto the settled moonlit bouquet, or use `Open letter` / `Show bouquet`, `Auto-play`, `ES / EN`, `Chat intro` (click `Para Ti ❤️.html`), and `Replay`; Segment 34 route `/demos/flores-moradas` |
+| 34 | **Flores Moradas Greeting Card** — *4-stage animated bouquet experience with flower-tracked loader, moonlit growing flowers, blossom transition, and revealable letter card* | `components/flores-moradas/FloresMoradasDemo.tsx` | `LOADING` → `BOUQUET` → `BLOSSOM` → `FOR YOU` | Click the mini flower badge to trigger the blossom reveal and `For You` card, click the card or backdrop to shrink it away onto the settled moonlit bouquet, or use `Open letter` / `Show bouquet`, `Auto-play`, `Chat intro` (click `For You ❤️.html`), and `Replay`; Segment 34 route `/demos/flores-moradas` |
 
 ### Canvas / 3D
 
@@ -320,7 +320,7 @@ DemoDesign/
 │   ├── new-year-2027/            # 33 — New Year 2027 Celebration
 │   │   └── NewYear2027Demo.tsx   # Live countdown, 3D 6→7 flip, DPR canvas fireworks & confetti, frosted controls & Web Audio chime
 │   ├── flores-moradas/           # 34 — Flores Moradas Greeting Card
-│   │   └── FloresMoradasDemo.tsx # Flower-tracked loader, moonlit SVG bouquet growth, blossom wipe, Para Ti card & ES/EN dock
+│   │   └── FloresMoradasDemo.tsx # Flower-tracked loader, moonlit SVG bouquet growth, blossom wipe, For You card & control dock
 │   └── pwa/                      # Progressive Web App install UX
 │       ├── PwaProvider.tsx       # SW registration, beforeinstallprompt/appinstalled state, instructions sheet
 │       └── PwaInstallButton.tsx  # Nav Install button, native prompt trigger, and Installed badge

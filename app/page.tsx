@@ -227,7 +227,7 @@ const SPECS: readonly SpecDefinition[] = [
     slug: "FloresMoradasDemo",
     title: "Flores Moradas",
     category: "SEASONAL / GREETING",
-    statusFlow: "LOADING → BOUQUET → BLOSSOM → PARA TI",
+    statusFlow: "LOADING → BOUQUET → BLOSSOM → FOR YOU",
     initialStatus: "LOADING",
     filePath: "components/flores-moradas/FloresMoradasDemo.tsx",
     relatedFiles: ["app/demos/flores-moradas/page.tsx"],
